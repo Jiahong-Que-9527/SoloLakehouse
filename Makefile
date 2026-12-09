@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 .PHONY: help docs-check
-.PHONY: up down clean up-core up-orchestration up-catalog up-bi stop-orchestration stop-catalog stop-bi status bootstrap-db reset-mlflow-db wait-postgres-ready pipeline pipeline-dagster verify demo health health-json test test-cov test-cov-html test-integration release-check lint typecheck setup wait dagster-install dagster-ui prepare-data-dirs purge-legacy-docker-volumes init-iceberg build-images-serial validate-contracts export-policy-hooks lineage-evidence check-agent-docs polaris-up interoperability-proof sovereignty-report promotion-evidence rollback-drill operational-evidence init-env secrets-discipline secrets-rotation-drill k8s-readiness serve-ui-up serve-ui-down serve-ui-status serve-ui-urls om-ingest-trino fix-om-ingestion-db superset-eur-tile
+.PHONY: up down clean up-core up-orchestration up-catalog up-bi stop-orchestration stop-catalog stop-bi status bootstrap-db reset-mlflow-db wait-postgres-ready pipeline pipeline-dagster verify demo health health-json test test-cov test-cov-html test-integration release-check lint typecheck setup wait dagster-install dagster-ui prepare-data-dirs purge-legacy-docker-volumes init-iceberg build-images-serial validate-contracts export-policy-hooks lineage-evidence check-agent-docs polaris-up interoperability-proof sovereignty-report promotion-evidence rollback-drill operational-evidence init-env check-secrets secrets-discipline secrets-rotation-drill k8s-readiness serve-ui-up serve-ui-down serve-ui-status serve-ui-urls om-ingest-trino fix-om-ingestion-db superset-eur-tile
 
 COMPOSE_FILE := docker/docker-compose.yml
 -include $(ENV_FILE)
@@ -67,7 +67,7 @@ check-git-lineage:
 		exit 1; \
 	fi
 
-up: check-git-lineage prepare-data-dirs
+up: check-git-lineage check-secrets prepare-data-dirs
 	$(DOCKER_COMPOSE) $(COMPOSE_STACK) up -d postgres minio
 	$(MAKE) wait-postgres-ready
 	$(MAKE) bootstrap-db
@@ -129,16 +129,16 @@ lineage-evidence:
 # On-demand component groups: core (minio/postgres/hive-metastore/trino/mlflow) always
 # starts with plain `up`/`up-core`. The other three are opt-in via profiles so idle
 # components can sit fully stopped and cost zero CPU/RAM until needed.
-up-core:
+up-core: check-secrets
 	$(DOCKER_COMPOSE) -f docker/docker-compose.yml up -d
 
-up-orchestration:
+up-orchestration: check-secrets
 	$(DOCKER_COMPOSE) -f docker/docker-compose.yml --profile orchestration up -d
 
-up-catalog:
+up-catalog: check-secrets
 	$(DOCKER_COMPOSE) $(COMPOSE_STACK) --profile catalog up -d
 
-up-bi:
+up-bi: check-secrets
 	$(DOCKER_COMPOSE) $(COMPOSE_STACK) --profile bi up -d
 
 stop-orchestration:
@@ -173,9 +173,14 @@ operational-evidence:
 
 init-env:
 	@test -f .env.shared || cp .env.shared.example .env.shared
-	@test -f .env.secrets || cp .env.secrets.example .env.secrets
+	@test -f .env.secrets || { cp .env.secrets.example .env.secrets && chmod 600 .env.secrets && python3 scripts/local-secrets.py --fill .env.secrets; }
 	@test -f docker/openmetadata/openmetadata.env || { cp docker/openmetadata/openmetadata.env.example docker/openmetadata/openmetadata.env; $(PYTHON) -c "import base64,os,re,pathlib; p=pathlib.Path('docker/openmetadata/openmetadata.env'); k=base64.urlsafe_b64encode(os.urandom(32)).decode(); s=p.read_text(); s=re.sub(r'(?m)^FERNET_KEY=.*$$', 'FERNET_KEY='+k, s); p.write_text(s)"; }
 	$(PYTHON) scripts/merge-env-files.py
+	@chmod 600 .env
+
+# Refuse to start containers with empty or publicly known default secrets.
+check-secrets:
+	@python3 scripts/local-secrets.py --check $(ENV_FILE)
 
 secrets-discipline:
 	$(PYTHON) scripts/secrets-discipline.py $(if $(ALLOW_SECRETS_WARN),--allow-warn,)
@@ -253,6 +258,7 @@ setup:
 	@docker info >/dev/null 2>&1 || (echo "Docker is not running. Please start Docker and retry." && exit 1)
 	@echo "[2/4] Ensuring env files and Python environment exist..."
 	@test -f .env || $(MAKE) init-env
+	@$(MAKE) --no-print-directory check-secrets
 	@test -x $(VENV_PYTHON) || python3 -m venv .venv
 	$(VENV_PYTHON) -m pip install -r requirements.txt
 	@echo "[3/4] Pulling container images..."

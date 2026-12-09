@@ -1,0 +1,106 @@
+name: Guardrails
+
+# Lightweight checks added in v2.6.2:
+# - gitleaks over the commits introduced by this push / pull request only
+#   (incremental; history before v2.6.2 is not rescanned here).
+# - compose-lint: long-running services declare a restart policy, published
+#   ports bind 127.0.0.1, and secret variables have no hard-coded fallback.
+# - local-secrets self-check: the committed templates carry no secret values.
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  GITLEAKS_VERSION: "8.21.2"
+  GITLEAKS_SHA256: "5bc41815076e6ed6ef8fbecc9d9b75bcae31f39029ceb55da08086315316e3ba"
+
+jobs:
+  gitleaks:
+    if: github.event_name != 'push' || !github.event.deleted
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks (pinned, checksum-verified)
+        run: |
+          set -eu
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$tarball" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${tarball}"
+          echo "${GITLEAKS_SHA256}  ${tarball}" | sha256sum -c -
+          tar -xzf "$tarball" gitleaks
+          sudo install -m 0755 gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+      - name: Scan only the new commits
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.event.after }}
+        run: |
+          set -eu
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            range="$(git merge-base "$PR_BASE" "$PR_HEAD")..$PR_HEAD"
+          elif [ -n "${PUSH_BEFORE//0/}" ] && git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
+            range="$PUSH_BEFORE..$PUSH_AFTER"
+          else
+            # New branch: scan just the tip commit.
+            range="$PUSH_AFTER~1..$PUSH_AFTER"
+          fi
+          echo "Scanning commit range: $range"
+          gitleaks git --log-opts="$range" --redact --verbose --exit-code 1 .
+
+  compose-lint:
+    if: github.event_name != 'push' || !github.event.deleted
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install PyYAML==6.0.3
+      - name: Compose guardrails
+        run: python scripts/compose-lint.py
+      - name: Templates carry no secret values
+        run: |
+          set -eu
+          # Every required secret must be empty in the committed templates;
+          # `make init-env` generates local values.
+          for f in .env.secrets.example .env.example; do
+            if python scripts/local-secrets.py --check "$f" 2>/dev/null; then
+              echo "$f unexpectedly contains values for required secrets" >&2
+              exit 1
+            fi
+            python - "$f" <<'PY'
+          import re, sys
+          sys.path.insert(0, "scripts")
+          from importlib import import_module
+          mod = import_module("local-secrets")
+          text = open(sys.argv[1], encoding="utf-8").read()
+          bad = [k for k in mod.REQUIRED_SECRETS
+                 if re.search(rf"^{k}=\S", text, re.M)]
+          if bad:
+              sys.exit(f"{sys.argv[1]}: non-empty template values for {bad}")
+          print(f"{sys.argv[1]}: all required secrets empty")
+          PY
+          done
+      - name: make init-env generates a passing secret set
+        run: |
+          set -eu
+          tmp=$(mktemp -d)
+          cp .env.secrets.example "$tmp/.env.secrets"
+          python scripts/local-secrets.py --fill "$tmp/.env.secrets"
+          python scripts/local-secrets.py --check "$tmp/.env.secrets"

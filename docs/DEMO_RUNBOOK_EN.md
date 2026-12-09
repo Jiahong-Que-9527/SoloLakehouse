@@ -196,7 +196,7 @@ Open each endpoint and verify expected behavior:
 | MLflow UI | `http://localhost:5000` | Page opens without invalid host header error |
 | Dagster UI | `http://localhost:3000` | Latest `demo_data_flow_job` run visible |
 | OpenMetadata | `http://localhost:8585` | Page opens |
-| Superset | `http://localhost:8088` | Login works (`admin / admin` by default) |
+| Superset | `http://localhost:8088` | Login works (`admin` / `SUPERSET_ADMIN_PASSWORD` from `.env.secrets`) |
 
 ---
 

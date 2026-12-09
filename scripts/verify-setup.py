@@ -65,7 +65,7 @@ def check_minio() -> StatusTuple:
         )
         secret_key = os.environ.get(
             "S3_SECRET_KEY",
-            os.environ.get("MINIO_ROOT_PASSWORD", "sololakehouse123"),
+            os.environ.get("MINIO_ROOT_PASSWORD", ""),
         )
         client = Minio(minio_endpoint, access_key=access_key, secret_key=secret_key, secure=False)
         buckets = {bucket.name for bucket in client.list_buckets()}

@@ -19,7 +19,7 @@ class IcebergCatalogResource(ConfigurableResource):
     warehouse: str = DEFAULT_STORAGE_CONFIG.warehouse_uri.replace("s3a://", "s3://")
     s3_endpoint: str = "http://" + os.environ.get("MINIO_ENDPOINT", "localhost:9000")
     access_key: str = os.environ.get("S3_ACCESS_KEY", "sololakehouse")
-    secret_key: str = os.environ.get("S3_SECRET_KEY", "sololakehouse123")
+    secret_key: str = os.environ.get("S3_SECRET_KEY", "")
 
     def get_catalog(self):  # type: ignore[return]
         from ingestion.iceberg_io import get_catalog

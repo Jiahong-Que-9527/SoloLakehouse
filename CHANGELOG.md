@@ -6,6 +6,43 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [v2.6.2] - 2026-12-09
+
+Security and operability patch for the archived lakehouse platform
+(`release/2.6`, built from the pinned snapshot `741e6da`). It supersedes v2.6.1.
+
+### Security
+- v2.6.1 shipped publicly known default credentials (MinIO `sololakehouse123`,
+  PostgreSQL `postgres`, OpenMetadata MySQL root `password`, `openmetadata_password`,
+  `airflow_pass`, Airflow/Superset `admin`, the upstream quickstart Fernet key) and
+  published every port on all interfaces. **Treat those values as leaked** and rotate
+  them on any instance that ran v2.6.1.
+- om-mysql no longer runs the vendor init script that created
+  `openmetadata_user`/`airflow_user` with fixed passwords. A one-shot `om-db-users`
+  service creates or rotates both accounts from `OPENMETADATA_DB_PASSWORD` and
+  `AIRFLOW_DB_PASSWORD` on every start; the `airflow_pass` / `openmetadata_password`
+  fallbacks are removed.
+- The bundled Airflow admin (OpenMetadata ingestion) takes
+  `OPENMETADATA_AIRFLOW_ADMIN_PASSWORD` instead of the image default `admin`.
+- `SUPERSET_SECRET_KEY`, MinIO and PostgreSQL credentials are required (`${VAR:?}`);
+  templates carry empty values only, and code no longer falls back to `sololakehouse123`.
+- `make init-env` generates random values for every empty secret; `make setup` and
+  `make up*` run `make check-secrets` and refuse empty or publicly known defaults.
+
+### Operability (from the pinned snapshot, verified)
+- Every long-running service has `restart: unless-stopped`; one-shot jobs say `"no"`.
+- Every published port binds `127.0.0.1`; om-mysql and Elasticsearch are not published.
+
+### Guardrails
+- New `Guardrails` workflow: incremental gitleaks scan of new commits, and
+  `scripts/compose-lint.py` (restart policy, loopback ports, no secret fallbacks).
+
+### Docs and licence
+- README states this is the archived platform, links back to `main`, and warns
+  against public exposure. Broken CI badge and the MIT badge are replaced; the
+  LICENSE file now matches the repository's Apache-2.0 licence (earlier releases
+  remain available under the terms they were published with).
+
 ### V3 repository design — 2026-11-10
 
 - Add complete single-repository construction/migration/recovery design and responsibility READMEs; no hardware, IaC/chart/Flux deployment is implemented.

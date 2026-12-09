@@ -2,6 +2,30 @@
 
 <h1 align="center">SoloLakehouse</h1>
 
+<p align="center">
+  <a href="https://github.com/Jiahong-Que-9527/SoloLakehouse/actions/workflows/test.yml?query=branch%3Arelease%2F2.6"><img src="https://github.com/Jiahong-Que-9527/SoloLakehouse/actions/workflows/test.yml/badge.svg?branch=release/2.6" alt="CI (release/2.6)"></a>
+  <a href="https://github.com/Jiahong-Que-9527/SoloLakehouse/actions/workflows/guardrails.yml?query=branch%3Arelease%2F2.6"><img src="https://github.com/Jiahong-Que-9527/SoloLakehouse/actions/workflows/guardrails.yml/badge.svg?branch=release/2.6" alt="Guardrails (release/2.6)"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Apache-2.0 License"></a>
+</p>
+
+> [!IMPORTANT]
+> **This is the archived lakehouse platform of SoloLakehouse (`release/2.6`, v2.6.2).**
+> The current repository is a data and AI platform engineering portfolio:
+> see [`main`](https://github.com/Jiahong-Que-9527/SoloLakehouse/tree/main).
+> This branch receives only security and operability fixes.
+>
+> **Local use only — do not expose this stack to the public internet.** Every
+> UI and API binds `127.0.0.1`; reach a remote host over an SSH tunnel or a
+> private network. OpenMetadata, Airflow and Elasticsearch run with vendor
+> quickstart settings (Basic auth, bundled JWT keys, no TLS) that are not
+> hardened for public exposure. `make setup` generates random local passwords
+> and refuses to start with empty or publicly known default secrets.
+>
+> **Upgrading from v2.6.1 or older?** Those releases shipped public default
+> credentials (MinIO, PostgreSQL, OpenMetadata MySQL, Airflow, Superset, the
+> upstream Fernet key) and published ports on all interfaces. Treat those
+> values as leaked and rotate them; see [CHANGELOG](CHANGELOG.md#v262---2026-12-09).
+
 <p align="center"><strong>A personally operated data and AI platform, built on a lakehouse foundation</strong></p>
 
 <p align="center">
@@ -246,4 +270,4 @@ versions of rewritten entry documents are retained in the
 [pre-v3 archive](docs/history/pre-v3/README.md), with source hashes and commit
 provenance.
 
-[Project history](docs/history/README.md) · [Platform story](docs/platform-overview.md) · [MIT license](LICENSE)
+[Project history](docs/history/README.md) · [Platform story](docs/platform-overview.md) · [Apache-2.0 license](LICENSE)

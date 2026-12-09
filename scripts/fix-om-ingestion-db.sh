@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Reset the bundled Airflow MySQL user to the Compose defaults expected by slh-openmetadata-ingestion.
+# Re-apply the Airflow MySQL account password from .env.secrets (AIRFLOW_DB_PASSWORD).
+# The om-db-users service does this on every `compose up`; this is the manual equivalent.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -13,7 +14,7 @@ if [[ -f .env.secrets ]]; then
 fi
 
 AIRFLOW_USER="${AIRFLOW_DB_USER:-airflow_user}"
-AIRFLOW_PASSWORD="${AIRFLOW_DB_PASSWORD:-airflow_pass}"
+AIRFLOW_PASSWORD="${AIRFLOW_DB_PASSWORD:?AIRFLOW_DB_PASSWORD is required (set in .env.secrets)}"
 
 if [[ -z "${OPENMETADATA_MYSQL_ROOT_PASSWORD:-}" ]]; then
   echo "OPENMETADATA_MYSQL_ROOT_PASSWORD is required (set in .env.secrets)" >&2

@@ -158,7 +158,7 @@ If one service is still warming up, wait 10-30 seconds and run `make verify` aga
 | OpenMetadata | `http://localhost:8585` |
 | Superset | `http://localhost:8088` |
 
-Superset default credentials: `admin / admin`.
+Superset credentials: `admin` / the `SUPERSET_ADMIN_PASSWORD` generated in `.env.secrets` by `make init-env`.
 
 If all pages open after `make verify`, your environment is ready.
 

@@ -1,5 +1,6 @@
 # OpenMetadata 1.5.6 (Collate images) for the default v2.5 stack.
 # Env defaults: docker/openmetadata/openmetadata.env (generated from upstream compose; DB/ES hosts patched).
+# Every password below is required from .env (`make init-env` generates them); none has a fallback.
 
 services:
   om-mysql:
@@ -12,17 +13,13 @@ services:
       MYSQL_ROOT_PASSWORD: ${OPENMETADATA_MYSQL_ROOT_PASSWORD:?set OPENMETADATA_MYSQL_ROOT_PASSWORD in .env.secrets}
     # Internal-only: OpenMetadata services use the Compose network.
     #
-    # NOTE: this image's own /docker-entrypoint-initdb.d/mysql-script.sql
-    # unconditionally creates 'openmetadata_user'/'openmetadata_password' and
-    # 'airflow_user'/'airflow_pass' on first init, regardless of any env var
-    # set here or in openmetadata.env. Only MYSQL_ROOT_PASSWORD is genuinely
-    # controlled by this file (standard MySQL entrypoint behavior). Rotating
-    # the other two requires a live ALTER USER against the running container
-    # plus matching updates to openmetadata.env and this file's ingestion
-    # service block -- tracked as pending credential-rotation work, not a
-    # config-only fix.
+    # The vendor image's own init script creates 'openmetadata_user' and
+    # 'airflow_user' with public default passwords. It is replaced here by
+    # openmetadata/mysql-init/ (databases only); the application accounts are
+    # created and rotated from .env by the one-shot `om-db-users` service.
     volumes:
       - ./data/om-mysql:/var/lib/mysql
+      - ./openmetadata/mysql-init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test:
         [
@@ -55,16 +52,43 @@ services:
       timeout: 10s
       retries: 10
 
+  # Creates or rotates the MySQL application accounts from .env on every
+  # start (idempotent). No password has a fallback default.
+  om-db-users:
+    profiles: ["catalog"]
+    container_name: slh-om-db-users
+    image: docker.getcollate.io/openmetadata/db:1.5.6
+    restart: "no"
+    entrypoint: ["/bin/sh", "/om-db-users.sh"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${OPENMETADATA_MYSQL_ROOT_PASSWORD:?set OPENMETADATA_MYSQL_ROOT_PASSWORD in .env.secrets}
+      OM_DB_USER: ${OPENMETADATA_DB_USER:-openmetadata_user}
+      OM_DB_PASSWORD: ${OPENMETADATA_DB_PASSWORD:?set OPENMETADATA_DB_PASSWORD in .env.secrets}
+      AIRFLOW_DB_USER: ${AIRFLOW_DB_USER:-airflow_user}
+      AIRFLOW_DB_PASSWORD: ${AIRFLOW_DB_PASSWORD:?set AIRFLOW_DB_PASSWORD in .env.secrets}
+    volumes:
+      - ./openmetadata/db-users.sh:/om-db-users.sh:ro
+    depends_on:
+      om-mysql:
+        condition: service_healthy
+
   om-migrate:
     profiles: ["catalog"]
     container_name: slh-om-migrate
     image: docker.getcollate.io/openmetadata/server:1.5.6
+    restart: "no"
     command: ["./bootstrap/openmetadata-ops.sh", "migrate"]
     env_file:
       - openmetadata/openmetadata.env
+    environment:
+      DB_USER: ${OPENMETADATA_DB_USER:-openmetadata_user}
+      DB_USER_PASSWORD: ${OPENMETADATA_DB_PASSWORD:?set OPENMETADATA_DB_PASSWORD in .env.secrets}
+      DB_PASSWORD: ${OPENMETADATA_DB_PASSWORD:?set OPENMETADATA_DB_PASSWORD in .env.secrets}
     depends_on:
       om-mysql:
         condition: service_healthy
+      om-db-users:
+        condition: service_completed_successfully
       om-elasticsearch:
         condition: service_healthy
 
@@ -80,6 +104,9 @@ services:
     restart: "no"
     env_file:
       - openmetadata/openmetadata.env
+    environment:
+      DB_USER: ${OPENMETADATA_DB_USER:-openmetadata_user}
+      DB_USER_PASSWORD: ${OPENMETADATA_DB_PASSWORD:?set OPENMETADATA_DB_PASSWORD in .env.secrets}
     depends_on:
       om-mysql:
         condition: service_healthy
@@ -119,6 +146,13 @@ services:
       # matching Basic-auth user after om-bootstrap has restored its required
       # email configuration setting.
       AUTHORIZER_ADMIN_PRINCIPALS: "[${OPENMETADATA_ADMIN_PRINCIPAL:-admin}]"
+      DB_USER: ${OPENMETADATA_DB_USER:-openmetadata_user}
+      DB_USER_PASSWORD: ${OPENMETADATA_DB_PASSWORD:?set OPENMETADATA_DB_PASSWORD in .env.secrets}
+      DB_PASSWORD: ${OPENMETADATA_DB_PASSWORD:?set OPENMETADATA_DB_PASSWORD in .env.secrets}
+      # Basic-auth credentials OpenMetadata uses for the bundled Airflow API;
+      # must match AIRFLOW_ADMIN_PASSWORD of the ingestion service.
+      AIRFLOW_USERNAME: ${OPENMETADATA_AIRFLOW_ADMIN_USER:-admin}
+      AIRFLOW_PASSWORD: ${OPENMETADATA_AIRFLOW_ADMIN_PASSWORD:?set OPENMETADATA_AIRFLOW_ADMIN_PASSWORD in .env.secrets}
     ports:
       # Access the admin UI over an SSH tunnel on remote hosts. Do not expose
       # the initial Basic-auth account directly on the public network.
@@ -153,6 +187,8 @@ services:
         condition: service_healthy
       om-mysql:
         condition: service_healthy
+      om-db-users:
+        condition: service_completed_successfully
       openmetadata-server:
         condition: service_healthy
     environment:
@@ -163,12 +199,13 @@ services:
       DB_PORT: 3306
       AIRFLOW_DB: ${AIRFLOW_DB:-airflow_db}
       DB_SCHEME: mysql+pymysql
-      # 'airflow_user'/'airflow_pass' below are the om-mysql image's hardcoded
-      # init defaults (see the om-mysql service note above) -- they must match
-      # whatever the database actually has until a live credential rotation
-      # is done, so these are intentionally NOT required-with-no-default.
+      # The account itself is created/rotated by om-db-users from the same
+      # variables, so there is no vendor-default password to fall back to.
       DB_USER: ${AIRFLOW_DB_USER:-airflow_user}
-      DB_PASSWORD: ${AIRFLOW_DB_PASSWORD:-airflow_pass}
+      DB_PASSWORD: ${AIRFLOW_DB_PASSWORD:?set AIRFLOW_DB_PASSWORD in .env.secrets}
+      # The image's entrypoint otherwise creates the Airflow UI/API admin as admin/admin.
+      AIRFLOW_ADMIN_USER: ${OPENMETADATA_AIRFLOW_ADMIN_USER:-admin}
+      AIRFLOW_ADMIN_PASSWORD: ${OPENMETADATA_AIRFLOW_ADMIN_PASSWORD:?set OPENMETADATA_AIRFLOW_ADMIN_PASSWORD in .env.secrets}
     entrypoint: /bin/bash
     command: ["/opt/airflow/ingestion_dependency.sh"]
     expose:

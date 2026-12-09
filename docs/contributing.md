@@ -59,4 +59,4 @@ Significant design choices should be recorded as an ADR in **`docs/decisions/`**
 
 ## License
 
-By contributing, you agree your contributions are licensed under the same terms as the project (**MIT**, if that is the repo license).
+By contributing, you agree your contributions are licensed under the same terms as the project (**Apache-2.0**, see [LICENSE](../LICENSE)).

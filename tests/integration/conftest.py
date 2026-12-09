@@ -36,7 +36,7 @@ def minio_client() -> Minio:
     access_key = os.environ.get("S3_ACCESS_KEY", os.environ.get("MINIO_ROOT_USER", "sololakehouse"))
     secret_key = os.environ.get(
         "S3_SECRET_KEY",
-        os.environ.get("MINIO_ROOT_PASSWORD", "sololakehouse123"),
+        os.environ.get("MINIO_ROOT_PASSWORD", ""),
     )
 
     client = Minio(endpoint, access_key=access_key, secret_key=secret_key, secure=False)
