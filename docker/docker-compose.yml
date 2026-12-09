@@ -1,6 +1,10 @@
 services:
   minio:
-    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    # MinIO, Inc. no longer publishes minio/minio or minio/mc images (Docker Hub
+    # and quay.io pulls fail since late 2025; upstream is source-only). v2.6.2
+    # uses the Pigsty community rebuild of the same AGPL code, pinned by digest.
+    # Swap in your own build of github.com/minio/minio if you prefer.
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372
     container_name: slh-minio
     restart: unless-stopped
     environment:
@@ -20,7 +24,7 @@ services:
       start_period: 10s
 
   minio-init:
-    image: minio/mc:latest
+    image: pgsty/mc:RELEASE.2026-11-09T00-00-00Z@sha256:82b1c51de77aa7687d4d2c1a2b388dc7752528a64377c48a3e1271dcac39dbcf
     container_name: slh-minio-init
     depends_on:
       minio:

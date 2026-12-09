@@ -30,6 +30,10 @@ Security and operability patch for the archived lakehouse platform
   `make up*` run `make check-secrets` and refuse empty or publicly known defaults.
 
 ### Operability (from the pinned snapshot, verified)
+- MinIO, Inc. no longer publishes `minio/minio` / `minio/mc` images (pulls fail on
+  Docker Hub and quay.io), so a fresh `make setup` could not start. The stack now uses
+  the Pigsty community rebuild (`pgsty/minio`, `pgsty/mc`), pinned by digest; the
+  unpinned `minio/mc:latest` is gone.
 - Every long-running service has `restart: unless-stopped`; one-shot jobs say `"no"`.
 - Every published port binds `127.0.0.1`; om-mysql and Elasticsearch are not published.
 

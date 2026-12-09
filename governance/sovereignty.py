@@ -71,6 +71,22 @@ _KNOWN_IMAGES: dict[str, dict[str, str]] = {
         "phone_home": "false",
         "phone_home_notes": "Init container only; not a runtime dependency.",
     },
+    # v2.6.2: MinIO, Inc. stopped publishing container images; the default stack
+    # uses the Pigsty community rebuild of the same AGPL source, pinned by digest.
+    "pgsty/minio": {
+        "maintainer": "Pigsty project (community rebuild of MinIO, Inc. source)",
+        "origin_country": "unverified (community fork; upstream MinIO, Inc., US)",
+        "license": "AGPL-3.0",
+        "phone_home": "false",
+        "phone_home_notes": "Self-hosted object storage in default stack.",
+    },
+    "pgsty/mc": {
+        "maintainer": "Pigsty project (community rebuild of MinIO, Inc. source)",
+        "origin_country": "unverified (community fork; upstream MinIO, Inc., US)",
+        "license": "AGPL-3.0",
+        "phone_home": "false",
+        "phone_home_notes": "Init container only; not a runtime dependency.",
+    },
     "postgres": {
         "maintainer": "PostgreSQL Global Development Group (Docker Official Image)",
         "origin_country": "global open-source community",
