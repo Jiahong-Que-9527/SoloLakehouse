@@ -24,7 +24,9 @@ import yaml
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 LONG_RUNNING_POLICIES = {"unless-stopped", "always"}
 # `${VAR:-}` (optional, empty) is fine; `${VAR:-something}` is a hard-coded default.
-SECRET_FALLBACK = re.compile(r"\$\{(?P<name>[A-Z0-9_]*(?:PASSWORD|SECRET|_PASS)[A-Z0-9_]*):?-(?!\})")
+SECRET_FALLBACK = re.compile(
+    r"\$\{(?P<name>[A-Z0-9_]*(?:PASSWORD|SECRET|_PASS)[A-Z0-9_]*):?-(?!\})"
+)
 
 
 class _ComposeLoader(yaml.SafeLoader):
@@ -65,7 +67,9 @@ def lint_file(path: Path, inherited: frozenset[str] = frozenset()) -> list[str]:
         if line.lstrip().startswith("#"):
             continue
         for match in SECRET_FALLBACK.finditer(line):
-            problems.append(f"{rel}:{lineno}: secrets: ${{{match['name']}:-...}} has a fallback default")
+            problems.append(
+                f"{rel}:{lineno}: secrets: ${{{match['name']}:-...}} has a fallback default"
+            )
 
     document = yaml.load(text, Loader=_ComposeLoader) or {}  # noqa: S506 - SafeLoader subclass
     services = document.get("services") or {}
@@ -84,7 +88,9 @@ def lint_file(path: Path, inherited: frozenset[str] = frozenset()) -> list[str]:
             problems.append(f"{rel}: service '{name}': restart: unsupported policy {restart!r}")
         for port in service.get("ports") or []:
             if not _port_is_loopback(port):
-                problems.append(f"{rel}: service '{name}': ports: {port!r} is not bound to 127.0.0.1")
+                problems.append(
+                    f"{rel}: service '{name}': ports: {port!r} is not bound to 127.0.0.1"
+                )
     return problems
 
 
