@@ -33,7 +33,10 @@ Implemented and accepted locally, 2026-11-20 (agent run; k3d cluster
   (server + alertmanager) and `grafana` from `monitoring-values.yaml`, with
   alerts routed to a host webhook receiver (`receiver.py`) writing JSONL
   evidence. Grafana is reachable via port-forward with a provisioned
-  Prometheus datasource.
+  Prometheus datasource. The Grafana admin password is read from the
+  `grafana-admin` Secret (keys `admin-user` / `admin-password`, created from
+  `$GRAFANA_ADMIN_PASSWORD` before `helm install`); it is not stored in the
+  values file.
 - **Acceptance 1 (baseline):** 555 requests at ~9.2 rps for 60 s against
   the production release; Prometheus recorded exactly 555 200s on the
   quality route (0 503s); p95 latency 4.75 ms; both pods reported

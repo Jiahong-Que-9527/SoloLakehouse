@@ -72,7 +72,7 @@ identical across all four release rows.
 
 ## Identities used
 
-- Local operator: project owner `jiahongque25@gmail.com` (OAuth, user mode).
+- Local operator: project owner `owner@example.invalid` (OAuth, user mode).
 - CI plan/apply and image push: `github-deployer@slh-gcp-test.iam
   .gserviceaccount.com` via Workload Identity Federation, repo-scoped.
 - Runtime: `energy-job@slh-gcp-test.iam.gserviceaccount.com` — objectCreator

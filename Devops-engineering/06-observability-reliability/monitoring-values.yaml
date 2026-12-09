@@ -94,7 +94,13 @@ pushgateway:
   enabled: false
 
 grafana:
-  adminPassword: energy-d06
+  # Admin credentials come from a Kubernetes Secret, never from this file.
+  # Create it before installing the chart, e.g.:
+  #   kubectl -n monitoring create secret generic grafana-admin --from-literal=admin-user=admin --from-literal=admin-password="$GRAFANA_ADMIN_PASSWORD"
+  admin:
+    existingSecret: grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
   service:
     type: ClusterIP
   datasources:
