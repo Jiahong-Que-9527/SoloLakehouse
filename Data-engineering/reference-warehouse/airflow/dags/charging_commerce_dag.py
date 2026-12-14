@@ -21,7 +21,7 @@ Design rules honoured here (07-orchestration-airflow/docs/design.md):
   quality/contract tasks (freshness, build, verify) have `retries=0` so a bad
   batch fails loudly instead of silently retrying into the marts.
 
-Cloud Composer is explicitly out of scope (Free Tier / EUR 0 rule, AGENTS.md).
+Cloud Composer is explicitly out of scope (Free Tier / EUR 0 rule, docs/cost-policy.md).
 """
 
 from __future__ import annotations

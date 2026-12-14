@@ -51,9 +51,7 @@ Fork the repository as a unit and run only the selected project's checks
 or deployment. Record which capabilities were actually validated in the
 workspace, including job execution, streaming, lineage and audit access.
 
-The [local ECB project](../local/ecb-silver-pipeline/README.md) provides a
-policy-rate quality reference. The Databricks track uses the finance
-workloads described above.
+The Databricks track uses the finance workloads described above.
 
 ## Delivery priorities
 

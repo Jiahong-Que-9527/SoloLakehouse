@@ -35,7 +35,7 @@ Reference (read on demand): [Glossary](docs/glossary.md) · [ADR index](docs/adr
 ## Cloud target and cost boundary
 
 - **Single cloud target: GCP BigQuery (`slh-gcp-test`, `europe-west3`)** paired with **local DuckDB (`dbt-duckdb`)** for zero-cost offline CI. Databricks remains scoped exclusively to [databricks/](../databricks/README.md).
-- **Zero-cost rule:** every BigQuery exercise stays within the monthly BigQuery Free Tier (10 GB storage, 1 TB query scan) and uses no Cloud Composer, Cloud NAT, or always-on VMs. See the mandatory [GCP cost gate](../AGENTS.md).
+- **Zero-cost rule:** every BigQuery exercise stays within the monthly BigQuery Free Tier (10 GB storage, 1 TB query scan) and uses no Cloud Composer, Cloud NAT, or always-on VMs. See the mandatory [cost policy](../docs/cost-policy.md).
 - **Local runtime:** Python 3.12 managed with `uv`, SQLFluff for SQL style, and Apache Airflow running locally in standalone mode (with an optional Compose definition).
 
 ## Hybrid workload and data availability

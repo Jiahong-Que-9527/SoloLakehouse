@@ -109,7 +109,7 @@ Data-engineering/
 
 ## 4. Mandatory rules for every agent
 
-1. **Single cloud target & GCP cost gate:** BigQuery targets `slh-gcp-test` in `europe-west3` only, using `maximum_bytes_billed` caps and Free Tier limits (10 GB storage, 1 TB scan/month). Never provision Cloud Composer, Cloud NAT, static external IPs, or always-on VMs. Follow [AGENTS.md](../../AGENTS.md).
+1. **Single cloud target & GCP cost gate:** BigQuery targets `slh-gcp-test` in `europe-west3` only, using `maximum_bytes_billed` caps and Free Tier limits (10 GB storage, 1 TB scan/month). Never provision Cloud Composer, Cloud NAT, static external IPs, or always-on VMs. Follow the [cost policy](../../docs/cost-policy.md).
 2. **Python 3.12 & dependency isolation:** pin `requires-python = ">=3.12,<3.13"` in `reference-warehouse/pyproject.toml`. Keep `apache-airflow` in its own isolated `uv` environment under `reference-warehouse/airflow/` so Airflow dependencies never conflict with `dbt`.
 3. **Offline deterministic CI:** GitHub Actions PRs run exclusively against locked fixtures and `dbt-duckdb` (`--target duckdb`) with zero network calls or GCP credentials. Live source refreshes (`--live`) and BigQuery targets (`--target bq`) are explicit operator runs.
 4. **Cross-warehouse SQL parity:** write models once using dbt cross-db macros (`dbt.dateadd`, `dbt.datediff`, `dbt.date_trunc`, `dbt.safe_cast`, and project macros for safe division and target-conditional `partition_by`/`cluster_by`). Never fork separate SQL files for DuckDB vs BigQuery.

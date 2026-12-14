@@ -1,6 +1,6 @@
 # Energy Analytics API
 
-**G02 · Cloud delivery implemented and accepted** · [Google Cloud roadmap](../README.md) · [Design](docs/design.md) · [Implementation plan](docs/implementation.md) · [Execution plan](../../docs/superpowers/plans/2026-11-20-g02-energy-api.md) · [Verification evidence](docs/cloud-verification.md)
+**G02 · Cloud delivery implemented and accepted** · [Google Cloud roadmap](../README.md) · [Design](docs/design.md) · [Implementation plan](docs/implementation.md) · [Verification evidence](docs/cloud-verification.md)
 
 Expose approved energy indicators over a read-only API and measure its behavior under a bounded test load.
 

@@ -43,7 +43,7 @@ uv sync --locked && uv run --locked pytest
 
 Raw datasets, credentials and runtime state stay outside Git; the repository holds code, contracts, designs and evidence summaries.
 
-[Engineering roadmap](docs/roadmap.md) · [Aviation plan](Frankfurt-Airport-adsb-intelligence/docs/project-plan.md) · [Project template](project-template/README.md)
+[Engineering roadmap](docs/roadmap.md) · [Aviation plan](Frankfurt-Airport-adsb-intelligence/docs/project-plan.md)
 
 ## License
 

@@ -54,7 +54,7 @@ Every agent picking up a stage must verify:
 
 ## Decisions and rationale
 
-- **Single cloud target: GCP BigQuery (`europe-west3`), €0 Free Tier.** Chosen over Databricks Free Edition to avoid duplicating `databricks/`, avoid Free Edition concurrency/quota caps, and align directly with German DE roles (`dbt + BigQuery + Airflow`). No Cloud Composer or always-on cloud compute is provisioned ([GCP cost gate](../../AGENTS.md)).
+- **Single cloud target: GCP BigQuery (`europe-west3`), €0 Free Tier.** Chosen over Databricks Free Edition to avoid duplicating `databricks/`, avoid Free Edition concurrency/quota caps, and align directly with German DE roles (`dbt + BigQuery + Airflow`). No Cloud Composer or always-on cloud compute is provisioned ([cost policy](../../docs/cost-policy.md)).
 - **Python 3.12 pin.** Selected for full stability across `dbt-core`, `dbt-duckdb`, `dbt-bigquery`, `sqlfluff`, and `apache-airflow`.
 - **Hybrid real + synthetic data.** Real German public registries/feeds (BNetzA Ladesäulenregister CC BY 4.0, SMARD, ECB) provide realistic cleaning/calendar challenges; seeded synthetic commerce streams anchor deterministic revenue-conservation and late-arrival invariants. Locked fixtures keep CI 100% offline.
 - **Separate Airflow virtual environment from dbt.** `apache-airflow` and `dbt` maintain isolated `uv` dependency groups/environments; Airflow invokes `dbt` via isolated CLI/virtualenv execution to prevent dependency conflicts.

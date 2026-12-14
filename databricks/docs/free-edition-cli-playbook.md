@@ -1,6 +1,6 @@
 # Databricks Free Edition & CLI Playbook
 
-This track (`databricks/01..06`) runs on **Databricks Free Edition** (**€0**, Serverless compute) so it requires **no GCP billing upgrade** (respecting the repository [GCP cost gate](../../AGENTS.md)) and **no local Java/PySpark installation** for unit tests and CI.
+This track (`databricks/01..06`) runs on **Databricks Free Edition** (**€0**, Serverless compute) so it requires **no GCP billing upgrade** (respecting the repository [cost policy](../../docs/cost-policy.md)) and **no local Java/PySpark installation** for unit tests and CI.
 
 ## 1. Platform constraints on Free Edition
 

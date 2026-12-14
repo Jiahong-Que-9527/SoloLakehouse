@@ -12,9 +12,8 @@ variable "region" {
 }
 
 variable "billing_account" {
-  description = "Billing account id for the budget alert (Free Trial account)."
+  description = "Billing account id for the budget alert. Pass the value with -var or a tfvars file."
   type        = string
-  default     = "01FCE3-C90698-BFE584"
 }
 
 variable "monthly_budget_eur" {

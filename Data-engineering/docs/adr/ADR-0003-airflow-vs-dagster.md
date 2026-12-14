@@ -15,7 +15,7 @@ tracks optimize for different demonstration goals:
   and clear-task recovery. [Mlops-engineering M08](../../../Mlops-engineering/08-orchestration-dagster/README.md)
   already demonstrates **Dagster** on the ML side, so the portfolio as a whole
   covers both tools regardless of this choice.
-- Everything runs locally in WSL2 under the €0 rule (AGENTS.md); Cloud
+- Everything runs locally in WSL2 under the €0 rule ([cost policy](../../../docs/cost-policy.md)); Cloud
   Composer and any managed scheduler are out of scope.
 
 ## Decision
@@ -57,5 +57,5 @@ backfill windows from `dag_run.conf` to dbt `--vars`.
 | **Dagster** (software-defined assets over the dbt models) | Best-in-class asset lineage and partition backfills, and it would deduplicate the freshness/conservation gates as asset checks — but M08 already demonstrates it on this portfolio; using it here again would hide the industry-default Airflow skillset (scheduler semantics, clear/retry drill, catchup backfills) that E07 exists to show. |
 | `astronomer-cosmos` (render dbt DAG as Airflow tasks) | Strong choice for many-model projects, but it re-expresses dbt's own DAG inside Airflow and hides the deliberate two-phase `run → build` ordering (fresh-warehouse unit-test constraint, E05/E06) behind generated tasks; five explicit tasks keep the contract gates legible. |
 | cron + shell scripts | No run history, no state visualization, no clear-task recovery, no backfill primitive — the exact gaps E07 must close. |
-| Cloud Composer / MWAA | Violates the €0 / Free-Tier rule (AGENTS.md §GCP cost gate); explicitly out of scope in design §1. |
+| Cloud Composer / MWAA | Violates the €0 / Free-Tier rule ([cost policy](../../../docs/cost-policy.md)); explicitly out of scope in design §1. |
 | Prefect | Would add a third orchestrator paradigm to the portfolio without demonstrating anything M08 or Airflow already cover. |

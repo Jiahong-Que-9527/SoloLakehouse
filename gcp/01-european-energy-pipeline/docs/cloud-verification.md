@@ -82,14 +82,13 @@ identical across all four release rows.
 
 Billing account `<BILLING_ACCOUNT_ID>` for the acceptance day
 (2026-11-20): **Total €0.00** — usage was fully offset by free-tier
-discounts and trial credits, and the Free Trial banner shows €0 of
-€269 used. The per-service breakdown for `slh-gcp-test` is pending
+discounts and trial credits. The per-service breakdown for `slh-gcp-test` is pending
 the billing-data lag; expected drivers are Artifact Registry image
 storage (~570 MB), negligible BigQuery storage for 672 rows, and four
 Cloud Run executions billed by CPU-time only. Charges visible in the
 report from sibling projects on the same billing account (e.g. Vertex
-AI usage from `sololakehouse`) are not G01 charges — this repo's GCP
-cost gate ([AGENTS.md](../../AGENTS.md)) exists to keep it that way.
+AI usage from `sololakehouse`) are not G01 charges — this repo's
+[cost policy](../../../docs/cost-policy.md) exists to keep it that way.
 
 ## Out of scope (unchanged, design §2)
 
