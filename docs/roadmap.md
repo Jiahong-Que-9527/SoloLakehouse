@@ -51,8 +51,7 @@ self-hosted implementation and its evidence are available in a pinned snapshot.
   2026-11-21) and forecasting MLOps has started
   ([G05](../gcp/05-energy-forecasting-mlops/README.md): pinned fixture, MW
   target and dataset validation landed 2026-11-22).
-- **Finance.** The [Local ECB Silver Pipeline](../local/ecb-silver-pipeline/README.md)
-  specifies and verifies cleaned policy-rate rows. The [Databricks ECB Delta
+- **Finance.** The [Databricks ECB Delta
   Lakehouse](../databricks/01-ecb-delta-lakehouse/README.md) builds a versioned
   Gold product from one daily exchange-rate series.
 - **DevOps delivery.** [DevOps Delivery
@@ -77,10 +76,6 @@ self-hosted implementation and its evidence are available in a pinned snapshot.
   recovery and byte-identical CLI reuse) and M09 (the delivery template
   extracted from what runs and the district-forecast second workload
   onboarded through it without touching the first).
-- **Platform engineering.** The [Local Self-hosted
-  Lakehouse](../local/self-hosted-lakehouse/README.md) starts with a fixture
-  query in Compose. K3s, Flux and recovery remain later project milestones.
-
 ## Delivery milestones
 
 1. **Implemented local foundations.** Maintain the aviation acquisition and

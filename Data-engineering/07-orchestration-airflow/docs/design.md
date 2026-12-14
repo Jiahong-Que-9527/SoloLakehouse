@@ -10,7 +10,7 @@ Orchestrate the end-to-end warehouse lifecycle (`ingest -> source freshness -> d
 |---|---|
 | Environment isolation | Dedicated `reference-warehouse/airflow/pyproject.toml` (`uv`) separate from `dbt` dependencies |
 | Local execution mode | `airflow standalone` (loopback web UI on `127.0.0.1:8080`, SQLite metadata, telemetry disabled) + optional `docker-compose.yml` |
-| Cloud Composer | Explicitly out of scope (violates Free Tier / €0 rule in [AGENTS.md](../../../AGENTS.md)) |
+| Cloud Composer | Explicitly out of scope (violates Free Tier / €0 rule in [cost policy](../../../docs/cost-policy.md)) |
 | Task structure | Explicit task dependencies: `ingest_raw -> dbt_source_freshness -> dbt_snapshot -> dbt_build_staging_to_marts -> verify_conservation` |
 | Parameterized backfill | DAG reads `{{ ds }}` / `dag_run.conf` (`backfill_start`, `backfill_end`, `target`) and passes `--vars` to dbt |
 | Failure & recovery | `retries=1` on transient ingestion, `retries=0` on quality/contract failures; recovery clears only the failed downstream task |

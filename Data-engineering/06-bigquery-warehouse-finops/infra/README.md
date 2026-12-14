@@ -4,7 +4,7 @@ Scope (design §4): datasets `de_raw`, `de_stg`, `de_int`, `de_mart`, `de_consum
 in `europe-west3`, one Authorized View (`de_consumer.v_daily_revenue` over
 `de_mart.fct_daily_revenue_v2`), and an optional analyst read split. **Zero
 paid resources, zero destroys** — every dataset carries `prevent_destroy`,
-and the [GCP cost gate](../../../AGENTS.md) requires the owner's explicit
+and the [cost policy](../../../docs/cost-policy.md) requires the owner's explicit
 approval before any apply.
 
 ## Two-phase apply (see views.tf header)

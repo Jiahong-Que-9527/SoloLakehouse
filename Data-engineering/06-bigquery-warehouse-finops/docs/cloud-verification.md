@@ -4,7 +4,7 @@
 **Outcome:** datasets + raw load + full `dbt build --target bq` green; guardrail
 and IAM drills all recorded; net cost **€0**.
 
-> **GCP cost gate (AGENTS.md):** the owner approved this live run on 2026-11-24
+> **[Cost policy](../../../docs/cost-policy.md):** the owner approved this live run on 2026-11-24
 > after the €0 cost plan (Free-Tier SKUs only, 0 destroys). Executed scope stayed
 > inside that approval; nothing was destroyed except artifacts created by this
 > session's own failed attempts (noted under *Deviations*).

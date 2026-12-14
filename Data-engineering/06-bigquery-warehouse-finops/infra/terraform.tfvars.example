@@ -1,5 +1,5 @@
 # Copy to terraform.tfvars (git-ignored) and fill in before applying.
-# Cost gate (AGENTS.md): present this plan to the owner before ANY apply.
+# Cost policy (docs/cost-policy.md): present this plan before ANY apply.
 
 project_id        = "slh-gcp-test"
 region            = "europe-west3"

@@ -123,7 +123,7 @@ throughout.
 
 ## Cost
 
-Same cost-gate discipline as G01 ([AGENTS.md](../../AGENTS.md)): the
+Same cost-gate discipline as G01 ([cost policy](../../../docs/cost-policy.md)): the
 G02 plan declared expected SKUs only (Cloud Run scale-to-zero, tiny
 BigQuery data, registry storage, monitoring free tier); every plan run —
 local and CI — confirmed **0 destroys** and no unexpected billable

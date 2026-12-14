@@ -11,7 +11,7 @@
 Use **GCP BigQuery** in project `slh-gcp-test`, region `europe-west3`, as the single cloud target:
 
 - BigQuery Free Tier only (10 GB storage, 1 TB query scan/month); `maximum_bytes_billed` caps every query (see [E06 design](../../06-bigquery-warehouse-finops/docs/design.md)).
-- Local DuckDB (`dbt-duckdb`) remains the CI/default target; `--target bq` runs are explicit operator actions under the [GCP cost gate](../../../AGENTS.md).
+- Local DuckDB (`dbt-duckdb`) remains the CI/default target; `--target bq` runs are explicit operator actions under the [cost policy](../../../docs/cost-policy.md).
 - No Cloud Composer, Cloud NAT, always-on VMs, or paid SKUs.
 
 ## Consequences

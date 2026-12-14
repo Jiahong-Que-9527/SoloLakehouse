@@ -1,6 +1,6 @@
 # Design: E06 · BigQuery warehouse and FinOps
 
-**E06 · Design specification (planned).** [Brief](../README.md) · [Implementation plan](implementation.md) · [GCP cost gate](../../../AGENTS.md)
+**E06 · Design specification (planned).** [Brief](../README.md) · [Implementation plan](implementation.md) · [cost policy](../../../docs/cost-policy.md)
 
 Run the identical E02–E05 `dbt` project against live **Google BigQuery** in `slh-gcp-test` (`europe-west3`) using `--target bq`, enforce daily partitioning and clustering on fact tables, expose one read-only Authorized View, and measure scan cost savings in `INFORMATION_SCHEMA.JOBS`.
 
@@ -47,7 +47,7 @@ BigQuery: de_raw.* ---> dbt snapshot & dbt build --target bq
 
 ## 6. Delivery and cost
 
-Total test dataset size is a few MBs (`< 0.01%` of BigQuery's 10 GB/month Free Tier storage and 1 TB/month scan allowance). Every cloud plan must obey [AGENTS.md](../../../AGENTS.md): verify `0 destroys` and Free Tier SKUs before applying.
+Total test dataset size is a few MBs (`< 0.01%` of BigQuery's 10 GB/month Free Tier storage and 1 TB/month scan allowance). Every cloud plan must obey the [cost policy](../../../docs/cost-policy.md): verify `0 destroys` and Free Tier SKUs before applying.
 
 ## 7. Acceptance criteria
 
