@@ -1,4 +1,4 @@
-# [李淳风·2026-11-20] Inputs for the G01 cloud delivery.
+# Inputs for the G01 cloud delivery.
 
 variable "project_id" {
   description = "GCP project id for the G01 test delivery (single-purpose test project)."

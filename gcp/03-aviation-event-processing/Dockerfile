@@ -1,4 +1,4 @@
-# [Kimi·2026-11-21] Cloud Run job image for the aviation event consumer.
+# Cloud Run job image for the aviation event consumer.
 # Build: docker build -t aviation-event-processing:dev .
 # The job drains the pull subscription up to MAX_MESSAGES deliveries and exits;
 # Terraform supplies the entrypoint environment (PUBSUB_SUBSCRIPTION, BQ_DATASET,

@@ -1,4 +1,4 @@
-# [李淳风·2026-11-20] Cloud Run job image for the energy publisher (Task 1.2).
+# Cloud Run job image for the energy publisher (Task 1.2).
 # Build: docker build -t energy-pipeline:dev .
 # The job command is supplied by Terraform: publish-cloud --mode sample --from ... --until ...
 FROM python:3.12-slim

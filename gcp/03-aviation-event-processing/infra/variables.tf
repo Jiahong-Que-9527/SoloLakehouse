@@ -1,4 +1,4 @@
-# [Kimi·2026-11-21] Inputs for the G03 event-processing delivery.
+# Inputs for the G03 event-processing delivery.
 
 variable "project_id" {
   description = "GCP project id for the G03 test delivery (same single-purpose test project as G01/G02)."

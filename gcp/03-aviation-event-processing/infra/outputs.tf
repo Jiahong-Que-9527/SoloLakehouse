@@ -1,4 +1,4 @@
-# [Kimi·2026-11-21] Outputs for the G03 event-processing delivery.
+# Outputs for the G03 event-processing delivery.
 
 output "events_topic" {
   description = "Events topic the generator publishes to."

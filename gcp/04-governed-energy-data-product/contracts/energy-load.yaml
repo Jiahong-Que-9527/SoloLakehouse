@@ -1,4 +1,4 @@
-# [Kimi·2026-11-21] Contract for the first product: German actual load from G01.
+# Contract for the first product: German actual load from G01.
 # Thresholds are specified here, not hidden in code (design section 4).
 data_product: energy-load
 version: 1.0.0

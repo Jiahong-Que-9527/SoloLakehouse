@@ -1,4 +1,4 @@
-# [李淳风·2026-11-20] Inputs for the G02 API delivery.
+# Inputs for the G02 API delivery.
 
 variable "project_id" {
   description = "GCP project id for the G02 test delivery (same single-purpose test project as G01)."

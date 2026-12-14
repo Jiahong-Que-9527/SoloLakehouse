@@ -1,4 +1,4 @@
-# [李淳风·2026-11-20] Cloud Run service image for the Energy Analytics API (Task 0.1).
+# Cloud Run service image for the Energy Analytics API (Task 0.1).
 # Build: docker build -t energy-analytics-api:dev .
 # Cloud Run injects PORT; defaults to 8080 locally.
 FROM python:3.12-slim

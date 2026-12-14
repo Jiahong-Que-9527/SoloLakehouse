@@ -1,4 +1,4 @@
-# [李淳风·2026-11-20] G01 cloud delivery: services, raw bucket, dataset and
+# G01 cloud delivery: services, raw bucket, dataset and
 # tables, Artifact Registry, runtime identity, Cloud Run job, weekly scheduler.
 #
 # Deliberately NOT here (chicken-and-egg, see infra/BOOTSTRAP.md):

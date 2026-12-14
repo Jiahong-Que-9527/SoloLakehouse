@@ -1,4 +1,4 @@
-# [GLM·2026-11-21] Inputs for the Frankfurt Airport 03 cloud delivery.
+# Inputs for the Frankfurt Airport 03 cloud delivery.
 
 variable "project_id" {
   description = "GCP project id for the Frankfurt Airport 03 delivery (shared test project)."

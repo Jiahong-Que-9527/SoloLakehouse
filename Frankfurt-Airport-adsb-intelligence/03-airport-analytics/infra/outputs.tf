@@ -1,4 +1,4 @@
-# [GLM·2026-11-21] Outputs consumed by the ingest job and the workflows.
+# Outputs consumed by the ingest job and the workflows.
 
 output "landing_bucket" {
   description = "Landing bucket that receives Gold releases (create-only upload)."

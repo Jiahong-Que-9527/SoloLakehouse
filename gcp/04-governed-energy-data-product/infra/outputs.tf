@@ -1,4 +1,4 @@
-# [Kimi·2026-11-21] Outputs for the G04 governed-release delivery.
+# Outputs for the G04 governed-release delivery.
 
 output "dataset_id" {
   description = "BigQuery dataset holding release ledger, quarantine and published views."
