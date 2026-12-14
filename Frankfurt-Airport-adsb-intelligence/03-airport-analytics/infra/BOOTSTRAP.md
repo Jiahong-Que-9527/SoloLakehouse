@@ -29,14 +29,14 @@ including the scheduler display name, before applying.
 ## One-time grant for the budget resource
 
 `google_billing_budget` needs budget-management rights on the billing
-account `01FCE3-C90698-BFE584`. The budget IAM roles are not grantable
+account `<BILLING_ACCOUNT_ID>`. The budget IAM roles are not grantable
 directly (there is no `roles/billing.budgetsEditor`); the least-privilege
 predefined role is Billing Account Costs Manager. Billing-account IAM
 cannot be granted through this project's Terraform, so run once as the
 owner (done 2026-11-21):
 
 ```bash
-gcloud billing accounts add-iam-policy-binding 01FCE3-C90698-BFE584 \
+gcloud billing accounts add-iam-policy-binding <BILLING_ACCOUNT_ID> \
   --member "serviceAccount:github-deployer@slh-gcp-test.iam.gserviceaccount.com" \
   --role roles/billing.costsManager
 ```

@@ -1,7 +1,5 @@
 # Cloud Platform Factory implementation plan
 
-<!-- [房玄龄·2026-11-17] Document implementation order and acceptance evidence. -->
-
 **Status:** complete — all five steps landed 2026-11-23. See the [acceptance record](../evidence/g06-acceptance.md) and [BOOTSTRAP](../infra/BOOTSTRAP.md).
 
 ## First delivery

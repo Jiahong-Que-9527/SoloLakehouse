@@ -1,9 +1,5 @@
 # Delivery plan
 
-<!-- [Antigravity·2026-11-23] Initialize Data Engineering delivery plan. -->
-<!-- [Antigravity·2026-11-23] Add stage-to-file ownership map and agent session handoff checklist. -->
-<!-- [ZCode·2026-11-23] E07 ADR moved to docs/adr/ADR-0003; E03 v1→v2 change resolved as non-breaking additive by data-contract v1.1. -->
-
 ## Intended outcome
 
 From a fresh checkout and a deterministic seed + locked German open-data fixtures, an engineer can ingest raw charging, roaming, station, price, and FX feeds with quarantine and resume guarantees, transform them through a tested and contract-enforced Kimball star schema in `dbt` (running locally on DuckDB in CI and on GCP BigQuery in `europe-west3`), handle 48-hour late settlements and SCD Type 2 attribute history idempotently, ship changes with Slim CI, orchestrate and recover runs via Apache Airflow, and onboard a second source from the extracted project template.

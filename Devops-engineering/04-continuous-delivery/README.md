@@ -1,9 +1,5 @@
 # D04 · Continuous delivery
 
-<!-- [房玄龄·2026-11-17] Initialize DevOps delivery project planning. -->
-
-<!-- [GLM·2026-11-20] Implement the manifest-driven deployer and record the acceptance runs. -->
-
 **Status:** accepted 2026-11-20 · [Roadmap](../README.md) · [Evidence guide](../docs/evidence-guide.md)
 
 Deploy a qualified image into an isolated local Compose environment and exercise recovery by digest.
@@ -24,7 +20,7 @@ D05 reuses the image, approval identity and smoke criteria.
 
 ## Evidence
 
-Implemented and accepted locally, 2026-11-20 (agent run in WSL Ubuntu,
+Implemented and accepted locally, 2026-11-20 (run in WSL Ubuntu,
 docker via the non-default daemon socket):
 
 - **Design:** `deploy.py` deploys from versioned manifests in
@@ -60,8 +56,6 @@ docker via the non-default daemon socket):
   `sha256:86c6495d…`) — plus the smoke criteria: poll
   `/v1/quality/latest` on the manifest's port, expect HTTP 200 and the
   manifest's expected report identity within 90 s.
-
-<!-- [房玄龄·2026-11-17] Add the planned implementation sequence and portfolio evidence. -->
 
 ## Development sequence
 

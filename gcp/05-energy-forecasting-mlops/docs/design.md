@@ -84,6 +84,4 @@ Training uses the small fixture and CPU. The pipeline runs on demand. The online
 
 G06 may template the pipeline trigger later. This project keeps its own registry and its own prediction table.
 
-<!-- [房玄龄·2026-11-17] Document implementation order and acceptance evidence. -->
-
 [Implementation sequence and evidence](implementation.md)

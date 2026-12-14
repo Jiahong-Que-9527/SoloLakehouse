@@ -1,6 +1,6 @@
 name: Aviation analytics cloud
 
-# [GLM·2026-11-21] Frankfurt Airport 03 M2. plan = PRs only (WIF); apply = main only,
+# Frankfurt Airport 03 M2. plan = PRs only (WIF); apply = main only,
 # gated by the `gcp-test` environment (required reviewer). No image build:
 # M2 is infrastructure only, the ingest job arrives with M3.
 on:

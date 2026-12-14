@@ -1,7 +1,5 @@
 # Frankfurt Airport ADS-B Intelligence
 
-<!-- [GLM·2026-11-20] Record the cloud-neutral MLflow substitution for Vertex AI (ADR-005). -->
-
 Build an aviation data foundation for Frankfurt Airport (ICAO `EDDF`) from
 OpenSky Network state vectors. The programme starts with a reliable historical
 acquisition tool and grows through transformation, a governed data release, a

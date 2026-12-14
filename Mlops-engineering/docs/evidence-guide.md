@@ -1,7 +1,5 @@
 # Acceptance evidence
 
-<!-- [魏征·2026-11-21] Initialize evidence recording rules. -->
-
 All stages start as planned. Mark a stage accepted after its listed checks have run and link the results from its stage README.
 
 ## Record for each run

@@ -1,10 +1,5 @@
 # One-time cloud bootstrap
 
-<!-- [李淳风·2026-11-20] Written for Task 2.1 (plan: docs/implementation.md). These
-commands are deliberately OUTSIDE `main.tf`: the Terraform state bucket and the
-GitHub deploy identity cannot create themselves (chicken-and-egg). Run them once
-with the project owner's `gcloud` identity, then never again. -->
-
 Run everything from WSL with `gcloud` authenticated (`gcloud auth login` done)
 and the project selected (`gcloud config set project …`).
 

@@ -83,6 +83,4 @@ Budgets are small and named per stack. Resources are destroyed at the end of the
 
 When G02 and G04 are stable, their resource lists become the `api` and `governed` modules. A module is added here only after that project has one successful apply of its own. This factory does not become a hidden dependency of G01.
 
-<!-- [房玄龄·2026-11-17] Document implementation order and acceptance evidence. -->
-
 [Implementation sequence and evidence](implementation.md)

@@ -1,6 +1,6 @@
 # 01 · OpenSky Acquisition
 
-**Runtime:** WSL Ubuntu. Data stays on this machine, backed up to a second disk.
+**Runtime:** WSL Ubuntu (uses `fcntl`; Linux/WSL only). Data stays on this machine, backed up to a second disk.
 
 Build a reliable, reproducible tool that collects two years of OpenSky state
 vectors for a 75 km region around `EDDF` and keeps them as a traceable Parquet

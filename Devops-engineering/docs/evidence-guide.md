@@ -1,7 +1,5 @@
 # Acceptance evidence
 
-<!-- [房玄龄·2026-11-17] Initialize DevOps delivery project planning. -->
-
 All phases start as planned. Mark a phase accepted after its listed checks have run and link the results from its phase README.
 
 ## Record for each run

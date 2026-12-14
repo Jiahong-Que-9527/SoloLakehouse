@@ -1,7 +1,5 @@
 # Financial ETL Automation
 
-<!-- [房玄龄·2026-11-15] Define independent platform projects and planned acceptance. -->
-
 **D02 · Accepted on Databricks Free Edition (2026-11-24)** · [Databricks roadmap](../README.md) · [Playbook](../docs/free-edition-cli-playbook.md) · [Design](docs/design.md) · [Implementation plan](docs/implementation.md)
 
 Package the financial transforms as a deployable Databricks workflow with explicit dependencies, retries and observable runs.
@@ -55,5 +53,3 @@ also requires `DATABRICKS_PROD_WORKSPACE_USER` for its fixed private workspace p
 
 - Runs on **Databricks Free Edition** Serverless compute with 4 sequential tasks (`ingest -> transform -> quality -> publish`), staying within the 5-concurrent-task limit.
 - Tested in CI and validated at deployment. The **Databricks CLI** uses PAT authentication (`databricks bundle deploy` / `run`, see [Free Edition & CLI Playbook](../docs/free-edition-cli-playbook.md)). Keep job schedules paused after verification.
-
-<!-- [房玄龄·2026-11-17] Add implementation sequence and acceptance evidence. -->

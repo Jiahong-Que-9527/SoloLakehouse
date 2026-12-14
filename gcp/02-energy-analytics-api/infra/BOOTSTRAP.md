@@ -1,10 +1,5 @@
 # G02 bootstrap additions
 
-<!-- [李淳风·2026-11-20] G02 reuses G01's bootstrap wholesale (state bucket,
-github-deployer SA + grant set, WIF pool/provider, enabled APIs) — see
-`gcp/01-european-energy-pipeline/infra/BOOTSTRAP.md`. Only two deltas, both
-run once before the first PR plan / main apply. -->
-
 Run everything from WSL with `gcloud` authenticated and the project selected.
 
 ## 0. Variables

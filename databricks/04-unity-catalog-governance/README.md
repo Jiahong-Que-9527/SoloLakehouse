@@ -1,7 +1,5 @@
 # Unity Catalog Governance
 
-<!-- [房玄龄·2026-11-15] Define independent platform projects and planned acceptance. -->
-
 **D04 · Accepted on Free Edition** · [Databricks roadmap](../README.md) · [Playbook](../docs/free-edition-cli-playbook.md) · [Design](docs/design.md) · [Implementation](docs/implementation.md) · [Runbook](docs/free-edition-run.md) · [Workspace evidence](evidence/free-edition-acceptance.json)
 
 Define and test data access, quality and provenance for producer, analyst and ML roles in a shared financial lakehouse.
@@ -31,5 +29,3 @@ Unity Catalog, permissions, lineage, quality checks and workspace audit evidence
 ### D05 handoff
 
 The approved feature projection is `release_id`, `series_key`, `observation_date` and `fx_rate`. Filter the evidence's `forecast_feature` view to release `corrected` for a deployment smoke test. The evidence also pins Gold Delta version 2 and its source batch. The single synthetic observation is sized for governance verification.
-
-<!-- [房玄龄·2026-11-17] Add implementation sequence and acceptance evidence. -->

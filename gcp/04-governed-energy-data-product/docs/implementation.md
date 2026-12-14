@@ -1,7 +1,5 @@
 # Governed Energy Data Product implementation plan
 
-<!-- [房玄龄·2026-11-17] Document implementation order and acceptance evidence. -->
-
 **Status:** first delivery recorded (2026-11-21). [Project brief](../README.md), [technical design](design.md), [cloud verification](cloud-verification.md).
 
 **Sequence steps 1–2 done (2026-11-21, local only).** The expected state was

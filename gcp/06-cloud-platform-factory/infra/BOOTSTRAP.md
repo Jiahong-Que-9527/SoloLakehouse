@@ -11,7 +11,7 @@ Terraform lives inside the stacks and is destroyed with them.
 | Test project | `slh-gcp-test` | one project, dataset-level isolation (design §6) |
 | State bucket | `gs://slh-gcp-test-tfstate` | one prefix per stack: `g06/stacks/<name>` |
 | WIF pool + provider | `github-pool` / `github-provider` (global) | OIDC, attribute condition pins it to repo `Jiahong-Que-9527/SoloLakehouse`; no key material anywhere |
-| Billing account | `01FCE3-C90698-BFE584` | free trial |
+| Billing account | `<BILLING_ACCOUNT_ID>` | free trial |
 
 ## Created for G06
 

@@ -1,9 +1,5 @@
 # D07 · DevOps platform factory
 
-<!-- [房玄龄·2026-11-17] Initialize DevOps delivery project planning. -->
-
-<!-- [GLM·2026-11-21] Implement the template, onboard the freshness service and record the acceptance runs. -->
-
 **Status:** accepted 2026-11-21 · [Roadmap](../README.md) · [Evidence guide](../docs/evidence-guide.md)
 
 Turn common, proven delivery assets into a repeatable onboarding path.
@@ -24,7 +20,7 @@ Summarize the measured onboarding and recovery results alongside links to the ph
 
 ## Evidence
 
-Implemented and accepted locally, 2026-11-21 (agent run in WSL Ubuntu,
+Implemented and accepted locally, 2026-11-21 (run in WSL Ubuntu,
 k3d cluster `devops-d05`):
 
 - **Template** (`template/`): delivery assets only — a pyproject/Dockerfile
@@ -80,8 +76,6 @@ k3d cluster `devops-d05`):
   rollout restart for input-only changes. The `fixture:` versus `input:`
   values-key mismatch between the D05 naming and the D07 chart was also
   corrected in the onboarded service.
-
-<!-- [房玄龄·2026-11-17] Add the planned implementation sequence and portfolio evidence. -->
 
 ## Development sequence
 

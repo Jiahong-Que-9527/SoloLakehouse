@@ -2,8 +2,6 @@
 
 **E06 · Design specification (planned).** [Brief](../README.md) · [Implementation plan](implementation.md) · [GCP cost gate](../../../AGENTS.md)
 
-<!-- [ZCode·2026-11-23] Unify dataset name (de_consumer) and raw-upload size bound (< 10 MB); add per-query cap vs monthly free-tier allowance math. -->
-
 Run the identical E02–E05 `dbt` project against live **Google BigQuery** in `slh-gcp-test` (`europe-west3`) using `--target bq`, enforce daily partitioning and clustering on fact tables, expose one read-only Authorized View, and measure scan cost savings in `INFORMATION_SCHEMA.JOBS`.
 
 ## 1. Decisions

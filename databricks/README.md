@@ -1,8 +1,5 @@
 # Databricks project roadmap
 
-<!-- [房玄龄·2026-11-15] Record the platform projects, milestones and acceptance criteria. -->
-<!-- [房玄龄·2026-11-15] Define independent platform projects and planned acceptance. -->
-
 Start with Spark and Delta Lake, then progress through job deployment, incremental state, Unity Catalog, MLflow and reusable lakehouse environments. Financial
 data and versioned releases connect the projects. Each numbered directory is a standalone project. `docs/design.md` is the design and the README is the short brief. **D01** passed Databricks Free Edition verification. The roadmap below records the remaining stages.
 
@@ -61,5 +58,3 @@ workloads described above.
 ## Delivery priorities
 
 Free Edition completion is **6 of 6 stages (100%)**. D01–D05 were accepted within their documented scope. D06 meets its Free Edition scope with the reusable template, CI and a real reference run under one workspace identity. The multi-principal checks listed for D04 and D06 and other documented edition exclusions sit outside this completion measure. The D06 acceptance record details the skipped checks and the conditions for exercising them in another workspace. [D06 acceptance record](06-lakehouse-platform-factory/README.md#free-edition-status)
-
-<!-- [房玄龄·2026-11-17] Add implementation sequence and acceptance evidence. -->

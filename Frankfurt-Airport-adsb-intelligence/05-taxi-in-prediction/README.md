@@ -1,7 +1,5 @@
 # 05 · Taxi-in Prediction
 
-<!-- [GLM·2026-11-20] Replace the Vertex AI runtime with the cloud-neutral MLflow path; see docs/adr/ADR-005. -->
-
 **Runtime:** Local training first, packaged as a container; MLflow for experiment tracking and the model registry ([ADR-005](../docs/adr/ADR-005-cloud-neutral-training-and-model-registry.md)).
 
 Train and evaluate a model that predicts taxi-in time for arrivals at `EDDF`.

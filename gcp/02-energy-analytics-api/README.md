@@ -1,8 +1,5 @@
 # Energy Analytics API
 
-<!-- [房玄龄·2026-11-15] Define the G02 project brief. -->
-<!-- [房玄龄·2026-11-15] Define independent platform projects and planned acceptance. -->
-
 **G02 · Cloud delivery implemented and accepted** · [Google Cloud roadmap](../README.md) · [Design](docs/design.md) · [Implementation plan](docs/implementation.md) · [Execution plan](../../docs/superpowers/plans/2026-11-20-g02-energy-api.md) · [Verification evidence](docs/cloud-verification.md)
 
 Expose approved energy indicators over a read-only API and measure its behavior under a bounded test load.
@@ -23,5 +20,3 @@ Cloud Run, FastAPI, BigQuery and IAM.
 1. Test date filtering, an empty result, an invalid date range and a call made without permission.
 2. Deploy the service through CI. Verify that the runtime identity can read the approved view and is denied access to raw inputs.
 3. Run a small load test. Report the request rate, latency and error rate alongside the deployment and request IDs.
-
-<!-- [房玄龄·2026-11-17] Document implementation order and acceptance evidence. -->

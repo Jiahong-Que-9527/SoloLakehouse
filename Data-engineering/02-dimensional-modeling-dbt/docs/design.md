@@ -2,9 +2,6 @@
 
 **E02 · Design specification (planned).** [Brief](../README.md) · [Implementation plan](implementation.md)
 
-<!-- [ZCode·2026-11-23] Align mart naming with data-contract v1.1 (current-state dims as views; SCD2 in E04), bind dedup and revenue_date rules to the contract, and note freshness SLAs are injection-verified locally. -->
-<!-- [ZCode·2026-11-23] v1.3 alignment: staging stays 1:1 with raw; latest-event reduction moves to int_sessions_latest (contract §3.2). -->
-
 Establish the `dbt-core` + `dbt-duckdb` project over E01 Raw tables: source definitions with freshness SLAs, `staging` (`stg_*`), `intermediate` (`int_*`), and Kimball star-schema `marts` (`fct_charging_sessions`, `fct_daily_revenue`, `dim_stations`, `dim_tariffs`, `dim_date`), enforced by SQLFluff and path-scoped GitHub Actions CI.
 
 ## 1. Decisions

@@ -1,6 +1,6 @@
 name: Energy cloud delivery
 
-# [李淳风·2026-11-20] Plan: gcp/01-european-energy-pipeline/docs/implementation.md
+# Plan: gcp/01-european-energy-pipeline/docs/implementation.md
 # Task 1.4. test = no cloud access; plan = PRs only (WIF); build-push = main only;
 # apply = needs build-push, gated by the `gcp-test` environment (required reviewer).
 on:

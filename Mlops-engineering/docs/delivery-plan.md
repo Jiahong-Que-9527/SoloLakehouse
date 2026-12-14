@@ -1,7 +1,5 @@
 # Delivery plan
 
-<!-- [魏征·2026-11-21] Initialize ML engineering delivery planning. -->
-
 ## Current position (2026-11-23)
 
 - **M01 accepted.** `dataset-v001` released and gated — 32 files, 865,844 rows, 5.2 MB; same-seed regeneration reproduces every partition SHA-256; 27/27 validation checks pass. Evidence: [M01 acceptance record](../01-problem-and-data/evidence/m01-acceptance.md).

@@ -127,6 +127,4 @@ Record the checkpoint path, the Bronze version, and the query id.
 
 D04 may grant an analyst read access to the `primary_gold_transaction_metrics` view and deny the `primary_bronze` table. This project does not create those grants.
 
-<!-- [房玄龄·2026-11-17] Add implementation sequence and acceptance evidence. -->
-
 [Implementation sequence and evidence](implementation.md)

@@ -1,7 +1,5 @@
 # Reference workload · charging forecast
 
-<!-- [魏征·2026-11-21] Define the synthetic workload and the prediction task contract. -->
-
 The workload is a synthetic electric-vehicle charging network and the daily forecasting task run on it. All source for the Mlops-engineering project lives in this tree; stage directories hold designs and evidence only.
 
 ## Domain

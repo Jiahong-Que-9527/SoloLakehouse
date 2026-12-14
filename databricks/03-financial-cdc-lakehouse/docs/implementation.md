@@ -1,7 +1,5 @@
 # Financial CDC Lakehouse implementation plan
 
-<!-- [房玄龄·2026-11-17] Add implementation sequence and acceptance evidence. -->
-
 **Status:** accepted on Databricks Free Edition on 2026-11-24. [Brief](../README.md) · [Design](design.md)
 
 ## First delivery

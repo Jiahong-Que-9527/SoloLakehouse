@@ -1,11 +1,5 @@
 # G03 bootstrap additions
 
-<!-- [Kimi·2026-11-21] G03 reuses G01's bootstrap wholesale (state bucket,
-github-deployer SA + grant set, WIF pool/provider, enabled APIs) — see
-`gcp/01-european-energy-pipeline/infra/BOOTSTRAP.md`. Deltas: the image
-registry chicken-and-egg, one deployer role, and the Pub/Sub service agent
-warm-up. The resources themselves are free-tier SKUs. -->
-
 Run everything from WSL with `gcloud` authenticated and the project selected.
 
 ## As-built record — 2026-11-21 (owner approved, cost gate satisfied)

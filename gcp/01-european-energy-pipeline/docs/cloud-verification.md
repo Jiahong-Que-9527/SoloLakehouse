@@ -1,8 +1,5 @@
 # Cloud verification — G01 first cloud delivery
 
-<!-- [李淳风·2026-11-20] Task 3.4 acceptance evidence (plan: docs/implementation.md,
-Phase 3). Recorded live against project slh-gcp-test, region europe-west3. -->
-
 ## What was proven
 
 The energy pipeline publishes a versioned sample window to Cloud Storage and
@@ -83,7 +80,7 @@ identical across all four release rows.
 
 ## Cost
 
-Billing account `01FCE3-C90698-BFE584` for the acceptance day
+Billing account `<BILLING_ACCOUNT_ID>` for the acceptance day
 (2026-11-20): **Total €0.00** — usage was fully offset by free-tier
 discounts and trial credits, and the Free Trial banner shows €0 of
 €269 used. The per-service breakdown for `slh-gcp-test` is pending

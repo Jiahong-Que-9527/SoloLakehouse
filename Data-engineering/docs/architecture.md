@@ -1,7 +1,5 @@
 # Architecture and Agent Operating Blueprint
 
-<!-- [Antigravity·2026-11-23] Define end-to-end architecture, directory blueprint, and agent rules for Data-engineering/. -->
-
 ## 1. Vision and target proof
 
 `Data-engineering/` demonstrates end-to-end **Data Engineering** capability for mid-to-senior Data Engineer and Data Platform Engineer roles using **Python 3.12, SQL, dbt, DuckDB (local/CI), GCP BigQuery (`europe-west3`), and Apache Airflow**:
@@ -119,8 +117,6 @@ Data-engineering/
 6. **Worktree isolation:** verify you are in a dedicated branch/worktree for `Data-engineering/` work and never overwrite uncommitted work from sibling project sessions.
 
 ## 5. Data volumes, retention and free-tier budget
-
-<!-- [ZCode·2026-11-23] Add volume estimates and retention policy so FinOps (E06) and the free-tier gate have numbers to reconcile against. -->
 
 **Volume estimates (locked fixtures, deterministic):**
 

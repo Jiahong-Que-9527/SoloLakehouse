@@ -1,11 +1,5 @@
 # DevOps Delivery Engineering
 
-<!-- [房玄龄·2026-11-17] Make the DevOps project self-contained. -->
-
-<!-- [房玄龄·2026-11-17] Initialize DevOps delivery project planning. -->
-
-<!-- [GLM·2026-11-20] Implement D01 (service) and D02 (image and compose); record local evidence. -->
-
 Build the delivery and operating path for one small data service. The **Energy Data Quality Service** will expose quality results for synthetic energy snapshots while each phase adds a verifiable delivery or operating capability.
 
 **Status:** D01–D07 implemented and accepted with recorded evidence (D01–D02 accepted 2026-11-22 on a fresh GitHub checkout). The delivery path is complete end to end: reproducible development, container, CI with supply-chain checks, manifest-driven deploy with verified rollback, GitOps reconciliation drills, monitored incident drills, and a template that onboarded a second service with its own identity.

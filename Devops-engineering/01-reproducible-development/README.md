@@ -1,11 +1,5 @@
 # D01 · Reproducible development
 
-<!-- [房玄龄·2026-11-17] Make the DevOps project self-contained. -->
-
-<!-- [房玄龄·2026-11-17] Initialize DevOps delivery project planning. -->
-
-<!-- [GLM·2026-11-20] Implement the service, fixtures, parser and routes; record local evidence. -->
-
 **Status:** accepted 2026-11-22 · [Roadmap](../README.md) · [Evidence guide](../docs/evidence-guide.md)
 
 Start with the [reference service](../reference-service/README.md) and verify that another developer can reproduce its behavior from a fresh checkout.
@@ -26,7 +20,7 @@ D02 consumes the service startup command, runtime configuration and tested contr
 
 ## Evidence
 
-Implemented and verified locally, 2026-11-20 (agent run in WSL Ubuntu;
+Implemented and verified locally, 2026-11-20 (run in WSL Ubuntu;
 working tree uncommitted at record time):
 
 - **Scenario:** strict v1 contract parsing. **Command:** `uv run --locked pytest`.
@@ -49,7 +43,7 @@ working tree uncommitted at record time):
 - **Checks:** `uv run --locked ruff check .` and
   `uv run --locked ruff format --check .` clean.
 
-Owner acceptance, 2026-11-22 (run by the agent on the owner's behalf, WSL
+Owner acceptance, 2026-11-22 (run on the owner's behalf, WSL
 Ubuntu; fresh GitHub clone):
 
 - **Scenario:** fresh-checkout gate (Acceptance 1). **Command:** clone of
@@ -80,8 +74,6 @@ Ubuntu; fresh GitHub clone):
   failed `20fe0352…`, malformed `751fc1b0…`).
 - **Run identity:** UTC `2026-11-22T16:07:46Z`, source commit `8bb3484`,
   Python 3.13.14, uv 0.13.9.
-
-<!-- [房玄龄·2026-11-17] Add the planned implementation sequence and portfolio evidence. -->
 
 ## Development sequence
 

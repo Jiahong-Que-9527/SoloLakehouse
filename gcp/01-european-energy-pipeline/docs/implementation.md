@@ -1,7 +1,5 @@
 # Implementation plan: G01 first cloud delivery
 
-<!-- [李淳风·2026-11-20] Phased plan for the first Cloud Run Job + Cloud Storage + BigQuery delivery. -->
-<!-- [李淳风·2026-11-20] Region decision (owner, 2026-11-20): europe-west3 for every regional resource. -->
 <!-- Status: planned. No implementation code written yet. -->
 
 **Goal:** Deliver one verified SMARD week from a Cloud Run Job through Cloud Storage into

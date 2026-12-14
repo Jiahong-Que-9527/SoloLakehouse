@@ -1,8 +1,5 @@
 # Acceptance evidence
 
-<!-- [Antigravity·2026-11-23] Initialize Data Engineering evidence standards. -->
-<!-- [ZCode·2026-11-23] Align conservation reconciliation with data-contract §3.1 canonical form; require dbt artifact schema versions from E05. -->
-
 All stages start as `planned`. Mark a stage `accepted` only after every listed check has run after the final edit and link the recorded evidence from the stage README.
 
 ## Record for each run

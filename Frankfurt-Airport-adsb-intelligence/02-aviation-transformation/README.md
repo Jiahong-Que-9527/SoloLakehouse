@@ -15,7 +15,7 @@ tested in CI so the same logic runs anywhere.
 
 ## Scope
 
-**[房玄龄·2026-11-21]** The Silver layer is re-planned as a neutral
+The Silver layer is re-planned as a neutral
 observation layer (see
 [ADR-006](../docs/adr/ADR-006-neutral-silver-observation-layer.md)): it
 records what was observed, for every aircraft, for the full day and
@@ -94,7 +94,7 @@ projects 03 to 05.
 
 ## Gold ground_ops (M2)
 
-**[GLM·2026-11-21]** `gold_ground_ops.py` consumes only the Silver v2
+`gold_ground_ops.py` consumes only the Silver v2
 tables. Candidate arrivals come from the Silver flights table
 (`estarrivalairport = EDDF`, EDDF->EDDF turnaround phantoms excluded); the
 touchdown estimate is the last airborne observation before the first
@@ -129,7 +129,7 @@ no_surface, 2 no_airborne_approach. Labeled taxi-in: median 1.8 min, max
 
 ## Full dataset run (M4, in progress)
 
-**[GLM·2026-11-21]** Scope: the two-year window 2024-11-01 to 2026-10-31
+Scope: the two-year window 2024-11-01 to 2026-10-31
 (730 calendar days, dataset `v1` as defined in the batch plan). The extension months
 (2024-01 to 2024-10 collected so far, later b35-b60) ride a second pass
 once acquisition finishes. Pipeline, chosen for the 30 GB RAM budget:
@@ -252,7 +252,7 @@ uv run --locked python release_gate.py \
 
 ## Release Gate (M3)
 
-**[GLM·2026-11-21]** `release_gate.py` packages one gold market output as an
+`release_gate.py` packages one gold market output as an
 immutable, versioned release per ADR-003: `data/`, `manifest.json`,
 `contract.yaml`, `validation.json`, `approval.json`, and a `_SUCCESS` written
 last after every file is re-verified against the manifest. The gate first
@@ -306,7 +306,7 @@ overriding the entrypoint.
 
 ## Silver v2 local build (M1')
 
-**[GLM·2026-11-21]** Implemented per ADR-006. `silver_v2.py` reads the full
+Implemented per ADR-006. `silver_v2.py` reads the full
 day (all 24 Bronze hour manifests), keeps every fresh position update —
 airborne and ground — with the raw `onground` flag carried but unused, and
 emits the four neutral tables plus `quality_report.md` and
@@ -336,11 +336,11 @@ run, verified Bronze, zero unavailable hours): 15,346 aircraft-days,
 
 ## Silver M1 local pilot
 
-**[GLM·2026-11-21] Superseded as the target design by ADR-006 (neutral
+Superseded as the target design by ADR-006 (neutral
 Silver v2). The commands and tables below remain valid as the recorded
-research drafts: the arrival-anchored logic moves to `gold/ground_ops`.**
+research drafts: the arrival-anchored logic moves to `gold/ground_ops`.
 
-**[房玄龄·2026-11-19]** The M1 CLI covers the 2026-07-01, 2026-09-01, and
+The M1 CLI covers the 2026-07-01, 2026-09-01, and
 2026-10-01 UTC arrival cohorts. It verifies the committed Bronze manifest
 and checksum for each input partition. Adjacent UTC hours are read only
 when a candidate window crosses midnight. OpenStreetMap geometry is read from
@@ -386,7 +386,7 @@ Both output directories contain local research data.
 
 ### Date-scoped dual-flow pilot
 
-**[房玄龄·2026-11-19]** The default date set remains the original three-day
+The default date set remains the original three-day
 baseline. Pass `--date YYYY-MM-DD` for one UTC day or pass a text file with
 one day per line via `--date-list`. For independent day-level reruns, give
 each single-day execution a new output directory.

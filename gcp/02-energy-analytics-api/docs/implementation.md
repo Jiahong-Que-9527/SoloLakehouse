@@ -1,7 +1,5 @@
 # Energy Analytics API implementation plan
 
-<!-- [房玄龄·2026-11-17] Document implementation order and acceptance evidence. -->
-
 **Status:** planned. [Project brief](../README.md) and [technical design](design.md).
 
 ## First delivery

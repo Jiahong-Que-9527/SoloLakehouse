@@ -1,7 +1,5 @@
 # Glossary
 
-<!-- [ZCode·2026-11-23] Domain and tooling vocabulary for reviewers outside the EV-charging industry. -->
-
 Domain terms used across the specs, with the German source terms where the open data uses them.
 
 ## Domain (EV charging & energy markets)

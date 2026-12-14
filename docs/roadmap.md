@@ -1,7 +1,6 @@
 # SoloLakehouse engineering roadmap
 
 <!-- [Codex · 2026-11-13] Git-first project scope and delivery roadmap. -->
-<!-- [房玄龄·2026-11-17] Reconcile the roadmap with implemented aviation and energy evidence. -->
 
 ## Position and scope
 
