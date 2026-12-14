@@ -1,4 +1,4 @@
-# [李淳风·2026-11-20] Outputs consumed by later tasks and the deploy workflow.
+# Outputs consumed by later tasks and the deploy workflow.
 
 output "job_name" {
   description = "Cloud Run job name; first execution is `gcloud run jobs execute <job_name> --region <region> --wait`."

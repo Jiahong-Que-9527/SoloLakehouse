@@ -1,4 +1,4 @@
-# [李淳风·2026-11-20] Outputs for the G02 API delivery.
+# Outputs for the G02 API delivery.
 
 output "service_uri" {
   description = "Base URL of the Energy Analytics API service."

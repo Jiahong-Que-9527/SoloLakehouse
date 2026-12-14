@@ -1,4 +1,4 @@
-# [Kimi·2026-11-21] G04 governed publication surface (design sections 3, 5, 6):
+# G04 governed publication surface (design sections 3, 5, 6):
 # the energy_product dataset with release ledger + quarantine, the authorised
 # _current view created by the first publish, three identities with the exact
 # role mapping the access tests specify, and an on-demand Cloud Run publish

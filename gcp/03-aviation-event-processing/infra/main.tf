@@ -1,4 +1,4 @@
-# [Kimi·2026-11-21] G03 cloud event path (design sections 3 and 6): one events
+# G03 cloud event path (design sections 3 and 6): one events
 # topic with a pull subscription and a dead-letter policy, one dead-letter
 # topic kept for replay, four BigQuery tables, one on-demand Cloud Run
 # consumer job, the consumer identity and observability.

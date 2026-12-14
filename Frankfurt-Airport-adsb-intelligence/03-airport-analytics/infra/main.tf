@@ -1,4 +1,4 @@
-# [GLM·2026-11-21] Frankfurt Airport 03 M2: landing bucket, gold storage, BigQuery
+# Frankfurt Airport 03 M2: landing bucket, gold storage, BigQuery
 # dataset, BigLake connection, upload/runtime identities and a budget alert.
 #
 # Identity split (03 README, design §6):

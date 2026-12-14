@@ -1,4 +1,4 @@
-# [GLM·2026-11-21] Frankfurt Airport 03 Airport Analytics — Terraform wiring.
+# Frankfurt Airport 03 Airport Analytics — Terraform wiring.
 # The state bucket (slh-gcp-test-tfstate) and the GitHub WIF pool already
 # exist from G01's BOOTSTRAP; this stack only sets its own state prefix.
 terraform {

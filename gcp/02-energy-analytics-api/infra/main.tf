@@ -1,4 +1,4 @@
-# [李淳风·2026-11-20] G02 cloud read path (plan Task 2.2 + 2.4): API dataset,
+# G02 cloud read path (plan Task 2.2 + 2.4): API dataset,
 # authorized view over the G01 table, runtime/caller identities, Cloud Run
 # service, observability.
 #

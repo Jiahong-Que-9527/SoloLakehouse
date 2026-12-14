@@ -1,4 +1,4 @@
-# [Kimi·2026-11-21] Specified, not required for v1 (design section 1):
+# Specified, not required for v1 (design section 1):
 # renewable generation publishes against fixtures only.
 data_product: renewable-generation
 version: 1.0.0

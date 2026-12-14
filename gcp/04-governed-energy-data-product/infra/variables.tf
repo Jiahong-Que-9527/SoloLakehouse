@@ -1,4 +1,4 @@
-# [Kimi·2026-11-21] Inputs for the G04 governed-release delivery.
+# Inputs for the G04 governed-release delivery.
 
 variable "project_id" {
   description = "GCP project id for the G04 test delivery (same single-purpose test project as G01–G03)."

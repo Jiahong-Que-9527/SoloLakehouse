@@ -1,4 +1,4 @@
-# [Kimi·2026-11-21] Cloud Run job image for the governed publish job.
+# Cloud Run job image for the governed publish job.
 # Build: docker build -t governed-energy-data-product:dev .
 # The job reads the G01 input release, runs the contract gate and publishes;
 # Terraform supplies the entrypoint environment (BQ_DATASET, INPUT_RELEASE_ID,
