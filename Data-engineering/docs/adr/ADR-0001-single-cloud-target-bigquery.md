@@ -1,7 +1,5 @@
 # ADR-0001 · Single cloud target: GCP BigQuery (Free Tier, europe-west3)
 
-<!-- [ZCode·2026-11-23] Promote the scaffold's rationale into a formal ADR. -->
-
 **Status:** Accepted (2026-11-23, before E01) · Supersedes: none
 
 ## Context

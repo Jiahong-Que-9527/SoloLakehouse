@@ -1,7 +1,5 @@
 # ADR-0002 · SCD Type 2 history via `dbt snapshot` (not hand-rolled macros)
 
-<!-- [ZCode·2026-11-23] Promote the scaffold's rationale into a formal ADR. -->
-
 **Status:** Accepted (2026-11-23, before E04) · Supersedes: none
 
 ## Context

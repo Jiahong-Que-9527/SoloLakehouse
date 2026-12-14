@@ -1,7 +1,5 @@
 # M07 · Monitoring, drift and retraining triggers
 
-<!-- [魏征·2026-11-21] Initialize stage planning. -->
-
 **Status** Accepted locally · [Roadmap](../README.md) · [Evidence guide](../docs/evidence-guide.md)
 
 `monitor-calibrate` builds a pinned-model calibration from the M03 monthly

@@ -1,6 +1,6 @@
 name: Aviation event cloud delivery
 
-# [Kimi·2026-11-21] G03 delivery playbook (mirrors energy-cloud.yml):
+# G03 delivery playbook (mirrors energy-cloud.yml):
 # test = no cloud access; plan = PRs only (WIF); build-push = main only;
 # apply = needs build-push, gated by the `gcp-test` environment (required reviewer).
 on:

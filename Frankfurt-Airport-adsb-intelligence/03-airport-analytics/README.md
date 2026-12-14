@@ -30,7 +30,7 @@ the main GCP infrastructure and CI/CD project in the programme.
 
 ## Release ingestion (M3)
 
-**[GLM·2026-11-21]** `ingest_release.py` ingests one release folder from the
+`ingest_release.py` ingests one release folder from the
 landing bucket: download → verify (manifest checksums, gate `passed`,
 contract covered by the manifest) → ledger + release_id guards → managed
 Iceberg table (`CREATE TABLE IF NOT EXISTS`, cluster by `release_id`) →
@@ -67,7 +67,7 @@ series.
 
 ## Analytics model (M4)
 
-**[GLM·2026-11-21]** Three reusable views over `ground_ops_arrivals`, each
+Three reusable views over `ground_ops_arrivals`, each
 carrying `release_id` so results always trace to their release:
 
 | View | Grain | Answers |

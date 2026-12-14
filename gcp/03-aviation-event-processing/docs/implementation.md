@@ -1,7 +1,5 @@
 # Aviation Event Processing implementation plan
 
-<!-- [房玄龄·2026-11-17] Document implementation order and acceptance evidence. -->
-
 **Status:** accepted. [Project brief](../README.md) and [technical design](design.md).
 
 **Sequence steps 1–5 complete; first delivery accepted 2026-11-21.** The

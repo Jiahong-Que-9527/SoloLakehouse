@@ -1,7 +1,5 @@
 # Lakehouse Platform Factory
 
-<!-- [房玄龄·2026-11-15] Define independent platform projects and planned acceptance. -->
-
 **D06 · Complete within Databricks Free Edition scope** · [Databricks roadmap](../README.md) · [Playbook](../docs/free-edition-cli-playbook.md) · [Design](docs/design.md) · [Implementation plan](docs/implementation.md) · [Runbook](docs/runbook.md)
 
 Turn recurring Databricks environment and delivery work into a reusable setup for a second data team.
@@ -41,5 +39,3 @@ The following checks are **skipped in Free Edition and excluded from project com
 | Retire one stack and verify the survivor | The retirement drill depends on two live stacks with separate state and a verified surviving workload. |
 
 The runbook retains the procedures for an approved multi-principal workspace. [Operator runbook](docs/runbook.md) · [Databricks Free Edition limitations](https://docs.databricks.com/aws/en/getting-started/free-edition-limitations)
-
-<!-- [房玄龄·2026-11-17] Add implementation sequence and acceptance evidence. -->

@@ -1,9 +1,5 @@
 # D06 · Observability and reliability
 
-<!-- [房玄龄·2026-11-17] Initialize DevOps delivery project planning. -->
-
-<!-- [GLM·2026-11-20] Implement the metrics stack and incident drills; record acceptance evidence. -->
-
 **Status:** accepted 2026-11-20 · [Roadmap](../README.md) · [Evidence guide](../docs/evidence-guide.md)
 
 Use service behavior and controlled incidents to validate monitoring and recovery.
@@ -24,7 +20,7 @@ D07 uses the validated deployment checks, observability defaults and operating n
 
 ## Evidence
 
-Implemented and accepted locally, 2026-11-20 (agent run; k3d cluster
+Implemented and accepted locally, 2026-11-20 (run; k3d cluster
 `devops-d05`, monitoring namespace `monitoring`):
 
 - **Stack:** service v0.2.0 serves `/metrics` (request counters per route
@@ -79,8 +75,6 @@ Implemented and accepted locally, 2026-11-20 (agent run; k3d cluster
   5. One receiver process per evidence file; kill old receivers between
      drills (one control run delivered into the previous file, recorded as
      such).
-
-<!-- [房玄龄·2026-11-17] Add the planned implementation sequence and portfolio evidence. -->
 
 ## Development sequence
 

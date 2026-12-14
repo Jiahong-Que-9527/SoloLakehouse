@@ -1,8 +1,5 @@
 # Data Engineering
 
-<!-- [Antigravity·2026-11-23] Initialize Data Engineering (dbt + DuckDB CI + GCP BigQuery + Apache Airflow) project planning. -->
-<!-- [ZCode·2026-11-23] Add human/reviewer entrypoint (quick start + stage status table) and glossary/ADR links. -->
-
 Deliver an end-to-end modern **Data Engineering** platform on **Python, SQL, dbt, DuckDB, Google BigQuery, and Apache Airflow** over a hybrid German EV charging and roaming commerce workload (`European EV Charging & Roaming Commerce`). Each stage builds verifiable capabilities expected of a mid-to-senior Data Engineer: resumable raw ingestion, Kimball dimensional modeling, dbt testing pyramids and data contracts, incremental merge with late-arriving settlements and SCD Type 2 snapshots, Slim CI, BigQuery partitioning and cost governance, Airflow orchestration with failure recovery, and run observability.
 
 **Status:** E01–E08 **accepted with recorded evidence** — the Data Engineering track is **complete** (contract at v1.5; full suite re-verified 2026-11-24, 56 passed / 2 skipped). E06 live-verified on BigQuery 2026-11-24 (€0, 0 destroys); E07 accepted 2026-11-24 (local Airflow 2.11.2, failure-halt + clear-only recovery + bounded backfill, 4/4 runs green); E08 accepted 2026-11-24 (dbt artifact observability into `ops_*` tables, freshness SLO breach drill, DE template proven on a second workload).

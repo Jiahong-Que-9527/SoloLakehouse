@@ -87,6 +87,4 @@ Train on the sample quarter, CPU, one job run. The warehouse stops afterwards. M
 
 D06's ML template, when built, copies this job shape. It does not share this experiment. The aviation model keeps a separate registry.
 
-<!-- [房玄龄·2026-11-17] Add implementation sequence and acceptance evidence. -->
-
 [Implementation sequence and evidence](implementation.md)

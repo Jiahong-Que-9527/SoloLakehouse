@@ -97,6 +97,4 @@ The dataset is the small G01 week or a smaller fixture. Grants are Terraform res
 
 G05 trains only on a release id whose status is `passed`. G02 may point its view at `_current`. Neither inherits this project's producer identity.
 
-<!-- [房玄龄·2026-11-17] Document implementation order and acceptance evidence. -->
-
 [Implementation sequence and evidence](implementation.md)

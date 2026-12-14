@@ -1,7 +1,5 @@
 # Architecture Decision Records
 
-<!-- [ZCode·2026-11-23] Establish the ADR directory for Data-engineering/. -->
-
 Short-lived, numbered records for decisions that shape the whole track. Each ADR is immutable once accepted; a reversed decision gets a new ADR that supersedes the old one, and the old file stays.
 
 | ADR | Title | Status |

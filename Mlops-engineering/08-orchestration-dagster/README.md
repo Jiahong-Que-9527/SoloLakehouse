@@ -1,7 +1,5 @@
 # M08 · Orchestration with Dagster
 
-<!-- [魏征·2026-11-21] Initialize stage planning. -->
-
 **Status** Accepted. · [Roadmap](../README.md) · [Delivery plan](../docs/delivery-plan.md)
 
 The open-source Dagster daemon and webserver run in WSL2 through

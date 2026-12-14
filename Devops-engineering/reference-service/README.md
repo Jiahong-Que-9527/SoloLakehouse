@@ -1,11 +1,5 @@
 # Energy Data Quality Service
 
-<!-- [房玄龄·2026-11-17] Make the DevOps project self-contained. -->
-
-<!-- [房玄龄·2026-11-17] Initialize DevOps delivery project planning. -->
-
-<!-- [GLM·2026-11-20] Implement D01: v1 contract, fixtures, parser and API. -->
-
 **Status:** D01 accepted 2026-11-22 on a fresh GitHub checkout · [D01](../01-reproducible-development/README.md)
 
 Provide a read-only answer to a practical question. Which checks did the configured synthetic energy snapshot pass, and when was it audited?
@@ -24,8 +18,6 @@ Provide a read-only answer to a practical question. Which checks did the configu
 - Every response contract change requires an explicit compatibility decision. D01 will specify the schema version, report identity, audit timestamp, pass or fail result, and required coverage fields. Tests will exercise unsupported versions.
 
 The first integration run will read a checked-in sample report representing a complete synthetic coverage window and compare the response with its known counts and report identity. A second valid fixture will represent a failed audit with incomplete coverage. Runtime output and logs should carry provenance without dumping report content.
-
-<!-- [房玄龄·2026-11-17] Add the planned implementation sequence and portfolio evidence. -->
 
 ## Synthetic energy audit input for D01–D07
 

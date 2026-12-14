@@ -1,9 +1,5 @@
 # D03 · Continuous integration
 
-<!-- [房玄龄·2026-11-17] Initialize DevOps delivery project planning. -->
-
-<!-- [GLM·2026-11-20] Implement the scoped workflow; record the D03 decisions and local validation. -->
-
 **Status:** accepted 2026-11-20 · [Roadmap](../README.md) · [Evidence guide](../docs/evidence-guide.md)
 
 Verify service changes and publish an image whose source and build results can be traced.
@@ -42,7 +38,7 @@ Recorded 2026-11-20:
 
 ## Evidence
 
-Workflow implemented and validated locally, 2026-11-20 (agent run; working
+Workflow implemented and validated locally, 2026-11-20 (run; working
 tree uncommitted at record time):
 
 - **Scenario:** workflow structure. **Command:** PyYAML parse of
@@ -87,8 +83,6 @@ Recorded acceptance progress, 2026-11-20 (first published run on main):
   returns `manifest unknown`. The PR was closed unmerged.
 
 D03 is accepted: all three acceptance checks have recorded evidence.
-
-<!-- [房玄龄·2026-11-17] Add the planned implementation sequence and portfolio evidence. -->
 
 ## Development sequence
 

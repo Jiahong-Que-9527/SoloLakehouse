@@ -1,10 +1,5 @@
 # Feature contract (v1)
 
-<!-- [魏征·2026-11-21] Draft the point-in-time feature contract. -->
-<!-- [魏征·2026-11-22] Finalize v1 at M02: target window, calendar and tariff
-     schedule readability, lag anchoring and the forecast boundary are now
-     binding. Resolutions are recorded in docs/delivery-plan.md (M02 entry). -->
-
 This contract defines what a feature row means, when it becomes available and how leakage is tested. `charging_forecast.features` implements it as code; when code and text disagree, this file is authoritative.
 
 ## Identity and time

@@ -1,8 +1,6 @@
 # AGENTS.md — rules for every agent working in this repository
 
-<!-- [李淳风·2026-11-20] Mandated by the project owner (节度使大人): a cost
-gate for all GCP-related work. Binding for Claude Code, Codex, OpenCode,
-Grok, Cursor and any other agent, human-supervised or autonomous. -->
+Cloud work stays within the free tier and trial credits; any billable operation needs the owner's explicit approval.
 
 Applies to every project in this repository that touches Google Cloud —
 today `gcp/`, later anything G02–G06 creates — and to every agent that
@@ -10,7 +8,7 @@ reads this file.
 
 ## GCP cost gate (mandatory, non-overridable)
 
-The GCP billing account `01FCE3-C90698-BFE584` is on a **Free Trial**
+The GCP billing account `<BILLING_ACCOUNT_ID>` is on a **Free Trial**
 (€269 initial credit, expires 2027-02-11). The owner's standing order:
 
 **Use only the free tier and eligible, remaining Free Trial credits.

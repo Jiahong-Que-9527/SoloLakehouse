@@ -1,7 +1,5 @@
 # Model card template
 
-<!-- [魏征·2026-11-21] Add the model card template for model releases. -->
-
 Every model release registered from M05 onward ships a completed copy of this card next to its manifest.
 
 ## 1. Identification

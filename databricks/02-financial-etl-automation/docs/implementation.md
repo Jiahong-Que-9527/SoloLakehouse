@@ -1,7 +1,5 @@
 # Financial ETL Automation implementation plan
 
-<!-- [房玄龄·2026-11-17] Add implementation sequence and acceptance evidence. -->
-
 **Status:** Accepted on Databricks Free Edition (2026-11-24). [Brief](../README.md) · [Design](design.md)
 
 ## First delivery

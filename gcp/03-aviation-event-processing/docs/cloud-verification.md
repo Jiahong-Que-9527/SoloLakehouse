@@ -1,9 +1,5 @@
 # Cloud verification — G03 Aviation Event Processing
 
-<!-- [Kimi·2026-11-21] Acceptance evidence for the first cloud delivery,
-recorded live against project slh-gcp-test, region europe-west3, with the
-owner's standing cost-gate authorization (free-tier SKUs only). -->
-
 ## What was proven
 
 Synthetic airport and energy events flow from a seeded generator through a

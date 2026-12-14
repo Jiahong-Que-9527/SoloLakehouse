@@ -2,8 +2,6 @@
 
 **Status:** planned. [Brief](../README.md) · [Design](design.md) · [Delivery plan](../../docs/delivery-plan.md)
 
-<!-- [ZCode·2026-11-23] Bind conservation test to data-contract v1.1 §3.1 canonical form; add wholesale-cost lookup to the unit-test set. -->
-
 ## First delivery
 
 Add custom generic tests, raw-to-mart revenue conservation singular tests, native dbt `unit_tests`, enforced `contract` definitions on all marts, and `fct_daily_revenue` `v1`/`v2` model versioning, verified by automated negative tests.

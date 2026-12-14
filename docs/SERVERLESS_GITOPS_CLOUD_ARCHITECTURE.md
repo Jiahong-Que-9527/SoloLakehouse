@@ -1,6 +1,6 @@
 # SoloLakehouse — Serverless GitOps Data Pipeline 云端架构与实施蓝图
 
-> **[Antigravity·2026-11-22]** 本文档整理自 `SoloLakehouse` 云端化与项目独立 CI/CD 架构专题讨论，基于仓库基线 `main` / `a83c4b6`（PR #256）现状实测撰写。
+> 本文档整理自 `SoloLakehouse` 云端化与项目独立 CI/CD 架构专题讨论，基于仓库基线 `main` / `a83c4b6`（PR #256）现状实测撰写。
 > **当前状态：** 架构规划与实施蓝图基线，**尚未执行**任何代码修改、数据上传或云资源变更。
 
 ---
@@ -45,7 +45,7 @@
 1. **计算下推与同区闭环（零跨区 Egress）**：所有 GCS 桶、Artifact Registry、BigQuery 数据集与 Cloud Run 计算全部锁定 **`europe-west3`（法兰克福）**。重扫描与聚合直接在云端内网执行，绝不把大数据集拉回本地处理。
 2. **禁止把 CI 当日常调试工具（Inner / Outer Loop 分离）**：本地始终保留 `<5 MB` 合成样例与单元测试，在 Windows/Mac 上秒级验证逻辑；单测绿灯后再 `git push` 触发 GitHub Actions 上云跑真实数据。
 3. **无状态计算 + 原子标记**：Cloud Run 容器不保存本地状态，所有参数通过环境变量注入；批处理产出严格将 `run_manifest.json` 或 `_SUCCESS` 作为最后一个上传对象，保证可安全重跑与幂等跳过。
-4. **严格遵守 `AGENTS.md` GCP 成本闸门**：使用 Free Trial 账单 `01FCE3-C90698-BFE584`（€269 额度，2027-02-11 到期）。禁用 Cloud Composer、常驻 VM、闲置外部静态 IP、Cloud NAT、负载均衡器等按小时计费的常驻高危 SKU；大批量上传、全量 backfill 与超自由额度操作前必须按规定逐次报价并获主人批准。
+4. **严格遵守 `AGENTS.md` GCP 成本闸门**：使用 Free Trial 账单 `<BILLING_ACCOUNT_ID>`（€269 额度，2027-02-11 到期）。禁用 Cloud Composer、常驻 VM、闲置外部静态 IP、Cloud NAT、负载均衡器等按小时计费的常驻高危 SKU；大批量上传、全量 backfill 与超自由额度操作前必须按规定逐次报价并获主人批准。
 
 ---
 
@@ -268,7 +268,7 @@ flowchart LR
 
 ## 五、成本估算与治理护栏（对齐 `AGENTS.md` 成本闸门）
 
-基于 `europe-west3`（法兰克福）区域与现有 Free Trial 账单 `01FCE3-C90698-BFE584`（€269 额度，2027-02-11 到期）：
+基于 `europe-west3`（法兰克福）区域与现有 Free Trial 账单 `<BILLING_ACCOUNT_ID>`（€269 额度，2027-02-11 到期）：
 
 | 成本项 | 预计用量 | 标价预估 | Free Trial 覆盖 & 闸门要求 |
 |---|---|---|---|

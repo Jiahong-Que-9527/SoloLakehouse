@@ -1,9 +1,5 @@
 # D02 · Containerized application
 
-<!-- [房玄龄·2026-11-17] Initialize DevOps delivery project planning. -->
-
-<!-- [GLM·2026-11-20] Implement the image, compose stack and smoke procedure; record local evidence. -->
-
 **Status:** accepted 2026-11-22 · [Roadmap](../README.md) · [Evidence guide](../docs/evidence-guide.md)
 
 Package the D01 service and reproduce its behavior in Docker Compose.
@@ -24,7 +20,7 @@ D03 consumes the Docker build definition and the Compose smoke check.
 
 ## Evidence
 
-Implemented and verified locally, 2026-11-20 (agent run in WSL Ubuntu;
+Implemented and verified locally, 2026-11-20 (run in WSL Ubuntu;
 working tree uncommitted at record time):
 
 - **Image:** `energy-quality-service:d02`, digest sha256
@@ -59,7 +55,7 @@ working tree uncommitted at record time):
   socket; container commands require
   `export DOCKER_HOST=unix:///run/recordchat-docker.sock`.
 
-Owner acceptance, 2026-11-22 (run by the agent on the owner's behalf, WSL
+Owner acceptance, 2026-11-22 (run on the owner's behalf, WSL
 Ubuntu; same fresh GitHub clone as D01 @ `8bb3484`, service tree clean):
 
 - **Scenario:** clean-checkout image build (Acceptance 1). **Command:**
@@ -94,8 +90,6 @@ Ubuntu; same fresh GitHub clone as D01 @ `8bb3484`, service tree clean):
 Handed to D03: build invocation `docker build -t <image-ref> .` from
 `reference-service/`, and an image-reference smoke procedure
 `compose/smoke.sh <image-ref> [report-file]`.
-
-<!-- [房玄龄·2026-11-17] Add the planned implementation sequence and portfolio evidence. -->
 
 ## Development sequence
 

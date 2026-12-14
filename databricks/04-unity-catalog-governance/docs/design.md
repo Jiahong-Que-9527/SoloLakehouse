@@ -86,6 +86,4 @@ Enterprise-only items, checked explicitly and left open when absent:
 
 D05's feature read is the `forecast_feature` view, pinned to a release id. D06 may turn this grant set into a template. The template must not grant `USE CATALOG` broadly to consumer roles.
 
-<!-- [房玄龄·2026-11-17] Add implementation sequence and acceptance evidence. -->
-
 [Implementation sequence and evidence](implementation.md)

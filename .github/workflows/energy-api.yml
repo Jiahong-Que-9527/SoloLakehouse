@@ -1,6 +1,6 @@
 name: Energy Analytics API
 
-# [李淳风·2026-11-20] Plan: docs/superpowers/plans/2026-11-20-g02-energy-api.md
+# Plan: docs/superpowers/plans/2026-11-20-g02-energy-api.md
 # Task 0.1 (test) + Task 2.3 (plan/build-push/apply). test = no cloud access,
 # fake query layer only; plan = PRs only (WIF); build-push = main only;
 # apply = needs build-push, gated by the `gcp-test` environment (required

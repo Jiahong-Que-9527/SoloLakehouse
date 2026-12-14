@@ -88,6 +88,4 @@ v1 runs as a Python job on a small warehouse or on local PySpark for the unit te
 
 D02 packages these transforms as tasks. D03 may reuse `(series_key, observation_date)` as a business key in a fixture. D05 reads a pinned `silver_version`. Each of those projects ships its own sample.
 
-<!-- [房玄龄·2026-11-17] Add implementation sequence and acceptance evidence. -->
-
 [Implementation sequence and evidence](implementation.md)

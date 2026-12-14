@@ -19,7 +19,7 @@ numpy 2.5.5, pyarrow 26.0.1. Data release: `dataset-v001`, config
 
 ## A3 · Release manifest and EDA citation
 
-- `uv run charging-forecast publish … --approver "owner (节度使大人), via session decision 2026-11-21"` → validation re-run inside the gate, then `manifest.json`, `contract.yaml`, `validation.json`, `approval.json` written and `_SUCCESS` last.
+- `uv run charging-forecast publish … --approver "owner"` → validation re-run inside the gate, then `manifest.json`, `contract.yaml`, `validation.json`, `approval.json` written and `_SUCCESS` last.
 - Manifest lists every partition: 32 files, 865,844 rows, per-file size and SHA-256, release ID, seed, config SHA-256, source commit.
 - Manifest digest (committed copy): `e0c8096c8233bfa2be8fbb90e9f07bd179f0d1cdaa14d333b4a0d6b741e6bfa0`. `_SUCCESS` SHA-256 `36cb4d3c…129362f25`.
 - The [EDA report](eda-report.md) cites release `dataset-v001` and the manifest digest.

@@ -1,9 +1,5 @@
 # Cloud verification — G02 Energy Analytics API
 
-<!-- [李淳风·2026-11-20] Task 3.4 acceptance evidence (plan:
-docs/superpowers/plans/2026-11-20-g02-energy-api.md, Phase 3). Recorded
-live against project slh-gcp-test, region europe-west3. -->
-
 ## What was proven
 
 The energy observations published by G01 are served over an authenticated

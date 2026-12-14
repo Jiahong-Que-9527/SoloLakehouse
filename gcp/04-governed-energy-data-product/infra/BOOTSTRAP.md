@@ -1,11 +1,5 @@
 # G04 bootstrap additions
 
-<!-- [Kimi·2026-11-21] G04 reuses G01's bootstrap wholesale (state bucket,
-github-deployer SA + grant set, WIF pool/provider, enabled APIs) — see
-`gcp/01-european-energy-pipeline/infra/BOOTSTRAP.md`. Only one delta:
-the image registry chicken-and-egg. No new API is service-enabled
-(bigquery, run, artifactregistry are already enabled by G01). -->
-
 Run everything from WSL with `gcloud` authenticated and the project selected.
 
 ## 0. Variables

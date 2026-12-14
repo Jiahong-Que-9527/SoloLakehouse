@@ -1,9 +1,5 @@
 # Energy Forecasting MLOps implementation plan
 
-<!-- [房玄龄·2026-11-17] Document implementation order and acceptance evidence. -->
-
-<!-- [GLM·2026-11-20] Replace the Vertex AI training step with the cloud-neutral path; see ADR-005. -->
-
 **Status:** complete — all five steps landed (2026-11-22 → 2026-11-23). See the step records and [cloud verification](cloud-verification.md). [Project brief](../README.md) and [technical design](design.md).
 
 ## First delivery

@@ -1,9 +1,5 @@
 # D05 · Kubernetes and GitOps
 
-<!-- [房玄龄·2026-11-17] Initialize DevOps delivery project planning. -->
-
-<!-- [GLM·2026-11-20] Implement the chart and GitOps release path; record the acceptance runs. -->
-
 **Status:** accepted 2026-11-20 · [Roadmap](../README.md) · [Evidence guide](../docs/evidence-guide.md)
 
 Move the service to a local k3d cluster and reconcile its environment from versioned Git configuration.
@@ -24,7 +20,7 @@ D06 consumes the reproducible deployment and verifies observable failure modes.
 
 ## Evidence
 
-Implemented and accepted locally, 2026-11-20 (agent run in WSL Ubuntu;
+Implemented and accepted locally, 2026-11-20 (run in WSL Ubuntu;
 k3d cluster `devops-d05`, kubeconfig context `k3d-devops-d05`):
 
 - **Tooling pin (delivery-plan D05 decision):** k3d v5.9.0, k3s
@@ -59,8 +55,6 @@ k3d cluster `devops-d05`, kubeconfig context `k3d-devops-d05`):
   `app.kubernetes.io/component=api`, known-good digest `45ff4ee7…`
   (sync revision `4b00f7d`), recovery checks: `kubectl rollout status` plus
   the port-forward smoke (ready 200, report identity match).
-
-<!-- [房玄龄·2026-11-17] Add the planned implementation sequence and portfolio evidence. -->
 
 ## Development sequence
 

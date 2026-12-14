@@ -1,9 +1,5 @@
 # Delivery plan
 
-<!-- [房玄龄·2026-11-17] Make the DevOps project self-contained. -->
-
-<!-- [房玄龄·2026-11-17] Initialize DevOps delivery project planning. -->
-
 ## Intended outcome
 
 Given a synthetic audit report from the reference service's own fixtures, a developer can reproduce the service locally, publish an identifiable artifact, deploy an approved revision, diagnose a failure, and recover service. The first portfolio checkpoint is D01–D03 with a fresh-checkout test record, a Compose smoke test, a failed CI run that prevents publication, and a successful build linked to its image digest.

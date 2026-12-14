@@ -95,6 +95,4 @@ Free Edition limits on concurrent tasks are respected: four tasks in one job, on
 
 D06 may copy this bundle layout into a template after this job has deployed once. D04 can grant read access to the published schema. This job's deploy identity is not reused as a reader's identity.
 
-<!-- [房玄龄·2026-11-17] Add implementation sequence and acceptance evidence. -->
-
 [Implementation sequence and evidence](implementation.md)

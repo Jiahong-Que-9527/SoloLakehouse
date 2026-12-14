@@ -1,7 +1,5 @@
 # M04 · Model development and experiment discipline
 
-<!-- [魏征·2026-11-21] Initialize stage planning. -->
-
 **Status:** accepted (2026-11-22) · [Roadmap](../README.md) · [Evidence guide](../docs/evidence-guide.md) · [Acceptance record](evidence/m04-acceptance.md) · [Model report](evidence/model-report.md) · [Model card draft](model-card-draft.md)
 
 Train the supervised model under full lineage: every run traceable to a data release, a fold plan and a commit, with the baseline as the gate.

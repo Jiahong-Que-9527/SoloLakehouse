@@ -1,8 +1,5 @@
 # ECB Delta Lakehouse
 
-<!-- [房玄龄·2026-11-15] Define the D01 to D04 project brief. -->
-<!-- [房玄龄·2026-11-15] Define independent platform projects and planned acceptance. -->
-
 **D01 · Accepted on Databricks Free Edition (2026-11-24)** · [Databricks roadmap](../README.md) · [Playbook](../docs/free-edition-cli-playbook.md) · [Design](docs/design.md) · [Implementation plan](docs/implementation.md)
 
 **Environment:** Databricks Free Edition (Serverless compute + Databricks CLI with PAT auth).
@@ -60,5 +57,3 @@ databricks bundle run d01_ecb_lakehouse -t dev --profile slh-free
 # Capture the JSON evidence returned by dbutils.notebook.exit:
 databricks jobs get-run-output <run_id> --profile slh-free
 ```
-
-<!-- [房玄龄·2026-11-17] Add implementation sequence and acceptance evidence. -->

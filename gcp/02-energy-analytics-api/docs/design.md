@@ -89,6 +89,4 @@ The load check is a short fixed-rate run against the deployed test revision, the
 
 G04 owns who may be granted invoker and who may read the view. This service assumes that grant already exists. G05 does not call this API for training data; it reads a released table.
 
-<!-- [房玄龄·2026-11-17] Document implementation order and acceptance evidence. -->
-
 [Implementation sequence and evidence](implementation.md)
