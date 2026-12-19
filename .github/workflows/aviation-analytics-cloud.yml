@@ -66,7 +66,10 @@ jobs:
             echo "::error::Airport Analytics state is empty. Follow infra/BOOTSTRAP.md before planning or applying."
             exit 1
           fi
-      - run: terraform plan -input=false -no-color -var "project_id=${{ vars.GCP_PROJECT_ID }}"
+      - name: Terraform plan
+        env:
+          TF_VAR_billing_account: ${{ secrets.GCP_BILLING_ACCOUNT }}
+        run: terraform plan -input=false -no-color -var "project_id=${{ vars.GCP_PROJECT_ID }}"
 
   apply:
     if: github.event_name == 'push'
@@ -97,4 +100,7 @@ jobs:
             echo "::error::Airport Analytics state is empty. Follow infra/BOOTSTRAP.md before planning or applying."
             exit 1
           fi
-      - run: terraform apply -input=false -auto-approve -no-color -var "project_id=${{ vars.GCP_PROJECT_ID }}"
+      - name: Terraform apply
+        env:
+          TF_VAR_billing_account: ${{ secrets.GCP_BILLING_ACCOUNT }}
+        run: terraform apply -input=false -auto-approve -no-color -var "project_id=${{ vars.GCP_PROJECT_ID }}"

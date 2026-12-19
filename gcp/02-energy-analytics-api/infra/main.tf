@@ -172,7 +172,7 @@ resource "google_monitoring_notification_channel" "owner_email" {
   display_name = "G02 owner email"
   type         = "email"
   labels = {
-    email_address = "jiahongque25@gmail.com"
+    email_address = var.owner_email
   }
 }
 

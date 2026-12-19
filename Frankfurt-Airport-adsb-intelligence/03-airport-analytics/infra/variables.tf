@@ -12,9 +12,13 @@ variable "region" {
 }
 
 variable "billing_account" {
-  description = "Billing account id for the budget alert (Free Trial account)."
+  description = "Billing account id for the budget alert. Required, no default. CI passes the GCP_BILLING_ACCOUNT secret as TF_VAR_billing_account."
   type        = string
-  default     = "01FCE3-C90698-BFE584"
+
+  validation {
+    condition     = can(regex("^[0-9A-F]{6}-[0-9A-F]{6}-[0-9A-F]{6}$", var.billing_account))
+    error_message = "billing_account must look like XXXXXX-XXXXXX-XXXXXX. Set the GCP_BILLING_ACCOUNT repository secret, or TF_VAR_billing_account locally."
+  }
 }
 
 variable "monthly_budget_eur" {
