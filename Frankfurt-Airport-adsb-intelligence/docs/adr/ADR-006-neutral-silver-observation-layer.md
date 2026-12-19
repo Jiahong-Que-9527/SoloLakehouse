@@ -10,7 +10,7 @@ subproject 05: it reads only the arrival candidate window (-420 s to
 every table by `arrival_id`, and carries a `publishable_as_taxi_in` flag.
 That couples the cleaned observation layer to one business question.
 
-Real data shows what this costs. For icao24 `3c618b` on 2026-07-01:
+Real data shows what this costs. For one validated turnaround:
 
 - Bronze holds 1392 observations for the turnaround window at roughly 1 Hz
   - a dense airborne approach, usable for far more than taxi analysis.
@@ -74,8 +74,6 @@ Rules:
   manifest, contract, checks and a last-written `_SUCCESS`. Consumers 03,
   04 and 05 keep their consumption pattern; Gold markets are simply the
   unit of release content.
-- The crossing study keeps consuming Silver plus its own use-case logic,
-  now from the neutral layer.
 - M2 is redefined as `gold/ground_ops` (arrival threading, taxi features
   and labels, label coverage report) instead of a Silver-shaped Gold.
 

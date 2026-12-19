@@ -22,7 +22,7 @@ records what was observed, for every aircraft, for the full day and
 region, with no business semantics. Arrival threading, taxi usability
 flags and labels move to Gold use-case markets, starting with
 `gold/ground_ops`. The Bronze `onground` flag is carried but never trusted
-(the `3c618b` case on 2026-07-01 shows it all-airborne while real ground
+(in one validated turnaround it stays all-airborne while real ground
 movement is observable).
 
 - **Silver v2.** Four tables from full-day full-region Bronze reads:
@@ -321,11 +321,11 @@ uv run --locked python silver_v2.py \
   --output /path/to/new/local-output
 ```
 
-Recorded run (2026-07-01, verified Bronze, zero unavailable hours):
+Recorded single-day run (verified Bronze, zero unavailable hours):
 2,278 aircraft, 3,209,592 observations, 10,269 segments (breaks: 5,832
 `time_gap`, 2,159 surface `implausible_displacement`), 1,294 flight
-records, cleaning dropped 728,116 stale states. The motivating case
-`3c618b` now carries 5,134 points (2,345 airborne + 2,789 ground, 28
+records, cleaning dropped 728,116 stale states. The motivating
+turnaround now carries 5,134 points (2,345 airborne + 2,789 ground, 28
 segments) in one stream, where the arrival-anchored M1 draft kept only its
 225 ground points.
 
@@ -391,7 +391,7 @@ baseline. Pass `--date YYYY-MM-DD` for one UTC day or pass a text file with
 one day per line via `--date-list`. For independent day-level reruns, give
 each single-day execution a new output directory.
 
-The crossing study consumes one verified arrival Silver day and its
+A downstream use case consumes one verified arrival Silver day and its
 corresponding Bronze flight and state-vector manifests:
 
 ```bash

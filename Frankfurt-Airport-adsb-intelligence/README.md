@@ -28,12 +28,6 @@ November and December 2024 ingestion replays added zero rows.
 See the [local handoff](02-aviation-transformation/README.md#backfill-status-and-handoff)
 and the [cloud acceptance record](03-airport-analytics/README.md#geometry-v2-handoff-m5).
 
-**Status (2026-11-20):** the academic research track is now separate from
-this repository. Paper-1 experiments, the exploration notebooks and the
-consulting notes moved to a local-only workspace outside the repository. That
-workspace reads Silver outputs read-only and is not published to GitHub or to
-the cloud. Silver, Gold and the cloud track remain engineering scope here.
-
 ## Subprojects
 
 | # | Subproject | Runtime | Focus |
@@ -74,8 +68,7 @@ traffic level, using the same simulated observation delay.
   Gold table format decision and the check that must pass first.
 - [01 design](01-opensky-acquisition/docs/design.md) and
   [batch plan](01-opensky-acquisition/docs/batch-plan.md) describe how the
-  first dataset is collected. Original consulting notes and exploration
-  notebooks stay local.
+  first dataset is collected.
 
 ## Principles
 

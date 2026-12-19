@@ -11,7 +11,7 @@ by day_utc:
 - daily_coverage: per-aircraft trust statistics plus the day rollup
 
 The Bronze ``onground`` flag is carried as a raw column and never used for
-decisions (see ADR-006, case 3c618b).
+decisions (see ADR-006).
 """
 import argparse
 import hashlib

@@ -61,7 +61,10 @@ jobs:
           terraform_version: '1.17.2'
       - run: terraform fmt -check -diff
       - run: terraform init -input=false -backend-config="bucket=${{ vars.GCP_STATE_BUCKET }}"
-      - run: terraform plan -input=false -no-color -var "project_id=${{ vars.GCP_PROJECT_ID }}" -var "image=plan-only-placeholder"
+      - name: Terraform plan
+        env:
+          TF_VAR_owner_email: ${{ secrets.GCP_OWNER_EMAIL }}
+        run: terraform plan -input=false -no-color -var "project_id=${{ vars.GCP_PROJECT_ID }}" -var "image=plan-only-placeholder"
 
   build-push:
     if: github.event_name == 'push'
@@ -112,4 +115,7 @@ jobs:
         with:
           terraform_version: '1.17.2'
       - run: terraform init -input=false -backend-config="bucket=${{ vars.GCP_STATE_BUCKET }}"
-      - run: terraform apply -input=false -auto-approve -no-color -var "project_id=${{ vars.GCP_PROJECT_ID }}" -var "image=${{ needs.build-push.outputs.image }}"
+      - name: Terraform apply
+        env:
+          TF_VAR_owner_email: ${{ secrets.GCP_OWNER_EMAIL }}
+        run: terraform apply -input=false -auto-approve -no-color -var "project_id=${{ vars.GCP_PROJECT_ID }}" -var "image=${{ needs.build-push.outputs.image }}"
