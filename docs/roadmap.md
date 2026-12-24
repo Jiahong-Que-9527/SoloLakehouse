@@ -7,13 +7,13 @@
 SoloLakehouse started as a self-hosted lakehouse and now organizes independent
 Data & AI projects in one version-controlled repository. Aviation is the
 flagship domain. Energy provides a second, independently implemented workload
-for testing source verification and time semantics. Finance runs on
-Databricks Free Edition. The self-hosted implementation is available in a
+for testing source verification and time semantics. Finance is currently a
+set of project briefs. The self-hosted implementation is available in a
 pinned historical snapshot; a new fixture flow is a future milestone.
 
-The aviation work includes local OpenSky acquisition, DuckDB transformation,
-validated Gold releases reconciled in BigQuery managed Iceberg, a local
-DuckDB feature dataset and a taxi-in model served locally. The historical
+The aviation work includes local OpenSky acquisition, DuckDB transformation
+and validated Gold releases reconciled in BigQuery managed Iceberg. The next
+aviation delivery is the local DuckDB feature dataset. The historical
 self-hosted implementation and its evidence are available in a pinned snapshot.
 [Legacy reference snapshot](https://github.com/Jiahong-Que-9527/SoloLakehouse/tree/741e6da82cdc2cad207aa6ee707b8fb157b0174a)
 
@@ -36,8 +36,7 @@ self-hosted implementation and its evidence are available in a pinned snapshot.
 ## Project portfolio
 
 - **Aviation.** [Frankfurt Airport ADS-B Intelligence](../Frankfurt-Airport-adsb-intelligence/README.md)
-  collected the Frankfurt historical ADS-B record locally; collection
-  finished on 2026-11-25. The two-year
+  collects the Frankfurt historical ADS-B record locally. The two-year
   Geometry v2 series (2024-11 → 2026-10) reconciled all 24 Gold releases
   in BigQuery managed Iceberg on 2026-11-23. The same local Gold releases supply
   labels for the [DuckDB feature dataset](../Frankfurt-Airport-adsb-intelligence/04-aviation-lakehouse/README.md)
@@ -47,21 +46,15 @@ self-hosted implementation and its evidence are available in a pinned snapshot.
   electricity-market metric in a fixed date window. The
   [Energy Analytics API](../gcp/02-energy-analytics-api/README.md) and
   [Aviation Event Processing](../gcp/03-aviation-event-processing/README.md) add a
-  read-only interface and a correction-handling path. The governed product
-  was released and verified ([G04](../gcp/04-governed-energy-data-product/README.md), first release
-  2026-11-21). Forecasting MLOps
-  ([G05](../gcp/05-energy-forecasting-mlops/README.md)) and the platform
-  factory ([G06](../gcp/06-cloud-platform-factory/README.md)) were completed
-  on 2026-11-23.
+  read-only interface and a correction-handling path. The governed product is
+  live ([G04](../gcp/04-governed-energy-data-product/README.md), first release
+  2026-11-21) and forecasting MLOps has started
+  ([G05](../gcp/05-energy-forecasting-mlops/README.md): pinned fixture, MW
+  target and dataset validation landed 2026-11-22).
 - **Finance.** The [Local ECB Silver Pipeline](../local/ecb-silver-pipeline/README.md)
   specifies and verifies cleaned policy-rate rows. The [Databricks ECB Delta
   Lakehouse](../databricks/01-ecb-delta-lakehouse/README.md) builds a versioned
-  Gold product from one daily exchange-rate series. All six [Databricks
-  projects](../databricks/README.md) are complete within their Free Edition
-  scope.
-- **Data engineering.** [Data Engineering](../Data-engineering/README.md)
-  builds a charging and roaming warehouse on dbt, DuckDB, BigQuery and
-  Airflow. E01–E08 are accepted with recorded evidence.
+  Gold product from one daily exchange-rate series.
 - **DevOps delivery.** [DevOps Delivery
   Engineering](../Devops-engineering/README.md) delivers a self-contained path
   from local development through CI, release, GitOps and recovery for one
@@ -97,20 +90,18 @@ self-hosted implementation and its evidence are available in a pinned snapshot.
    If checks later become required for merge, verify that the required result
    is reported on all relevant PRs.
    [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
-2. **First GCP data delivery.** *Accepted 2026-11-20.* Expand the energy fixture into one batch
+2. **First GCP data delivery.** Expand the energy fixture into one batch
    path using a Cloud Run Job, Cloud Storage and BigQuery. Record a run ID,
    the source window, quality checks, query output and the result of a
    repeat run. Document deployment and runtime identities, failure handling
    and observed cost when a cloud environment is used.
    [Cloud Run Jobs](https://docs.cloud.google.com/run/docs/execute/jobs)
-3. **Aviation feature dataset.** *Verified locally with simulated
-   observation delay.* Use DuckDB to replay local Parquet
+3. **Aviation feature dataset.** Use DuckDB to replay local Parquet
    observations at a fixed prediction cutoff, join the Geometry v2 labels,
    and pin the training artifact by manifest hash. Verify late arrival,
    label-match coverage and reproducibility before training the baseline.
    [Frankfurt Airport 04 plan](../Frankfurt-Airport-adsb-intelligence/04-aviation-lakehouse/README.md#first-delivery)
-4. **Aviation model serving.** *Verified locally; cloud deployment is
-   open.* Version the API contract and model artifact.
+4. **Aviation model serving.** Version the API contract and model artifact.
    Validate the synthetic request first. A later deployment milestone
    records the served model version, predictions, logs and recovery steps.
 5. **Reuse proven delivery practices.** Compare workflows from working

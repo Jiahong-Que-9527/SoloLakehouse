@@ -88,5 +88,5 @@ The same last line works in `gcp/01-european-energy-pipeline`. Each project READ
 ## More
 
 - Author: [Jiahong Que on GitHub](https://github.com/Jiahong-Que-9527) · [airque.org](https://airque.org)
-- [Engineering roadmap](docs/roadmap.md) · [Project template](project-template/README.md)
+- [Project template](project-template/README.md)
 - The earlier self-hosted lakehouse (Compose, Dagster, Iceberg, Trino) is archived in a [pinned snapshot](https://github.com/Jiahong-Que-9527/SoloLakehouse/tree/741e6da82cdc2cad207aa6ee707b8fb157b0174a).
