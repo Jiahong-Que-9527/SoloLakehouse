@@ -2,7 +2,7 @@
 
 Take one small data service from a code change to a verified deployment, and recover it when a release goes wrong.
 
-**Status:** complete locally, Nov 2026, on a single-node k3d cluster. The Energy Data Quality Service and its inputs are synthetic.
+**Status:** in November 2026, Docker Compose verified release and rollback, and a local single-node k3d cluster verified GitOps and recovery. The service uses synthetic audit data.
 
 **Delivered**
 

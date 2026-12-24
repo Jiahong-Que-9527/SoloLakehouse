@@ -6,7 +6,7 @@ Deliver, govern and operate small data products on Google Cloud, using German el
 
 **Delivered**
 
-- **G01 · European Energy Pipeline** — a Cloud Run Job publishes versioned windows to Cloud Storage and BigQuery, on demand and on a weekly schedule. [Cloud verification](01-european-energy-pipeline/docs/cloud-verification.md) · [Annual acceptance](01-european-energy-pipeline/docs/year-2025-verification.md)
+- **G01 · European Energy Pipeline** — a Cloud Run Job published versioned windows to Cloud Storage and BigQuery in manual runs and a manually triggered Cloud Scheduler run. The weekly schedule was configured, and its first automatic run has no recorded result. [Cloud verification](01-european-energy-pipeline/docs/cloud-verification.md) · [Local annual acceptance](01-european-energy-pipeline/docs/year-2025-verification.md)
 - **G02 · Energy Analytics API** — authenticated FastAPI on Cloud Run over an authorized BigQuery view: caller/runtime identity split, query guards, revision rollback, bounded load check. [Cloud verification](02-energy-analytics-api/docs/cloud-verification.md)
 - **G03 · Aviation Event Processing** — seeded airport and energy fixtures fold through a Pub/Sub pull consumer and one transactional BigQuery script into one current state per entity: dedup, revision ordering, conflicts, quarantine, retry recovery, crash-safe redelivery and dead-letter replay verified live. [Cloud verification](03-aviation-event-processing/docs/cloud-verification.md)
 - **G04 · Governed Energy Data Product** — a contract gate, restricted views and an append-only release ledger; blocked, withdrawn and republished releases were exercised live. [Cloud verification](04-governed-energy-data-product/docs/cloud-verification.md)
@@ -24,7 +24,7 @@ uv sync --locked && uv run --locked pytest
 
 | Project | Record |
 |---|---|
-| G01 | [Cloud verification](01-european-energy-pipeline/docs/cloud-verification.md) · [annual acceptance](01-european-energy-pipeline/docs/year-2025-verification.md) |
+| G01 | [Cloud verification](01-european-energy-pipeline/docs/cloud-verification.md) · [local annual acceptance](01-european-energy-pipeline/docs/year-2025-verification.md) |
 | G02 | [Cloud verification](02-energy-analytics-api/docs/cloud-verification.md) |
 | G03 | [Cloud verification](03-aviation-event-processing/docs/cloud-verification.md) |
 | G04 | [Cloud verification](04-governed-energy-data-product/docs/cloud-verification.md) |
@@ -72,10 +72,10 @@ can apply G05 delivery practices to the flagship model.
 
 ## Cost gate
 
-**Cost gate (all agents):** the billing account is on a Free Trial that
-expires 2027-02-11. Any operation that may cost beyond the trial credits
-requires the owner's explicit approval before execution — see the
-[GCP cost gate](../AGENTS.md).
+**Cost gate (all agents):** Use only the free tier and verified, eligible,
+remaining Free Trial credits. Follow the
+[mandatory GCP cost gate](../AGENTS.md) for spending limits, verification
+and owner approvals.
 
 ## What's next
 
@@ -84,11 +84,11 @@ All six projects are complete. The notes below are the operating log from Novemb
 **Operational checks recorded 2026-11-22**
 
 - The G01 scheduler (`energy-weekly`) was due to fire for the first time on Monday **2026-11-23, 05:15 Europe/Berlin**. The result was not recorded here. Baseline recorded 2026-11-22 (read-only): four executions, four `energy.load_release` rows — all `passed`, all with `git_sha` null — the latest `0f249cdb2d1c44ab8155fb810b178302` published 2026-11-20T20:18:44Z by the forced run. The expected result was a fifth row, a scheduled-run execution id from the `energy-job` identity, and the first manifest with a real `git_sha` (`7322e658…`). The full checklist lives in the [G01 cloud verification](01-european-energy-pipeline/docs/cloud-verification.md).
-- **G02 traffic policy re-pin applied 2026-11-22**: the rescued Cloud Run traffic block ([PR #250](https://github.com/Jiahong-Que-9527/SoloLakehouse/pull/250)) went through the CI apply with a `gcp-test` gate approval; the live service now pins 100% to the latest revision (`energy-api-00004-bwx`), so future deploys receive traffic automatically again.
+- **G02 traffic policy re-pin applied 2026-11-22**: the rescued Cloud Run traffic block ([PR #250](https://github.com/Jiahong-Que-9527/SoloLakehouse/pull/250)) went through the CI apply with a `gcp-test` gate approval; on 2026-11-22, Cloud Run was configured to route 100% of traffic to its latest revision (`energy-api-00004-bwx`).
 - **Cost housekeeping recorded 2026-11-22** (read-only inventory plus a scoped cleanup): Artifact Registry went from 78 to 12 image versions — each package keeps only the live push group, resolved from the running deployments (`energy-pipeline:2ef73750`, `aviation-event-consumer:6147640a`, `energy-product-publisher:703b62a2`, and the energy-api digest pin `sha256:0bebbb7a…`). The live digest was pull-verified after deletion, so scale-to-zero cold starts keep working; released layers return to the 0.5 GB free tier as async GC completes (month cost ~$0). The `billing_export` BigQuery dataset is created and waits on the console-side "Standard usage cost" toggle (not configurable via gcloud v594); spend alerts are already covered by the existing €100 and €50 monthly budgets with 50/90/100% thresholds.
 - Keep the standing [cost gate](../AGENTS.md) in force for every plan and apply: expected SKUs only, 0 destroys, owner approval for anything unexpected.
 
-**G05 — Energy Forecasting MLOps: complete (2026-11-23, five steps in five days).** Step 1 (2026-11-22, [PR #253](https://github.com/Jiahong-Que-9527/SoloLakehouse/pull/253)): a deterministic pinned fixture — now `g05-fixture-v2` after the step-3 re-pin — the average-MW target conversion and dataset validation with release refusals. Step 2: frozen chronological train/validation/holdout windows with the issue-time cutoff rule, and a leakage validator that re-derives the contract from every feature row — a supplied future feature is refused. Step 3: the seasonal-naive baseline vs a fixed-seed LightGBM candidate on the frozen holdout — candidate **0.212 MW** vs **4.897 MW** (the v1 waveform's only noise was unlearnable by any feature set, which made the baseline unbeatable). Step 4: the MLflow registry with the promotion gate — baseline = version 1, candidate = version 2, manifest and evaluation report committed, and a deliberately losing candidate refused with its experiment run recorded. Step 5: batch scoring into `energy_ml.prediction` (`europe-west3`, outside Terraform, recorded as-built) with a MERGE upsert keyed on (model_version, interval_start); the rollback drill re-scored the same holdout day with version 1 and the serving record holds both versions side by side; one BigQuery row traced back to its model version, release id and feature build. G05 pins the product release line that `cand-2026-11-21-fourth` started for training (G04's first governed release was recorded on 2026-11-21; [its verification](04-governed-energy-data-product/docs/cloud-verification.md) adds the playbook's sixth pattern: a release boundary is only proven once a live drill has blocked, withdrawn and republished).
+**G05 — Energy Forecasting MLOps: complete (2026-11-23, five steps recorded Nov 22–23).** Step 1 (2026-11-22, [PR #253](https://github.com/Jiahong-Que-9527/SoloLakehouse/pull/253)): a deterministic pinned fixture — now `g05-fixture-v2` after the step-3 re-pin — the average-MW target conversion and dataset validation with release refusals. Step 2: frozen chronological train/validation/holdout windows with the issue-time cutoff rule, and a leakage validator that re-derives the contract from every feature row — a supplied future feature is refused. Step 3: the seasonal-naive baseline vs a fixed-seed LightGBM candidate on the frozen holdout — candidate **0.212 MW** vs **4.897 MW** (the v1 waveform's only noise was unlearnable by any feature set, which made the baseline unbeatable). Step 4: the MLflow registry with the promotion gate — baseline = version 1, candidate = version 2, manifest and evaluation report committed, and a deliberately losing candidate refused with its experiment run recorded. Step 5: batch scoring into `energy_ml.prediction` (`europe-west3`, outside Terraform, recorded as-built) with a MERGE upsert keyed on (model_version, interval_start); the rollback drill re-scored the same holdout day with version 1 and the serving record holds both versions side by side; one BigQuery row traced back to its model version, release id and feature build. G05 trained on the pinned synthetic fixture. G04's separately verified [publication drill](04-governed-energy-data-product/docs/cloud-verification.md) blocked, withdrew and republished a governed release.
 
 G04 residue, to fold into a hardening pass:
 

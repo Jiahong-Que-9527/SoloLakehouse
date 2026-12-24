@@ -2,7 +2,7 @@
 
 Turn incomplete aircraft position data around Frankfurt Airport (ICAO `EDDF`) into checked, repeatable datasets and a taxi-in time model.
 
-**Status:** complete locally; Gold releases verified on Google Cloud, Nov 2026. Data collection finished on 2026-11-25. The model runs in a local container. Its Cloud Run deployment is still open, because the archive holds no measured receipt times for the input data.
+**Status:** data collection was signed off on 2026-11-25. Gold releases were verified on Google Cloud in November 2026, and the model was verified in local Docker. Cloud Run acceptance awaits measured receipt times at the feature input.
 
 **Delivered**
 
@@ -21,7 +21,9 @@ cd ../02-aviation-transformation
 uv sync --locked && uv run --locked python -m unittest discover -s . -p 'test_*.py'
 ```
 
-**Evidence:** [phase status and exit criteria](docs/project-plan.md) · [dataset sign-off](01-opensky-acquisition/docs/dataset-summary.md) · [Release Gate](02-aviation-transformation/README.md#release-gate-m3) · [cloud reconciliation](03-airport-analytics/README.md#geometry-v2-handoff-m5) · [model evaluation](05-taxi-in-prediction/reports/seasonal-evaluation.md) · [recovery drills](07-platform-orchestration/README.md#m4-recovery-verification)
+## Evidence
+
+[Phase status and exit criteria](docs/project-plan.md) · [dataset sign-off](01-opensky-acquisition/docs/dataset-summary.md) · [Release Gate](02-aviation-transformation/README.md#release-gate-m3) · [cloud reconciliation](03-airport-analytics/README.md#geometry-v2-handoff-m5) · [model evaluation](05-taxi-in-prediction/reports/seasonal-evaluation.md) · [recovery drills](07-platform-orchestration/README.md#m4-recovery-verification)
 
 OpenSky data is for research and non-commercial use. Raw data is not in this repository.
 
@@ -41,7 +43,7 @@ for cloud analytics.
 | 03 | [Airport Analytics](03-airport-analytics/README.md) | BigQuery + GCS + Iceberg | Cloud Gold, SQL, infrastructure as code |
 | 04 | [Point-in-Time Feature Dataset](04-aviation-lakehouse/README.md) | Local DuckDB + Parquet | Feature replay, leakage checks, training manifest |
 | 05 | [Taxi-in Prediction](05-taxi-in-prediction/README.md) | Local Python + MLflow | Baseline, training, evaluation, model release |
-| 06 | [Model Serving Integration](06-model-serving/README.md) | Local Docker (Cloud Run open) | API, versioning, monitoring |
+| 06 | [Model Serving Integration](06-model-serving/README.md) | Local Docker (Cloud Run deployment pending) | API, versioning, monitoring |
 | 07 | [Platform Orchestration](07-platform-orchestration/README.md) | Local Dagster | Scheduling, lineage, recovery |
 
 The [04 November 2024 feature replay](04-aviation-lakehouse/README.md#first-delivery)

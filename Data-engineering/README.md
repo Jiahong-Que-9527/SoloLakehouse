@@ -6,9 +6,9 @@ Turn messy electric-vehicle charging data into a tested, cost-controlled warehou
 
 **Delivered**
 
-- Resumable file and API ingestion with quarantine for bad or changed records.
+- Resumable file ingestion and a simulated roaming API, with quarantine for invalid records and unexpected schema changes.
 - A dbt star schema with enforced contracts, late-arrival handling and full history (SCD Type 2).
-- CI that builds only changed models, and a BigQuery run with a per-query byte limit and a restricted view.
+- Pull-request CI can build the affected dbt models and their dependencies, with a full build if the baseline is unavailable. A BigQuery run verified a per-query byte limit and a restricted view.
 - Airflow failure recovery and backfill, run monitoring, and a template proven on a second workload.
 
 ## Human quick start
@@ -17,12 +17,12 @@ For reviewers and recruiters, two minutes of orientation:
 
 - Skim the [stage list](#stages) below, then the [ADR index](docs/adr/README.md) for the decision story (why BigQuery only, why `dbt snapshot` for history).
 - Unfamiliar with the domain? The [glossary](docs/glossary.md) explains BNetzA, SMARD, CPO/eMSP, roaming, and SCD2 in one line each.
-- The tests and the DuckDB build run offline from a fresh checkout with no cloud account:
+- The tests use local data fixtures and build the warehouse in DuckDB. Allow network access on the first run to install dependencies. No cloud account is needed:
 
   ```bash
   cd Data-engineering/reference-warehouse
   uv sync --locked --python 3.12
-  uv run --locked pytest   # ingests the fixtures, builds the DuckDB warehouse with dbt, runs all stage tests
+  uv run --locked pytest   # ingests the fixtures, builds the DuckDB warehouse with dbt, and runs the local test suite
   ```
 
 - [Stage status and evidence](#stage-status-and-evidence) tracks what is accepted, each with a recorded acceptance file.

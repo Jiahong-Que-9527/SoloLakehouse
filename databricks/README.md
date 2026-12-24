@@ -10,7 +10,7 @@ Build a small governed lakehouse on Databricks, from Delta tables to scheduled j
 - A four-task job deployed from GitHub Actions, with a quality gate, retry and bounded backfill.
 - Change data capture that recovers from a failed run without duplicates.
 - Unity Catalog lineage and controlled views, and forecasting with model registration and rollback.
-- A reusable environment template, checked with mocked plans and one live reference run.
+- A reusable environment template, checked with mocked Terraform plans and a live single-identity reference exercise covering publication, replay and rejection.
 
 **Run the tests** (Python 3.12+ and uv; no Java, Spark or workspace)
 
@@ -36,7 +36,7 @@ Owner decision: run the Databricks track on **Databricks Free Edition** (€0, S
 | **D03** · CDC Lakehouse | **Accepted** | Full (managed UC Volume) | `bundle run` with Auto Loader and `availableNow`, plus independent batch replay | External cloud bucket |
 | **D04** · UC Governance | **Accepted on Free Edition** | Partial subset | CLI serverless job, Unity Catalog lineage API, and 2X-Small SQL Warehouse Statement API | 5-role denials, masking, account-level audit delivery |
 | **D05** · Forecasting MLOps | **Accepted** | CPU Serverless, MLflow and Unity Catalog Model Registry verified | Parameterized `bundle run` for scoring, replay, rollback and monitoring | Enterprise multi-env registry |
-| **D06** · Platform Factory | **Complete on Free Edition** | Mocked Terraform plans, strict Bundle validation and one live single-identity reference run | Two stack configurations and an operator runbook | Live deployment, two service principals and retirement drill |
+| **D06** · Platform Factory | **Complete on Free Edition** | Mocked Terraform plans, strict Bundle validation and one live single-identity reference exercise | Two stack configurations and an operator runbook | Live dual-stack deployment, two service principals and retirement drill |
 
 ## Projects in learning order
 

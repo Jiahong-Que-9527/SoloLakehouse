@@ -2,7 +2,7 @@
 
 Take one forecasting model from raw data to monitored retraining, without letting future data leak into training.
 
-**Status:** complete locally, Nov 2026. All data is synthetic, and nothing in this project ran in the cloud.
+**Status:** training, serving, monitoring and retraining were verified locally in November 2026 using synthetic data. GitHub Actions runs checks and builds the reference workload image.
 
 **Delivered**
 
