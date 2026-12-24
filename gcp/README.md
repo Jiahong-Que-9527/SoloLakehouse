@@ -1,21 +1,37 @@
 # Google Cloud project roadmap
 
-This series explores how to deliver, govern and operate data products on Google Cloud. German electricity load provides the main dataset. The event-processing project also uses synthetic airport events.
+Deliver, govern and operate small data products on Google Cloud, using German electricity load data and synthetic airport events.
 
-**Cost gate (all agents):** the billing account is on a Free Trial that
-expires 2027-02-11. Any operation that may cost beyond the trial credits
-requires the owner's explicit approval before execution — see the
-[GCP cost gate](../AGENTS.md).
+**Status:** all six projects verified on Google Cloud, Nov 2026, in one test project with small, bounded datasets. This is a record of past runs, not a live service.
 
-**Delivered and accepted on Google Cloud** (WIF-deployed, free-tier SKUs
-only, every plan run at 0 destroys):
+**Delivered**
 
 - **G01 · European Energy Pipeline** — a Cloud Run Job publishes versioned windows to Cloud Storage and BigQuery, on demand and on a weekly schedule. [Cloud verification](01-european-energy-pipeline/docs/cloud-verification.md) · [Annual acceptance](01-european-energy-pipeline/docs/year-2025-verification.md)
 - **G02 · Energy Analytics API** — authenticated FastAPI on Cloud Run over an authorized BigQuery view: caller/runtime identity split, query guards, revision rollback, bounded load check. [Cloud verification](02-energy-analytics-api/docs/cloud-verification.md)
 - **G03 · Aviation Event Processing** — seeded airport and energy fixtures fold through a Pub/Sub pull consumer and one transactional BigQuery script into one current state per entity: dedup, revision ordering, conflicts, quarantine, retry recovery, crash-safe redelivery and dead-letter replay verified live. [Cloud verification](03-aviation-event-processing/docs/cloud-verification.md)
+- **G04 · Governed Energy Data Product** — a contract gate, restricted views and an append-only release ledger; blocked, withdrawn and republished releases were exercised live. [Cloud verification](04-governed-energy-data-product/docs/cloud-verification.md)
+- **G05 · Energy Forecasting MLOps** — training and the model registry ran locally on a pinned fixture; batch scores went to BigQuery, with a rollback drill. [Step records](05-energy-forecasting-mlops/docs/implementation.md)
+- **G06 · Cloud Platform Factory** — two isolated environments from one Terraform template, deployed from GitHub Actions, checked for isolation and then destroyed. [Acceptance record](06-cloud-platform-factory/evidence/g06-acceptance.md)
 
-G04–G06 have design and implementation guides. The numbered list gives the
-learning order; each project exercises its own bounded fixture.
+**Run the tests** (Python 3.12+ and uv; no cloud account)
+
+```bash
+cd gcp/01-european-energy-pipeline   # 01 to 05 use the same commands
+uv sync --locked && uv run --locked pytest
+```
+
+## Evidence
+
+| Project | Record |
+|---|---|
+| G01 | [Cloud verification](01-european-energy-pipeline/docs/cloud-verification.md) · [annual acceptance](01-european-energy-pipeline/docs/year-2025-verification.md) |
+| G02 | [Cloud verification](02-energy-analytics-api/docs/cloud-verification.md) |
+| G03 | [Cloud verification](03-aviation-event-processing/docs/cloud-verification.md) |
+| G04 | [Cloud verification](04-governed-energy-data-product/docs/cloud-verification.md) |
+| G05 | [Step records](05-energy-forecasting-mlops/docs/implementation.md) |
+| G06 | [Acceptance record](06-cloud-platform-factory/evidence/g06-acceptance.md) |
+
+Not recorded: the first run fired by the weekly G01 schedule. The recorded scheduler run was started by hand.
 
 ## Projects in learning order
 
@@ -37,28 +53,37 @@ learning order; each project exercises its own bounded fixture.
    [Design](04-governed-energy-data-product/docs/design.md) · [Implementation plan](04-governed-energy-data-product/docs/implementation.md)
 5. **G05** · [Energy Forecasting MLOps](05-energy-forecasting-mlops/README.md)
    Train, register, batch-score and roll back a versioned model.
-   Status: planned — pins a G04 product release; MLflow + containerized training per ADR-005 (see project brief)
+   Status: **complete 2026-11-23** — local training and registry, batch scoring into BigQuery and a rollback drill; see the [step records](05-energy-forecasting-mlops/docs/implementation.md)
    [Design](05-energy-forecasting-mlops/docs/design.md) · [Implementation plan](05-energy-forecasting-mlops/docs/implementation.md)
 6. **G06** · [Cloud Platform Factory](06-cloud-platform-factory/README.md)
    Provision isolated environments and demonstrate repeatable deployment, cost tracking and retirement.
-   Status: planned — comes last; distills the deployment evidence G01–G05 will have produced
+   Status: **complete 2026-11-23** — two isolated stacks applied, verified and destroyed; see the [acceptance record](06-cloud-platform-factory/evidence/g06-acceptance.md)
    [Design](06-cloud-platform-factory/docs/design.md) · [Implementation plan](06-cloud-platform-factory/docs/implementation.md)
 
 ## Project handoffs and independent delivery
 
-- **Data product and forecasting (G01 → G04 → G05).** G01's cloud publication writes a source release ID and ingestion timestamp; local Parquet and manifests remain the local path. G04 will validate that input, preserve its identity in a separately versioned product release, and expose the approved data. G05 will pin the product release for training and derive average MW from interval energy in MWh and interval duration.
-- **API access (G02).** G02 delivered against its own seeded read-only view and test identities. In an integrated deployment, callers need permission to invoke the API and its runtime identity needs permission to query G04's approved view; verify those permissions separately when G04 lands.
+- **Data product and forecasting (G01 → G04 → G05).** G01's cloud publication writes a source release ID and ingestion timestamp; local Parquet and manifests remain the local path. G04 validates that input, preserves its identity in a separately versioned product release, and exposes the approved data. G05 trains on a pinned fixture and derives average MW from interval energy in MWh and interval duration.
+- **API access (G02).** G02 delivered against its own seeded read-only view and test identities. In an integrated deployment, callers need permission to invoke the API and its runtime identity needs permission to query G04's approved view; this integrated path was not exercised.
 - **Event processing (G03).** Seeded energy revisions and synthetic airport events exercise duplicate delivery, retries and replay against independently expected results. G03 owns its output table and can run alongside the batch projects.
-- **Environment provisioning (G06).** The factory will reuse verified deployment patterns and exercise its batch template with a one-row reference workload. Its acceptance evidence covers two isolated environments, scoped identities and retirement.
+- **Environment provisioning (G06).** The factory reuses verified deployment patterns and exercised its batch template with a one-row reference workload. Its [acceptance evidence](06-cloud-platform-factory/evidence/g06-acceptance.md) covers two isolated environments, scoped identities and retirement.
 
 The separate [aviation serving integration](../Frankfurt-Airport-adsb-intelligence/06-model-serving/README.md)
 can apply G05 delivery practices to the flagship model.
 
+## Cost gate
+
+**Cost gate (all agents):** the billing account is on a Free Trial that
+expires 2027-02-11. Any operation that may cost beyond the trial credits
+requires the owner's explicit approval before execution — see the
+[GCP cost gate](../AGENTS.md).
+
 ## What's next
 
-**Immediate operational checks**
+All six projects are complete. The notes below are the operating log from November 2026.
 
-- Monday **2026-11-23, 05:15 Europe/Berlin**: the G01 scheduler (`energy-weekly`) fires for the first time since acceptance. Baseline recorded 2026-11-22 (read-only): four executions, four `energy.load_release` rows — all `passed`, all with `git_sha` null — the latest `0f249cdb2d1c44ab8155fb810b178302` published 2026-11-20T20:18:44Z by the forced run. Expect a fifth row, a scheduled-run execution id from the `energy-job` identity, and the first manifest with a real `git_sha` (`7322e658…`). The full checklist lives in the [G01 cloud verification](01-european-energy-pipeline/docs/cloud-verification.md).
+**Operational checks recorded 2026-11-22**
+
+- The G01 scheduler (`energy-weekly`) was due to fire for the first time on Monday **2026-11-23, 05:15 Europe/Berlin**. The result was not recorded here. Baseline recorded 2026-11-22 (read-only): four executions, four `energy.load_release` rows — all `passed`, all with `git_sha` null — the latest `0f249cdb2d1c44ab8155fb810b178302` published 2026-11-20T20:18:44Z by the forced run. The expected result was a fifth row, a scheduled-run execution id from the `energy-job` identity, and the first manifest with a real `git_sha` (`7322e658…`). The full checklist lives in the [G01 cloud verification](01-european-energy-pipeline/docs/cloud-verification.md).
 - **G02 traffic policy re-pin applied 2026-11-22**: the rescued Cloud Run traffic block ([PR #250](https://github.com/Jiahong-Que-9527/SoloLakehouse/pull/250)) went through the CI apply with a `gcp-test` gate approval; the live service now pins 100% to the latest revision (`energy-api-00004-bwx`), so future deploys receive traffic automatically again.
 - **Cost housekeeping recorded 2026-11-22** (read-only inventory plus a scoped cleanup): Artifact Registry went from 78 to 12 image versions — each package keeps only the live push group, resolved from the running deployments (`energy-pipeline:2ef73750`, `aviation-event-consumer:6147640a`, `energy-product-publisher:703b62a2`, and the energy-api digest pin `sha256:0bebbb7a…`). The live digest was pull-verified after deletion, so scale-to-zero cold starts keep working; released layers return to the 0.5 GB free tier as async GC completes (month cost ~$0). The `billing_export` BigQuery dataset is created and waits on the console-side "Standard usage cost" toggle (not configurable via gcloud v594); spend alerts are already covered by the existing €100 and €50 monthly budgets with 50/90/100% thresholds.
 - Keep the standing [cost gate](../AGENTS.md) in force for every plan and apply: expected SKUs only, 0 destroys, owner approval for anything unexpected.
@@ -72,7 +97,7 @@ G04 residue, to fold into a hardening pass:
 
 **After G05**
 
-- **G06 — Cloud Platform Factory**: last. Turns the by-then-proven G01–G05 patterns (WIF pipeline, bootstrap record, environment gate, teardown) into a reusable template with two isolated environments and retirement evidence.
+- **G06 — Cloud Platform Factory: complete (2026-11-23).** Turned the proven delivery patterns (WIF pipeline, bootstrap record, teardown) into a reusable template with two isolated environments and retirement evidence. [Acceptance record](06-cloud-platform-factory/evidence/g06-acceptance.md)
 
 ## Delivery playbook (settled by G01 + G02)
 

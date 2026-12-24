@@ -1,0 +1,33 @@
+<svg viewBox="0 0 400 728" width="400" height="728" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Where the six projects ran. Local machine: ADS-B Intelligence, Data Engineering, ML Engineering, DevOps Engineering. Google Cloud, verified in November 2026: the Google Cloud project, plus releases from ADS-B Intelligence and the Data Engineering warehouse. Databricks Free Edition: the Databricks project. GitHub Actions runs path-scoped checks.">
+<rect x="0.5" y="0.5" width="399" height="727" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="14" y="14" width="372" height="320" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="28" y="41" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="16" font-weight="700" fill="#0369a1" text-anchor="start">Local machine</text>
+<rect x="28" y="55" width="344" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="42" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" text-anchor="start">ADS-B Intelligence</text>
+<text x="42" y="101" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="15" font-weight="400" fill="#475569" text-anchor="start">DuckDB, MLflow, Dagster</text>
+<rect x="28" y="123" width="344" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="42" y="148" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" text-anchor="start">Data Engineering</text>
+<text x="42" y="169" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="15" font-weight="400" fill="#475569" text-anchor="start">dbt, DuckDB, Airflow</text>
+<rect x="28" y="191" width="344" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="42" y="216" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" text-anchor="start">ML Engineering</text>
+<text x="42" y="237" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="15" font-weight="400" fill="#475569" text-anchor="start">MLflow, Dagster, Prometheus</text>
+<rect x="28" y="259" width="344" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="42" y="284" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" text-anchor="start">DevOps Engineering</text>
+<text x="42" y="305" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Docker, k3d, Argo CD</text>
+<path d="M200 338 V356" fill="none" stroke="#0284c7" stroke-width="2"/>
+<path d="M194 352 l6 6 l6 -6" fill="none" stroke="#0284c7" stroke-width="2"/>
+<rect x="14" y="366" width="372" height="166" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="28" y="393" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="16" font-weight="700" fill="#0369a1" text-anchor="start">Google Cloud, verified Nov 2026</text>
+<rect x="28" y="407" width="344" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="42" y="432" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" text-anchor="start">Google Cloud</text>
+<text x="42" y="453" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Cloud Run, Pub/Sub, BigQuery</text>
+<text x="28" y="491" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Also received ADS-B releases</text>
+<text x="28" y="513" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="15" font-weight="400" fill="#475569" text-anchor="start">and the dbt warehouse</text>
+<rect x="14" y="546" width="372" height="120" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="28" y="573" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="16" font-weight="700" fill="#0369a1" text-anchor="start">Databricks Free Edition</text>
+<rect x="28" y="587" width="344" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="42" y="612" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="16.5" font-weight="700" fill="#0f172a" text-anchor="start">Databricks</text>
+<text x="42" y="633" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Delta Lake, Unity Catalog</text>
+<rect x="14" y="680" width="372" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="200" y="703" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif" font-size="15.5" font-weight="600" fill="#0f172a" text-anchor="middle">GitHub Actions checks each changed project</text>
+</svg>
