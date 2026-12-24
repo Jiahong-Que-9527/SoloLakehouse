@@ -1,8 +1,5 @@
 # European Energy Pipeline
 
-<!-- [Codex · 2026-11-13] Initial project directory. -->
-<!-- [Codex · 2026-11-13] Project brief. -->
-
 **G01 · Cloud delivery implemented and accepted (2026-11-20)** · [Google Cloud roadmap](../README.md) · [Design](docs/design.md) · [Implementation plan](docs/implementation.md) · [Cloud verification](docs/cloud-verification.md) · [Data use and compliance](docs/data-use.md)
 
 Deliver a repeatable batch pipeline for German electricity-market data. Start with one week of SMARD actual total load and publish a queryable BigQuery table.

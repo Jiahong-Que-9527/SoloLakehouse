@@ -68,8 +68,8 @@ k3d cluster `devops-d05`):
   `__` remains; a parallel session's git operation reverted uncommitted
   fixes, so fixes are committed immediately; docker-desktop's shared
   kubectl binary was replaced mid-session (SIGBUS) and the docker CLI
-  began failing I/O, so both binaries are now pinned under
-  `~/.local/bin` and the recordchat client; k3d image import reported
+  began failing I/O, so both binaries are now pinned in
+  a user-local bin directory with a second client; k3d image import reported
   success while containerd had no image, so the drill switched to
   save/cp/`ctr import`; and a ConfigMap-only release does not restart
   pods (kubelet sync up to ~60 s), so the runbook mandates an explicit

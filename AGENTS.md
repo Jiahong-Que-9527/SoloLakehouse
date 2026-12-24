@@ -8,8 +8,8 @@ reads this file.
 
 ## GCP cost gate (mandatory, non-overridable)
 
-The GCP billing account `<BILLING_ACCOUNT_ID>` is on a **Free Trial**
-(€269 initial credit, expires 2027-02-11). The owner's standing order:
+For the GCP billing account `<BILLING_ACCOUNT_ID>`, the owner's standing order
+is:
 
 **Use only the free tier and eligible, remaining Free Trial credits.
 No out-of-pocket charges. If the SKU coverage, remaining credits, or

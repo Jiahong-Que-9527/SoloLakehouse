@@ -10,8 +10,8 @@
 # phase can simply be re-run (existing outputs are skipped).
 set -u
 PHASE="${1:?usage: full_run.sh silver|gold|release}"
-PARENT="${PARENT:-/home/bill/slh-data/full-20241101-20261031}"
-BRONZE="${BRONZE:-/home/bill/slh-data/aviation}"
+PARENT="${PARENT:?set PARENT to the run output directory}"
+BRONZE="${BRONZE:-}"
 DIR02="$(cd "$(dirname "$0")" && pwd)"
 WORKERS="${WORKERS:-2}"
 START="${START:-2024-11-01}"
@@ -86,6 +86,7 @@ run_one_silver() {
 
 case "$PHASE" in
   silver)
+    : "${BRONZE:?set BRONZE to the Bronze data root}"
     mkdir -p "$PARENT/silver" "$PARENT/logs"
     export PARENT BRONZE DIR02
     export -f run_one_silver

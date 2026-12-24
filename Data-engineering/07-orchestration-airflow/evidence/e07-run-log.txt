@@ -1,6 +1,7 @@
+# Paths redacted: the local checkout directory is shown as $REPO_ROOT.
 === versions
-/home/bill/src/SoloLakehouse-e07/Data-engineering/reference-warehouse/airflow/.venv/lib/python3.12/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
-/home/bill/src/SoloLakehouse-e07/Data-engineering/reference-warehouse/airflow/.venv/lib/python3.12/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+$REPO_ROOT/Data-engineering/reference-warehouse/airflow/.venv/lib/python3.12/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+$REPO_ROOT/Data-engineering/reference-warehouse/airflow/.venv/lib/python3.12/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
 2.11.2
 Core:
   - installed: 1.12.7
@@ -35,8 +36,8 @@ RUN 2 state: failed (expected failed)
   verify_revenue_conservation  state=upstream_failed  try=0 start=2026-11-24 20:05:16.873104 end=2026-11-24 20:05:16.873104 dur=0.0
 === recovery: fix input, clear ONLY the halted build stage (and its downstream verify; upstream producers are never re-run), let scheduler resume
 input restored: country_code back to 'DE' for S-CH-000004; raw rows still 12728
-/home/bill/src/SoloLakehouse-e07/Data-engineering/reference-warehouse/airflow/.venv/lib/python3.12/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
-[2026-11-24T21:05:23.660+0100] {dagbag.py:588} INFO - Filling up the DagBag from /home/bill/src/SoloLakehouse-e07/Data-engineering/reference-warehouse/airflow/dags
+$REPO_ROOT/Data-engineering/reference-warehouse/airflow/.venv/lib/python3.12/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+[2026-11-24T21:05:23.660+0100] {dagbag.py:588} INFO - Filling up the DagBag from $REPO_ROOT/Data-engineering/reference-warehouse/airflow/dags
 RUN 2 state after clear+rerun: success (expected success)
 --- RUN 2 task instances (recovered) (run_id=manual__2026-11-24T20:04:41+00:00)
   ingest_raw                   state=success          try=1 start=2026-11-24 20:04:43.072599 end=2026-11-24 20:04:44.113591 dur=1.040992

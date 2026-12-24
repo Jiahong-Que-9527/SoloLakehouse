@@ -122,8 +122,11 @@ def _require(mapping: dict, key: str, where: str):
     return mapping[key]
 
 
-def _path(env_name: str, configured: str) -> Path:
-    return Path(os.environ.get(env_name) or configured).expanduser()
+def _path(env_name: str) -> Path:
+    value = os.environ.get(env_name, "").strip()
+    if not value:
+        raise ConfigError(f"{env_name} is not set")
+    return Path(value).expanduser()
 
 
 def _day(value) -> date:
@@ -168,7 +171,6 @@ def load_config(path: Path | str | None = None) -> Config:
         raise ConfigError("config root must be a mapping")
 
     source = _require(raw, "source", "config")
-    paths = _require(raw, "paths", "config")
     region = _require(raw, "region", "config")
     period = _require(raw, "period", "config")
     sv = _require(raw, "state_vectors", "config")
@@ -187,9 +189,9 @@ def load_config(path: Path | str | None = None) -> Config:
             login_timeout_seconds=int(_require(source, "login_timeout_seconds", "source")),
         ),
         paths=PathsConfig(
-            data_root=_path("SLH_DATA_ROOT", _require(paths, "data_root", "paths")),
-            backup_root=_path("SLH_BACKUP_ROOT", _require(paths, "backup_root", "paths")),
-            token_dir=_path("SLH_TOKEN_DIR", _require(paths, "token_dir", "paths")),
+            data_root=_path("SLH_DATA_ROOT"),
+            backup_root=_path("SLH_BACKUP_ROOT"),
+            token_dir=_path("SLH_TOKEN_DIR"),
         ),
         region=RegionConfig(
             id=_require(region, "id", "region"),

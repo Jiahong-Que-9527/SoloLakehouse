@@ -1,7 +1,7 @@
 # Dataset summary · `eddf_r75km` v1 and `eddf_flights` v1
 
 **Generated:** 2026-11-25 (M5 sign-off). Source record:
-`/home/bill/slh-data/aviation/metadata/datasets/dataset_summary.json`.
+`$SLH_DATA_ROOT/metadata/datasets/dataset_summary.json`.
 The machine-readable summary, the manifest Parquet tables, the dataset
 contract and the DuckDB catalog live next to it in `metadata/datasets/`.
 
@@ -129,7 +129,7 @@ a few flights. That is the source content, not a collection error.
    0 problems**. Report: `reports/verify/20261125T142231Z-24ca.json`.
 2. **Restore test** (`restore-check`): b07 (a full month, 750 files), b47
    (mostly gaps, 775 units) and b48 (nearly empty, 750 units) were recovered
-   from `/mnt/e/slh-backup/aviation` and hash-compared against the local
+   from `$SLH_BACKUP_ROOT` and hash-compared against the local
    manifests. Outcome: **passed, 0 mismatches** each. Reports under
    `reports/restore/`.
 3. **Reconciliation and cross-checks** from earlier gates: the pilot week
@@ -158,6 +158,6 @@ files. Silver reads the same way.
 ## Scope notes
 
 - `serials` stays out of v1 (A/B test of 2026-07-15).
-- Bronze is not uploaded to the cloud; the backup of record is `/mnt/e/`.
+- Bronze is not uploaded to the cloud; the backup of record is `$SLH_BACKUP_ROOT`.
 - A later incremental collection for hours older than 48 h remains a
   separate decision and needs unattended OpenSky login.

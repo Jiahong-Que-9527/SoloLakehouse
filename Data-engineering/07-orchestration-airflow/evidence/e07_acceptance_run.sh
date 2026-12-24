@@ -9,8 +9,8 @@
 # state polled from the metadata DB (no CLI DagBag parse per poll).
 set -u
 
-REPO=/home/bill/src/SoloLakehouse-e07/Data-engineering/reference-warehouse
-EV=/home/bill/src/SoloLakehouse-e07/Data-engineering/07-orchestration-airflow/evidence
+REPO="${REPO:?set REPO to the reference-warehouse directory}"
+EV="${EV:?set EV to the E07 evidence directory}"
 AHOME=/tmp/slh-airflow-e07
 DB="$REPO/data/warehouse.duckdb"
 LOG="$EV/e07-run-log.txt"

@@ -278,10 +278,12 @@ def build_day(con, root, day, airport, labels, records, tables):
 def report(output, data, meta, days):
     coverage, fragments, breaks = (data[k] for k in ("arrival_coverage","surface_fragments","surface_breaks"))
     lines = [
-        "# EDDF Silver M1 · 地面轨迹质量报告", "",
-        "**[房玄龄·2026-11-19]** 指定 UTC 日期。分母为 OpenSky 航班表识别的 EDDF 到达候选。",
-        "片段仅描述观测范围。机位邻近是空间标记，不证明实际进位；本批不生成完整 taxi-in 标签。", "",
-        "| 日期 | 到达候选 | 有地面点 | 有移动片段 | 跑道附近空地转换 | 滑行道邻近 | 机坪内 | 机位邻近 | 点数 | 片段 | 断点 |",
+        "# EDDF Silver M1 · ground track quality report", "",
+        "Selected UTC dates. The denominator is the EDDF arrival candidates in the OpenSky flights table.",
+        "Fragments describe the observed range only. Stand vicinity is a spatial flag and does not "
+        "prove arrival at a stand. This batch produces no complete taxi-in label.", "",
+        "| date | arrival candidates | with ground points | with movement fragment | "
+        "runway air-to-ground | taxiway vicinity | on apron | stand vicinity | points | fragments | breaks |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for day in [*days, None]:
@@ -290,19 +292,21 @@ def report(output, data, meta, days):
                   sum(r["coverage_class"]=="movement_fragment" for r in bucket)]
         counts += [sum(r[k] for r in bucket) for k in ("runway_air_to_ground_observed",
             "taxiway_vicinity_observed","apron_observed","stand_vicinity_observed","surface_points","fragments","breaks")]
-        lines.append("| " + " | ".join([str(day or "合计"), *(f"{n:,}" for n in counts)]) + " |")
-    lines.extend(["", f"- 断点原因：{dict(sorted(Counter(r['reason'] for r in breaks).items()))}。",
-        f"- 片段类型：{dict(sorted(Counter(r['fragment_type'] for r in fragments).items()))}。",
-        f"- 有超过 15、30、60 秒断点的候选数："
-        f"{[sum(r[f'timing_gap_over_{t}s']>0 for r in coverage) for t in (15,30,60)]}。",
-        f"- 在查询窗口内遇到未完成 Bronze 小时的候选："
-        f"{sum(r['missing_or_noncomplete_source_hours']>0 for r in coverage)}。",
-        f"- 地面候选状态中排除过旧或无有效位置更新时间的状态："
-        f"{sum(r['stale_or_invalid_ground_states'] for r in coverage):,}。"
-        f"同一位置更新时间去重：{sum(r['duplicate_position_updates'] for r in coverage):,}。",
-        f"- 输入指纹：`{meta['input_id']}`。Bronze、几何及产物 SHA-256 见 run_manifest.json。",
-        "- 状态只用于观测，原始地速不参与评分。断点不插值，不把首末观测向外延伸。",
-        "- 机场参考几何 © OpenStreetMap contributors，采用本次本地快照，不代表 2026 年历史布局。", ""])
+        lines.append("| " + " | ".join([str(day or "total"), *(f"{n:,}" for n in counts)]) + " |")
+    lines.extend(["", f"- break reasons: {dict(sorted(Counter(r['reason'] for r in breaks).items()))}.",
+        f"- fragment types: {dict(sorted(Counter(r['fragment_type'] for r in fragments).items()))}.",
+        f"- candidates with timing gaps over 15, 30, 60 s: "
+        f"{[sum(r[f'timing_gap_over_{t}s']>0 for r in coverage) for t in (15,30,60)]}.",
+        f"- candidates with incomplete Bronze hours in the query window: "
+        f"{sum(r['missing_or_noncomplete_source_hours']>0 for r in coverage)}.",
+        f"- ground candidate states excluded as stale or without a valid position update time: "
+        f"{sum(r['stale_or_invalid_ground_states'] for r in coverage):,}. "
+        f"Duplicates removed by position update time: {sum(r['duplicate_position_updates'] for r in coverage):,}.",
+        f"- input fingerprint: `{meta['input_id']}`. See run_manifest.json for Bronze, geometry and output SHA-256.",
+        "- Status is observational only; raw ground speed is not used in scoring. Breaks are not "
+        "interpolated and first/last observations are not extended.",
+        "- Airport reference geometry © OpenStreetMap contributors, from the local snapshot of this "
+        "run; it does not represent the historical 2026 layout.", ""])
     (output/"quality_report.md").write_text("\n".join(lines), encoding="utf-8")
 
 

@@ -1,7 +1,5 @@
 # Project Template
 
-<!-- [Codex · 2026-11-13] Initial project template. -->
-
 Copy this directory into `gcp/`, `databricks/` or `local/` under a project
 name. Replace this README with the project goal, first milestone and
 reproduction steps. Add a link to the project in the repository index.
