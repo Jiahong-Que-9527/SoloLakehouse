@@ -14,8 +14,9 @@ implementation is available in a pinned historical snapshot; a new fixture
 flow is a future milestone.
 
 The aviation work includes local OpenSky acquisition, DuckDB transformation
-and validated Gold releases reconciled in BigQuery managed Iceberg. The local
-feature dataset, taxi-in model, serving API and orchestration are verified;
+and validated Gold releases reconciled in BigQuery managed Iceberg. A November
+2024 simulated replay of the local feature dataset is recorded. The taxi-in
+model, serving API and orchestration are verified;
 [Cloud Run acceptance](../Frankfurt-Airport-adsb-intelligence/README.md)
 awaits measured receipt times at the feature input. The historical
 self-hosted implementation and its evidence are available in a pinned snapshot.
@@ -96,7 +97,8 @@ self-hosted implementation and its evidence are available in a pinned snapshot.
    is reported on all relevant PRs.
    [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
 2. **First GCP data delivery**
-   ([accepted 2026-11-20](../gcp/01-european-energy-pipeline/docs/cloud-verification.md)).
+   ([accepted 2026-11-20](../gcp/01-european-energy-pipeline/docs/cloud-verification.md)
+   on a manually forced run; the first weekly scheduled run is not recorded).
    Expand the energy fixture into one batch
    path using a Cloud Run Job, Cloud Storage and BigQuery. Record a run ID,
    the source window, quality checks, query output and the result of a
