@@ -1,5 +1,8 @@
 name: Frankfurt Airport Cloud Run deployment
 
+# Cloud gate: every job that signs in to Google Cloud runs only when the
+# repository variable GCP_DELIVERY_ENABLED is 'true'. It is unset by default,
+# so those jobs show as skipped and no cloud credentials are requested.
 on:
   workflow_dispatch:
     inputs:
@@ -21,7 +24,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: vars.GCP_DELIVERY_ENABLED == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     environment: gcp-test
