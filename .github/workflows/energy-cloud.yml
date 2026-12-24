@@ -3,6 +3,9 @@ name: Energy cloud delivery
 # Plan: gcp/01-european-energy-pipeline/docs/implementation.md
 # Task 1.4. test = no cloud access; plan = PRs only (WIF); build-push = main only;
 # apply = needs build-push, gated by the `gcp-test` environment (required reviewer).
+# Cloud gate: every job that signs in to Google Cloud runs only when the
+# repository variable GCP_DELIVERY_ENABLED is 'true'. It is unset by default,
+# so those jobs show as skipped and no cloud credentials are requested.
 on:
   push:
     branches: [main]
@@ -39,8 +42,17 @@ jobs:
       - run: uv run --locked ruff format --check .
       - run: uv run --locked pytest
 
+  image:
+    name: Build image (no push)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: docker build -t 01-european-energy-pipeline:ci gcp/01-european-energy-pipeline
+
   plan:
-    if: github.event_name == 'pull_request'
+    if: vars.GCP_DELIVERY_ENABLED == 'true' && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -64,7 +76,7 @@ jobs:
       - run: terraform plan -input=false -no-color -var "project_id=${{ vars.GCP_PROJECT_ID }}" -var "image=plan-only-placeholder" -var "git_sha=plan-only-placeholder"
 
   build-push:
-    if: github.event_name == 'push'
+    if: vars.GCP_DELIVERY_ENABLED == 'true' && github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -91,7 +103,7 @@ jobs:
 
   apply:
     needs: build-push
-    if: github.event_name == 'push'
+    if: vars.GCP_DELIVERY_ENABLED == 'true' && github.event_name == 'push'
     runs-on: ubuntu-latest
     environment: gcp-test
     permissions:

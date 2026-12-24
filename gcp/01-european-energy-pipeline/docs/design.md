@@ -1,11 +1,11 @@
 # Design: European Energy Data Pipeline
 
-**G01 · Bounded download, normalization and offline coverage audit implemented; cloud delivery planned.** See the
+**G01 · Bounded download, normalization and offline coverage audit implemented; cloud delivery accepted 2026-11-20 ([verification](cloud-verification.md)).** See the
 [local CLI](../README.md#local-normalization) for commands and current scope.
 
 Build one repeatable batch path from a public electricity metric to a queryable BigQuery table. The path is the thing this project proves: parameterised ingestion, raw retention, a quality gate, an idempotent publish, and a deployment that can be run again.
 
-The source for this scope is the G01 section of the [subproject design note](../../../chatgpt-consulting-subprojects-design.md). The project [brief](../README.md) fixes the first dataset.
+The project [brief](../README.md) fixes the first dataset.
 
 [Data use and compliance](data-use.md) records the SMARD licence, attribution,
 automated-download practices and scope limits. Carry source and licence

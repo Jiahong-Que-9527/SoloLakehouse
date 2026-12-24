@@ -1,0 +1,50 @@
+name: Terraform offline checks
+
+# Format and validate every Google Cloud stack without a backend, a state file
+# or cloud credentials. The cloud platform factory and the Databricks platform
+# factory run the same checks in their own workflows.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.tf'
+      - '**/*.tfvars'
+      - '.github/workflows/terraform-offline.yml'
+  pull_request:
+    paths:
+      - '**/*.tf'
+      - '**/*.tfvars'
+      - '.github/workflows/terraform-offline.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: fmt and validate (${{ matrix.stack }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        stack:
+          - gcp/01-european-energy-pipeline/infra
+          - gcp/02-energy-analytics-api/infra
+          - gcp/03-aviation-event-processing/infra
+          - gcp/04-governed-energy-data-product/infra
+          - Frankfurt-Airport-adsb-intelligence/03-airport-analytics/infra
+          - Data-engineering/06-bigquery-warehouse-finops/infra
+    defaults:
+      run:
+        working-directory: ${{ matrix.stack }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: '1.17.2'
+      - run: terraform fmt -check -diff
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate
