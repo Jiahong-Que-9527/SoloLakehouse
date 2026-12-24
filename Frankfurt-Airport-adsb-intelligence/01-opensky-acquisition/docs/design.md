@@ -445,7 +445,7 @@ Commands:
 | `cross-check --from T --until T --receipts DIR` | Compare the legacy 10 km box in each hour with fin receipts |
 | `report --batch B` | Write the batch report |
 | `accept --batch B` | Record acceptance |
-| `publish --batch B` | Back up an accepted batch to `E:` and verify it |
+| `publish --batch B` | Back up an accepted batch to `$SLH_BACKUP_ROOT` and verify it |
 | `verify` | Re-hash all committed files and check manifests |
 | `rebuild-state` | Recreate SQLite from manifests |
 | `export-manifests`, `catalog` | Lakehouse helpers |
@@ -495,13 +495,13 @@ enters the repository.
    later local subprojects can read accepted hours. **Done 2026-11-25**
    (`catalog.py`: `export-manifests`, `catalog`).
 6. **M5, dataset sign-off.** Full verify, dataset summary, restore test from
-   the `E:` backup. **Done 2026-11-25** (`verify.py`: `verify`, `summary`,
+   the external backup. **Done 2026-11-25** (`verify.py`: `verify`, `summary`,
    `restore-check`; record in the
    [dataset summary](dataset-summary.md)).
 
 ## 14. Open items
 
-- `E:` is confirmed as a separate physical disk, so it counts as an independent
+- The external backup drive is confirmed as a separate physical disk, so it counts as an independent
   backup.
 - The `serials` column is excluded from v1. The 2026-07-15 comparison is in
   section 3. Adding it later needs a new dataset version.

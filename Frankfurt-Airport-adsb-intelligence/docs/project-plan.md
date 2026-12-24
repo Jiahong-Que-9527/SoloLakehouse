@@ -94,7 +94,7 @@ and the [batch plan](../01-opensky-acquisition/docs/batch-plan.md).
 window finished at batch b24; the five-year extension finished at batch b60
 on 2026-11-25. M4 exported the manifest tables and built the DuckDB catalog;
 M5 passed the full verify (35,086 files re-hashed, 0 problems), the restore
-tests from `E:` and the dataset summary. The
+tests from the external backup drive and the dataset summary. The
 [dataset summary](../01-opensky-acquisition/docs/dataset-summary.md) is the
 sign-off record.
 

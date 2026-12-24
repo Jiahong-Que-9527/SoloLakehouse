@@ -99,7 +99,7 @@ Fidelity and quality results:
 - Logical storage including staging is 2,820,975,301 bytes. Physical storage byte metadata was not obtained.
 - The default table TTL of both datasets is `172800000` ms. Expiry metadata was verified on every materialized pilot table.
 - Core tables are expected to expire at **2026-12-01 15:29:56–15:29:59 UTC**.
-- A read-only expiry check is scheduled for `2026-12-01 17:00 UTC`, automation ID `aut_227f02df60010Ipd9jFs53Kulj`. It may only list, get and record evidence; it may not delete tables or submit queries.
+- A read-only expiry check is scheduled for `2026-12-01 17:00 UTC`. It may only list, get and record evidence; it may not delete tables or submit queries.
 
 As of this record, **the actual billed charge and the final table removal have not been verified**. A configured TTL does not mean deletion has happened, and retention is not extended automatically.
 

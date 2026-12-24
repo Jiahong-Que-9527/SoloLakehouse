@@ -40,7 +40,7 @@ each. Its OAuth session expires after a few days.
   collection is interrupted.
 - Keep Bronze as source columns with no cleaning. Flag documented OpenSky
   gaps and processing changes instead of altering data.
-- Back up to `/mnt/e` after each accepted batch. Bronze is not uploaded to
+- Back up to `$SLH_BACKUP_ROOT` after each accepted batch. Bronze is not uploaded to
   the cloud (ADR-003).
 
 ## Rationale

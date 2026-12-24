@@ -17,7 +17,7 @@ Target calendar, to be adjusted after the pilot:
 | Dec 21 to 31 | Buffer, remaining flight days, `verify`, backups, dataset summary |
 
 Nothing is uploaded to the cloud from this subproject. Bronze stays local
-and is backed up to `E:`.
+and is backed up to the external backup drive.
 
 Protect the work against an interrupted collection:
 
@@ -183,7 +183,7 @@ A batch moves on only when each step passes:
 3. `reconcile` matched the source on the sampled hours.
 4. `report` written and reviewed.
 5. `accept` recorded.
-6. `publish` (verified backup to `E:`).
+6. `publish` (verified backup to `$SLH_BACKUP_ROOT`).
 
 Early stop rules:
 
@@ -193,7 +193,7 @@ Early stop rules:
 
 ## Session routine
 
-1. Check free disk space and that `E:` is mounted.
+1. Check free disk space and that the external backup drive is mounted.
 2. `login` if the last session expired.
 3. `status` to see what is pending.
 4. `run --batch <id> --max-duration 3h`.
@@ -209,12 +209,12 @@ After b24 and a final `verify`:
 - Dataset summary for both datasets: expected, complete, empty, `source_gap`
   and failed hours or days, totals for rows and bytes, unique aircraft,
   per-month table.
-- Restore test: recover a month from the `E:` backup and compare hashes.
+- Restore test: recover a month from the external backup and compare hashes.
 - Record the processing-epoch split and the known gaps in the summary.
 
 **Done 2026-11-25 (M5).** The full `verify` re-hashed all 35,086 committed
 files with 0 problems. The restore test recovered b07, b47 and b48 from
-`E:` with 0 mismatches. The dataset summary, the processing-epoch split
+the external backup drive with 0 mismatches. The dataset summary, the processing-epoch split
 (4,298.9 M rows in epoch A, 3.1 M in B, 299.0 M in C) and the 21 known gaps
 are recorded in the
 [dataset summary](dataset-summary.md).
@@ -347,9 +347,9 @@ same `--from` and `--until`.
 The finished two years are 51.6 GB and 12.53 TB scanned, with 20.7 hours of
 query time. The same density for three more years is about **75 GB** of
 Parquet, **19 TB** scanned and **31 hours** of query time. Older years may
-be thinner. On 2026-11-20 the data disk had 857 GB free and `E:` had 317 GB
+be thinner. On 2026-11-20 the data disk had 857 GB free and the backup drive had 317 GB
 free, which holds this extension. Check both disks before each cut line.
-Stop if `E:` has less than 120 GB free.
+Stop if the backup drive has less than 120 GB free.
 
 Stop a batch when a day exceeds 6 million rows, 100 MB of Parquet, 60 seconds
 per hour, or 5 GB scanned per hour.

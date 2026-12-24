@@ -21,7 +21,7 @@ Monthly collection is complete.
 
 **M4 and M5 are done (2026-11-25).** The full-dataset `verify` re-hashed all
 35,086 committed files (96.8 GB) with 0 problems; the restore test recovered
-b07, b47 and b48 from `E:` with 0 mismatches; the dataset summary, the
+b07, b47 and b48 from the external backup drive with 0 mismatches; the dataset summary, the
 manifest Parquet export, the dataset contract and the DuckDB catalog are
 written under `metadata/datasets/`. The dataset is signed off — see the
 [dataset summary](docs/dataset-summary.md). The two-year window holds
@@ -401,7 +401,7 @@ optional:
    recovery helper that has not been needed.
 
 Finished sign-off (2026-11-25): full `verify` passed with 0 problems over
-35,086 files; restore tests from `E:` passed on b07, b47 and b48; dataset
+35,086 files; restore tests from the external backup drive passed on b07, b47 and b48; dataset
 summary, manifest export, contract and DuckDB catalog are on disk (M4, M5).
 See the [dataset summary](docs/dataset-summary.md).
 
