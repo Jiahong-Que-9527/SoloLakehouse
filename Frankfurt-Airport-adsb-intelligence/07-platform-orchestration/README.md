@@ -64,11 +64,15 @@ release ID, manifest and control hashes, last commit touching the runner,
 lock or validator, code hashes and label counts. It is safe to rerun the
 handoff with the same inputs.
 
+`DATA_ROOT` is the parent directory of the local run directories; see the
+[directory variables](../02-aviation-transformation/README.md#backfill-status-and-handoff)
+in project 02.
+
 From this directory:
 
 ```bash
 uv sync --locked
-export FRANKFURT_AIRPORT_RELEASES_DIR=/home/bill/slh-data/full-20241101-20261031-geometry-v2/releases-geometry-v2
+export FRANKFURT_AIRPORT_RELEASES_DIR="${DATA_ROOT:?set DATA_ROOT}/full-20241101-20261031-geometry-v2/releases-geometry-v2"
 work_dir=$(mktemp -d /tmp/frankfurt-airport-orchestration.XXXXXX)
 export DAGSTER_HOME="$work_dir/instance"
 export FRANKFURT_AIRPORT_STATE_DIR="$work_dir/state"
@@ -221,7 +225,7 @@ daemon must have the image ID recorded in the phase 05 release manifest.
 Desktop's `docker.exe` on WSL. The default is `docker`.
 
 ```bash
-data_root=/home/bill/slh-data/full-20241101-20261031-geometry-v2
+data_root="${DATA_ROOT:?set DATA_ROOT}/full-20241101-20261031-geometry-v2"
 export FRANKFURT_AIRPORT_SILVER_ROOT="$data_root/silver"
 export FRANKFURT_AIRPORT_BASELINE_REPORT="$data_root/baselines/geometry-v2-2024-11-median/first/baseline-report.json"
 

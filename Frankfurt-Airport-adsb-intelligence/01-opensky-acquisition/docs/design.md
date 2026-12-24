@@ -18,19 +18,19 @@ marked *estimate* are replaced by pilot measurements. See the [batch plan](batch
 | Unit of work | One UTC hour is one query, one file and one manifest |
 | Unit of delivery | One calendar month is one batch |
 | Truth of state | Hour manifests. SQLite is a rebuildable index |
-| Local data root | `/home/bill/slh-data/aviation` |
-| Backup | `/mnt/e/slh-backup/aviation`, after each accepted batch |
+| Local data root | `$SLH_DATA_ROOT` |
+| Backup | `$SLH_BACKUP_ROOT`, after each accepted batch |
 | Cloud | None for this subproject. Bronze and Silver stay on this machine. Only Gold is published to the cloud ([ADR-003](../../docs/adr/ADR-003-local-bronze-silver-published-gold.md)) |
 | Bronze content | Source columns only. No filtering, cleaning or derived fields |
 | `serials` column | Excluded from v1. The 2026-07-15 A/B made files 1.57× larger and collection 1.76× slower |
 ## 2. Storage layout
 
-The data root sits on the WSL ext4 disk. Do not use `/mnt/c` or `/mnt/e` for
-primary data: they are 9p mounts and slow for many small files. `/mnt/e` holds
+The data root sits on the WSL ext4 disk. Do not use Windows drive mounts for
+primary data: they are 9p mounts and slow for many small files. `$SLH_BACKUP_ROOT` holds
 backups only. The Git repository holds no data and no credentials.
 
 ```text
-/home/bill/slh-data/aviation/
+$SLH_DATA_ROOT/
   bronze/opensky/state_vectors/eddf_r75km/v1/
     dt=2025-01-01/hour-00.parquet ... hour-23.parquet
   bronze/opensky/flights/eddf/v1/
@@ -56,8 +56,9 @@ backups only. The Git repository holds no data and no credentials.
 
 Outside the data root:
 
-- `~/.config/sololakehouse/opensky/` holds the OAuth token cache (mode `0600`).
-- `OPENSKY_USERNAME` and `SLH_DATA_ROOT` come from the environment.
+- `$SLH_TOKEN_DIR` holds the OAuth token cache (mode `0600`).
+- `OPENSKY_USERNAME`, `SLH_DATA_ROOT`, `SLH_BACKUP_ROOT` and `SLH_TOKEN_DIR`
+  come from the environment. All four are required.
 
 Dataset path rules:
 
@@ -384,7 +385,7 @@ planned -> running -> paused (auth, errors, time limit) -> running
 
 `publish` means a verified local backup. It starts only after `accept`.
 
-`rsync` the batch files and metadata to `/mnt/e/slh-backup/aviation/`, then
+`rsync` the batch files and metadata to `$SLH_BACKUP_ROOT`, then
 verify sizes and SHA256 against the manifests. Back up SQLite with its backup
 API or after the run ends.
 
@@ -416,7 +417,7 @@ Layout inside this subproject. `config`, `auth`, `trino_client`, `discover` and
 
 ```text
 pyproject.toml
-configs/dataset.eddf_r75km.v1.yaml     bounds, columns, limits, paths
+configs/dataset.eddf_r75km.v1.yaml     source, region, period, columns, probes
 configs/batches.yaml                   batch list and order
 configs/reference/                     known gaps, processing epochs
 src/opensky_ingest/
@@ -444,7 +445,7 @@ Commands:
 | `cross-check --from T --until T --receipts DIR` | Compare the legacy 10 km box in each hour with fin receipts |
 | `report --batch B` | Write the batch report |
 | `accept --batch B` | Record acceptance |
-| `publish --batch B` | Back up an accepted batch to `E:` and verify it |
+| `publish --batch B` | Back up an accepted batch to `$SLH_BACKUP_ROOT` and verify it |
 | `verify` | Re-hash all committed files and check manifests |
 | `rebuild-state` | Recreate SQLite from manifests |
 | `export-manifests`, `catalog` | Lakehouse helpers |
@@ -494,13 +495,13 @@ enters the repository.
    later local subprojects can read accepted hours. **Done 2026-11-25**
    (`catalog.py`: `export-manifests`, `catalog`).
 6. **M5, dataset sign-off.** Full verify, dataset summary, restore test from
-   the `E:` backup. **Done 2026-11-25** (`verify.py`: `verify`, `summary`,
+   the external backup. **Done 2026-11-25** (`verify.py`: `verify`, `summary`,
    `restore-check`; record in the
    [dataset summary](dataset-summary.md)).
 
 ## 14. Open items
 
-- `E:` is confirmed as a separate physical disk, so it counts as an independent
+- The external backup drive is confirmed as a separate physical disk, so it counts as an independent
   backup.
 - The `serials` column is excluded from v1. The 2026-07-15 comparison is in
   section 3. Adding it later needs a new dataset version.

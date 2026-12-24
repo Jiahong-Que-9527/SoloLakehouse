@@ -141,8 +141,12 @@ to impersonate `aviation-upload`. The upload command can use `--reader` to
 impersonate a separate reader if ADC itself lacks Landing read access and can
 impersonate the reader. The accepted pilot used ADC for reads.
 
+`DATA_ROOT` is the parent directory of the local run directories; see the
+[directory variables](../02-aviation-transformation/README.md#backfill-status-and-handoff)
+in project 02.
+
 ```bash
-run_dir=/home/bill/slh-data/full-20241101-20261031-geometry-v2
+run_dir="${DATA_ROOT:?set DATA_ROOT}/full-20241101-20261031-geometry-v2"
 uv run --locked python upload_release.py \
   "$run_dir/releases-geometry-v2/geometry-v2-2024-11" \
   --project slh-gcp-test --landing-bucket slh-gcp-test-aviation-landing \

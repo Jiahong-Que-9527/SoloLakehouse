@@ -1,7 +1,5 @@
 # SoloLakehouse engineering roadmap
 
-<!-- [Codex · 2026-11-13] Git-first project scope and delivery roadmap. -->
-
 ## Position and scope
 
 SoloLakehouse started as a self-hosted lakehouse and now organizes independent

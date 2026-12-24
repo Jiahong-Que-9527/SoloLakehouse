@@ -1,7 +1,5 @@
 # Cloud verification — G04 first governed release
 
-<!-- [Claude · 2026-11-21] Recorded from the live delivery and drill runs. -->
-
 ## What was proven
 
 One governed release is live end to end in `slh-gcp-test`: the publisher

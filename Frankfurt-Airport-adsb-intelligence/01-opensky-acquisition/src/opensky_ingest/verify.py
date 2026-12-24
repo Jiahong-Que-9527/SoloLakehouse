@@ -2,7 +2,7 @@
 
 `verify_dataset` re-hashes every committed file and compares it with its
 manifest, walks Bronze for orphans, and cross-checks the SQLite index.
-`restore_check` recovers one batch from the `E:` backup into a scratch
+`restore_check` recovers one batch from the external backup into a scratch
 directory and compares every hash with the local manifests.
 """
 

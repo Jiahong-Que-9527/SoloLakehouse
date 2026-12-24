@@ -188,22 +188,23 @@ def report(output, arrivals, meta, days):
     statuses = Counter(a["status"] for a in arrivals)
     labeled = [a for a in arrivals if a["status"] == "labeled"]
     lines = [
-        "# gold/ground_ops · taxi-in 标签覆盖报告", "",
-        "**[GLM·2026-11-21]** 依据 ADR-006：消费 Silver v2 中性层；"
-        "落地估计 = 进港航班 lastseen 窗口内最后一次空中观测；"
-        "滑行标签是代理（不推断机位、不桥接间隙）。", "",
+        "# gold/ground_ops · taxi-in label coverage report", "",
+        "Per ADR-006, this consumes the neutral Silver v2 layer. The touchdown estimate "
+        "is the last airborne observation in the arrival flight's lastseen window. "
+        "Taxi labels are proxies: stands are not inferred and gaps are not bridged.", "",
     ]
     for key, label in (
-        ("missing_dates_utc", "缺少 Silver 的发布日期"),
-        ("missing_observation_dates_utc", "航班时间窗口涉及但缺少观测的日期"),
+        ("missing_dates_utc", "Release dates without Silver"),
+        ("missing_observation_dates_utc",
+         "Dates inside flight time windows that have no observations"),
     ):
         if meta.get(key):
-            lines.extend([f"- {label}：{', '.join(meta[key])}。", ""])
+            lines.extend([f"- {label}: {', '.join(meta[key])}.", ""])
     if "airport_geometry" in meta:
-        lines.extend(["- 1 公里外的轨迹点需匹配滑行道或机坪，并排除跑道附近的点。"
-                      "同一次位置更新只计一次。", ""])
+        lines.extend(["- Track points beyond 1 km must match a taxiway or apron and exclude "
+                      "points near a runway. Each position update counts once.", ""])
     lines.extend([
-        "| 日期 | 候选 | labeled | no_surface | no_airborne | surface_without_approach | censored |",
+        "| date | candidates | labeled | no_surface | no_airborne | surface_without_approach | censored |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ])
     for day in days:
@@ -216,15 +217,16 @@ def report(output, arrivals, meta, days):
         labels = [a["taxi_in_s"] for a in labeled]
         lines += [
             "",
-            f"- labeled taxi-in 时长：min {min(labels)/60:.1f} min / 中位 "
-            f"{sorted(labels)[len(labels)//2]/60:.1f} min / max {max(labels)/60:.1f} min。",
-            f"- 滑行路径长度：min {min(a['taxi_path_m'] for a in labeled):.0f} m / "
-            f"max {max(a['taxi_path_m'] for a in labeled):.0f} m。",
-            f"- 有 30s 以上滑行间隙的 labeled 航班："
-            f"{sum(1 for a in labeled if (a['max_surface_gap_s'] or 0) > 30)}。",
+            f"- labeled taxi-in duration: min {min(labels)/60:.1f} min / median "
+            f"{sorted(labels)[len(labels)//2]/60:.1f} min / max {max(labels)/60:.1f} min.",
+            f"- taxi path length: min {min(a['taxi_path_m'] for a in labeled):.0f} m / "
+            f"max {max(a['taxi_path_m'] for a in labeled):.0f} m.",
+            f"- labeled flights with a surface gap over 30 s: "
+            f"{sum(1 for a in labeled if (a['max_surface_gap_s'] or 0) > 30)}.",
         ]
-    lines += ["", f"- 全部状态：{dict(sorted(statuses.items()))}。",
-              "- 状态只描述覆盖，不代表滑行真实性；标签是代理，需独立验证。", ""]
+    lines += ["", f"- all statuses: {dict(sorted(statuses.items()))}.",
+              "- Status describes coverage only, not whether taxiing was real. "
+              "Labels are proxies and need independent validation.", ""]
     (output / "coverage_report.md").write_text("\n".join(lines), encoding="utf-8")
 
 

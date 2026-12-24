@@ -64,9 +64,9 @@ traffic level, using the same simulated observation delay.
 
 **Status (2026-11-25):** acquisition is complete and signed off. Gate G0
 passed; batches b01 (2026-10) through b60 (2021-11) are validated, accepted
-and backed up to `E:`. M4 delivered the manifest export and the DuckDB
+and backed up to an external drive. M4 delivered the manifest export and the DuckDB
 catalog; M5 closed with a full `verify` (35,086 files re-hashed, 0
-problems), restore tests from `E:` (b07, b47, b48, 0 mismatches) and the
+problems), restore tests from the external backup drive (b07, b47, b48, 0 mismatches) and the
 dataset summary: 4.60 billion state-vector rows (88.3 GB) and 1.66 million
 flights (8.5 GB), 28,842 and 9,476 unique aircraft, no pending and no
 failed units. See the

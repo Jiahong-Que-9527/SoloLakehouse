@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # 02 M4 full-dataset driver: per-day Silver -> monthly Gold -> releases.
 #
+#   export PARENT=/path/to/run-directory   # required by every phase
+#   export BRONZE=/path/to/bronze-root     # required by the silver phase
 #   ./full_run.sh silver   # 730 calendar days, 2 workers, restartable
 #   ./full_run.sh gold     # 24 monthly merges + gold runs, restartable
 #   GEOMETRY_DIR=/path/to/snapshot ./full_run.sh gold
@@ -10,8 +12,8 @@
 # phase can simply be re-run (existing outputs are skipped).
 set -u
 PHASE="${1:?usage: full_run.sh silver|gold|release}"
-PARENT="${PARENT:-/home/bill/slh-data/full-20241101-20261031}"
-BRONZE="${BRONZE:-/home/bill/slh-data/aviation}"
+PARENT="${PARENT:?set PARENT to the run output directory}"
+BRONZE="${BRONZE:-}"
 DIR02="$(cd "$(dirname "$0")" && pwd)"
 WORKERS="${WORKERS:-2}"
 START="${START:-2024-11-01}"
@@ -86,6 +88,7 @@ run_one_silver() {
 
 case "$PHASE" in
   silver)
+    : "${BRONZE:?set BRONZE to the Bronze data root}"
     mkdir -p "$PARENT/silver" "$PARENT/logs"
     export PARENT BRONZE DIR02
     export -f run_one_silver

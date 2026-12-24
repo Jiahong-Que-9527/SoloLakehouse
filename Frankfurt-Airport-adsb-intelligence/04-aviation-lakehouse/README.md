@@ -70,11 +70,15 @@ without `--simulated-delay-seconds` require `available_at_epoch_s` in the source
    chronological baseline. [Label release contract](../02-aviation-transformation/contracts/ground_ops_geometry.yaml)
    · [Cloud reconciliation](../docs/project-plan.md#phase-3-03-airport-analytics-and-cloud-gold)
 
+`DATA_ROOT` is the parent directory of the local run directories; see the
+[directory variables](../02-aviation-transformation/README.md#backfill-status-and-handoff)
+in project 02.
+
 ```bash
 cd Frankfurt-Airport-adsb-intelligence/04-aviation-lakehouse
 uv sync --locked
 uv run --locked python -m unittest discover -v
-run_root=/home/bill/slh-data/full-20241101-20261031-geometry-v2
+run_root="${DATA_ROOT:?set DATA_ROOT}/full-20241101-20261031-geometry-v2"
 out=$(mktemp -d /tmp/frankfurt-airport-feature-replay.XXXXXX)
 for run in first replay; do
   uv run --locked python feature_replay.py --silver-root "$run_root/silver" \
@@ -122,7 +126,7 @@ not establish availability to the live feature input.
 
 ```bash
 uv run --locked python availability_audit.py \
-  --silver-root /home/bill/slh-data/full-20241101-20261031-geometry-v2/silver \
+  --silver-root "${DATA_ROOT:?set DATA_ROOT}/full-20241101-20261031-geometry-v2/silver" \
   --from 2024-11-01 --until 2026-11-01 --output /tmp/eddf-archive-availability.json
 ```
 

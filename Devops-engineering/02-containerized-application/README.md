@@ -53,7 +53,7 @@ working tree uncommitted at record time):
   before and after every recreate cycle.
 - **Host daemon note:** this machine's Docker daemon runs on a non-default
   socket; container commands require
-  `export DOCKER_HOST=unix:///run/recordchat-docker.sock`.
+  `export DOCKER_HOST=unix:///path/to/docker.sock`.
 
 Owner acceptance, 2026-11-22 (run on the owner's behalf, WSL
 Ubuntu; same fresh GitHub clone as D01 @ `8bb3484`, service tree clean):

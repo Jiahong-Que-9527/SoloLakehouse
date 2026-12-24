@@ -21,7 +21,7 @@ Monthly collection is complete.
 
 **M4 and M5 are done (2026-11-25).** The full-dataset `verify` re-hashed all
 35,086 committed files (96.8 GB) with 0 problems; the restore test recovered
-b07, b47 and b48 from `E:` with 0 mismatches; the dataset summary, the
+b07, b47 and b48 from the external backup drive with 0 mismatches; the dataset summary, the
 manifest Parquet export, the dataset contract and the DuckDB catalog are
 written under `metadata/datasets/`. The dataset is signed off — see the
 [dataset summary](docs/dataset-summary.md). The two-year window holds
@@ -32,7 +32,7 @@ days. Remaining follow-ups are optional: incremental collection for hours
 older than 48 h (needs unattended login) and, if ever needed, the
 `rebuild-state` recovery helper.
 
-Collected data is local, under `/home/bill/slh-data/aviation`, and is not in
+Collected data is local, under `$SLH_DATA_ROOT`, and is not in
 git.
 
 - State vectors, `eddf_r75km` v1: all hours of 2026-10 through 2021-11.
@@ -388,7 +388,7 @@ git.
 The CLI has `login`, `discover`, `collect-hour`, `run`, `collect-flights`,
 `reconcile`, `cross-check`, `validate`, `report`, `accept`, `publish`,
 `verify`, `export-manifests`, `catalog`, `summary` and `restore-check`.
-`publish` copies an accepted batch to `/mnt/e/slh-backup/aviation` and checks
+`publish` copies an accepted batch to `$SLH_BACKUP_ROOT` and checks
 SHA256. `export-manifests` and `catalog` need DuckDB
 (`uv sync --locked --extra analysis`).
 
@@ -401,14 +401,15 @@ optional:
    recovery helper that has not been needed.
 
 Finished sign-off (2026-11-25): full `verify` passed with 0 problems over
-35,086 files; restore tests from `E:` passed on b07, b47 and b48; dataset
+35,086 files; restore tests from the external backup drive passed on b07, b47 and b48; dataset
 summary, manifest export, contract and DuckDB catalog are on disk (M4, M5).
 See the [dataset summary](docs/dataset-summary.md).
 
 Standing orders: leave `serials` out. Do not upload Bronze. Do not recollect
 b01–b60 unless a gate fails.
 
-`OPENSKY_USERNAME` must be set. If a run stops with `AUTH_REQUIRED`, run
+`OPENSKY_USERNAME`, `SLH_DATA_ROOT`, `SLH_BACKUP_ROOT` and `SLH_TOKEN_DIR`
+must be set. If a run stops with `AUTH_REQUIRED`, run
 `opensky-ingest login` and resume the same range. Do not print the username,
 the token, or the login URL.
 
@@ -440,8 +441,8 @@ still Proposed. ADR-004 stays blocked on its spike.
 | Format | Parquet, ZSTD, explicit schema |
 | Layout | State vectors `dt=YYYY-MM-DD/hour-HH.parquet`. Flights `dt=YYYY-MM-DD/flights.parquet` |
 | `serials` column | Excluded from v1 after the 2026-07-15 A/B test |
-| Local root | `/home/bill/slh-data/aviation` (outside the repository) |
-| Backup | `/mnt/e/slh-backup/aviation` |
+| Local root | `$SLH_DATA_ROOT` (outside the repository) |
+| Backup | `$SLH_BACKUP_ROOT` |
 | Size | State vectors: 88.3 GB for the five years. Flights: 8.5 GB for 1,827 days |
 
 Bronze keeps source columns with their original meaning and units. It does not

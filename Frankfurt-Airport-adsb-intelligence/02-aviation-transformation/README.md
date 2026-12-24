@@ -162,8 +162,13 @@ was recovered after fixing coverage statistics for aircraft whose
 positions were all stale. Bronze manifests were present for all 730 days
 and their hourly partitions.
 
+Directory variables used here and in projects 03 to 07: `DATA_ROOT` is the
+parent directory of run directories such as
+`full-20241101-20261031-geometry-v2`, `SLH_DATA_ROOT` is the Bronze data root
+and `SLH_BACKUP_ROOT` is the backup root.
+
 The run directory was
-`/home/bill/slh-data/full-20241101-20261031-geometry-v2`. Its local
+`$DATA_ROOT/full-20241101-20261031-geometry-v2`. Its local
 supervisor resumed unfinished phases and verified the series. Check
 `logs/driver-silver.log`, `logs/driver-ready-months.log`,
 `logs/driver-gold-release.log`, and `logs/supervisor.log` before starting
@@ -177,7 +182,8 @@ run directory and geometry snapshot:
 
 ```bash
 cd Frankfurt-Airport-adsb-intelligence/02-aviation-transformation
-export PARENT=/home/bill/slh-data/full-20241101-20261031-geometry-v2
+export PARENT="${DATA_ROOT:?set DATA_ROOT}/full-20241101-20261031-geometry-v2"
+export BRONZE="${SLH_DATA_ROOT:?set SLH_DATA_ROOT}"
 export GEOMETRY_DIR=/path/to/local/osm-snapshot
 ./full_run.sh silver
 ./full_run.sh gold
@@ -274,7 +280,7 @@ uv run --locked python release_gate.py \
   --gold-root /path/to/gold-output \
   --contract contracts/ground_ops.yaml \
   --output /path/to/new/local-release \
-  --release-id v001 --approver "Jiahong Que" --notes "..."
+  --release-id v001 --approver "<reviewer name>" --notes "..."
 ```
 
 Recorded release `v001` (2026-11-21, from the 2026-07-01 gold output

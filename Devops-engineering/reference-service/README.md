@@ -74,8 +74,8 @@ valid failed audit stays readable with HTTP 200, and to
 ## Run in Docker (D02)
 
 ```bash
-# One-time on this machine: the Docker daemon uses a non-default socket.
-export DOCKER_HOST=unix:///run/recordchat-docker.sock
+# Only if your Docker daemon uses a non-default socket.
+export DOCKER_HOST=unix:///path/to/docker.sock
 
 # Build an image reference and smoke-check it end to end.
 docker build -t energy-quality-service:d02 .

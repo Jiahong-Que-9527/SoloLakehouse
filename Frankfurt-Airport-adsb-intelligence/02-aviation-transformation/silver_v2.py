@@ -207,10 +207,10 @@ def report(output, data, coverage_rows, meta, days, flight_meta, issues):
     reasons = Counter(s["break_reason_after"] for s in segments if s["break_reason_after"])
     types = Counter(s["segment_type"] for s in segments)
     lines = [
-        "# EDDF Silver v2 · 中性观测层质量报告", "",
-        "**[GLM·2026-11-21]** 依据 ADR-006：全天全区域读取，不做业务过滤；"
-        "`onground` 标志仅原样保留，不参与任何判定。", "",
-        "| 日期 | 飞机数 | 观测点 | 分段 | 航段记录 |",
+        "# EDDF Silver v2 · neutral observation layer quality report", "",
+        "Per ADR-006, the full day and region are read with no business filtering. "
+        "The `onground` flag is kept as is and takes part in no decision.", "",
+        "| date | aircraft | observations | segments | flight records |",
         "|---|---:|---:|---:|---:|",
     ]
     for day in days:
@@ -220,14 +220,15 @@ def report(output, data, coverage_rows, meta, days, flight_meta, issues):
                      f"| {sum(r['flights_recorded'] for r in bucket):,} |")
     lines += [
         "",
-        f"- 断裂原因：{dict(sorted(reasons.items()))}。",
-        f"- 分段类型：{dict(sorted(types.items()))}。",
-        f"- 清洗丢弃：过旧/无位置更新 {sum(r['stale_dropped'] for r in coverage_rows):,}，"
-        f"坐标无效 {sum(r['invalid_dropped'] for r in coverage_rows):,}，"
-        f"重复位置更新 {sum(r['duplicates_dropped'] for r in coverage_rows):,}。",
-        f"- 航班记录：{flight_meta['raw']:,} -> {flight_meta['deduplicated']:,}（status {flight_meta['status']}）。",
-        f"- 不可用或非 complete 的 Bronze 小时：{len(issues)}。",
-        "- 分段不跨日；断裂不插值；phase 判定属 Gold 逻辑（见 ADR-006）。", "",
+        f"- break reasons: {dict(sorted(reasons.items()))}.",
+        f"- segment types: {dict(sorted(types.items()))}.",
+        f"- dropped by cleaning: stale or without position update {sum(r['stale_dropped'] for r in coverage_rows):,}, "
+        f"invalid coordinates {sum(r['invalid_dropped'] for r in coverage_rows):,}, "
+        f"duplicate position updates {sum(r['duplicates_dropped'] for r in coverage_rows):,}.",
+        f"- flight records: {flight_meta['raw']:,} -> {flight_meta['deduplicated']:,} (status {flight_meta['status']}).",
+        f"- unavailable or non-complete Bronze hours: {len(issues)}.",
+        "- Segments do not cross days and breaks are not interpolated. Phase decisions belong "
+        "to Gold logic (see ADR-006).", "",
     ]
     (output / "quality_report.md").write_text("\n".join(lines), encoding="utf-8")
 

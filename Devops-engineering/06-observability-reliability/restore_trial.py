@@ -2,12 +2,15 @@
 """Restore the trial configmap from the fixture file and verify."""
 import hashlib
 import json
+import os
 import subprocess
 import sys
 
 NS = "energy-quality-trial"
 CM = "energy-quality-audit-report"
-FIXTURE = "/home/bill/src/SoloLakehouse/Devops-engineering/reference-service/fixtures/report-passed.json"
+FIXTURE = os.environ.get("FIXTURE")
+if not FIXTURE:
+    sys.exit("set FIXTURE to the path of reference-service/fixtures/report-passed.json")
 
 raw = open(FIXTURE).read()
 patch = json.dumps({"data": {"report-passed.json": raw}})

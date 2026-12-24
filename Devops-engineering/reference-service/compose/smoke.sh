@@ -4,7 +4,7 @@
 #   IMAGE       image reference consumed by compose (default energy-quality-service:d02)
 #   REPORT_FILE fixture file name under fixtures/ (default report-passed.json)
 # Requires docker, docker compose and curl on the host. Honors an existing
-# DOCKER_HOST; on this machine export DOCKER_HOST=unix:///run/recordchat-docker.sock.
+# DOCKER_HOST; set it first if your Docker daemon uses a non-default socket.
 set -euo pipefail
 cd "$(dirname "$0")"
 
