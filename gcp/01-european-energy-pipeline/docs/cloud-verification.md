@@ -85,7 +85,9 @@ Billing account `<BILLING_ACCOUNT_ID>` for the acceptance day
 discounts and trial credits. The per-service breakdown for `slh-gcp-test` is pending
 the billing-data lag; expected drivers are Artifact Registry image
 storage (~570 MB), negligible BigQuery storage for 672 rows, and four
-Cloud Run executions billed by CPU-time only.
+Cloud Run executions billed by CPU-time only. Charges for other projects on the
+same billing account are not counted toward G01; the repository's GCP cost gate
+([AGENTS.md](../../../AGENTS.md)) governs billable operations.
 
 ## Out of scope (unchanged, design §2)
 

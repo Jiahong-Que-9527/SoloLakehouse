@@ -162,6 +162,11 @@ was recovered after fixing coverage statistics for aircraft whose
 positions were all stale. Bronze manifests were present for all 730 days
 and their hourly partitions.
 
+Directory variables used here and in projects 03 to 07: `DATA_ROOT` is the
+parent directory of run directories such as
+`full-20241101-20261031-geometry-v2`, `SLH_DATA_ROOT` is the Bronze data root
+and `SLH_BACKUP_ROOT` is the backup root.
+
 The run directory was
 `$DATA_ROOT/full-20241101-20261031-geometry-v2`. Its local
 supervisor resumed unfinished phases and verified the series. Check
@@ -177,8 +182,8 @@ run directory and geometry snapshot:
 
 ```bash
 cd Frankfurt-Airport-adsb-intelligence/02-aviation-transformation
-export PARENT=$DATA_ROOT/full-20241101-20261031-geometry-v2
-export BRONZE=$SLH_DATA_ROOT
+export PARENT="${DATA_ROOT:?set DATA_ROOT}/full-20241101-20261031-geometry-v2"
+export BRONZE="${SLH_DATA_ROOT:?set SLH_DATA_ROOT}"
 export GEOMETRY_DIR=/path/to/local/osm-snapshot
 ./full_run.sh silver
 ./full_run.sh gold

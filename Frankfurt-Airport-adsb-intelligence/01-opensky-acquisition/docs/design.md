@@ -417,7 +417,7 @@ Layout inside this subproject. `config`, `auth`, `trino_client`, `discover` and
 
 ```text
 pyproject.toml
-configs/dataset.eddf_r75km.v1.yaml     bounds, columns, limits, paths
+configs/dataset.eddf_r75km.v1.yaml     source, region, period, columns, probes
 configs/batches.yaml                   batch list and order
 configs/reference/                     known gaps, processing epochs
 src/opensky_ingest/

@@ -73,8 +73,12 @@ synthetic checks. To use the local M4 artifact, set `release_dir` to its
 directory and derive the expected checksum from the Git-tracked manifest.
 The manifest and model are externally supplied inputs to the image.
 
+`DATA_ROOT` is the parent directory of the local run directories; see the
+[directory variables](../02-aviation-transformation/README.md#backfill-status-and-handoff)
+in project 02.
+
 ```bash
-release_dir=$DATA_ROOT/full-20241101-20261031-geometry-v2/model-releases/geometry-v2-2024-11-m4/release
+release_dir="${DATA_ROOT:?set DATA_ROOT}/full-20241101-20261031-geometry-v2/model-releases/geometry-v2-2024-11-m4/release"
 manifest=../05-taxi-in-prediction/releases/frankfurt-airport-taxi-in-ca2c8f9b21863f18.json
 pin=$(sha256sum "$manifest" | cut -d ' ' -f 1)
 docker build --build-arg "SOURCE_COMMIT=$(git rev-parse HEAD)" -t eddf-taxi-in-serving .
@@ -131,7 +135,7 @@ All traffic in this check goes to the isolated local service.
 From this directory, prepare the fixture with the phase 05 locked environment:
 
 ```bash
-data_root=$DATA_ROOT/full-20241101-20261031-geometry-v2
+data_root="${DATA_ROOT:?set DATA_ROOT}/full-20241101-20261031-geometry-v2"
 out=$(mktemp -d /tmp/frankfurt-airport-archive-http.XXXXXX)
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 uv run --project ../05-taxi-in-prediction --locked \
   python archive_replay.py prepare \
@@ -169,7 +173,7 @@ manifest checksum at startup. It uses the same service and locked runtime
 as the archive replay and can start without a model volume.
 
 ```bash
-release_dir=$DATA_ROOT/full-20241101-20261031-geometry-v2/model-releases/geometry-v2-2024-11-m4/release
+release_dir="${DATA_ROOT:?set DATA_ROOT}/full-20241101-20261031-geometry-v2/model-releases/geometry-v2-2024-11-m4/release"
 out=$(mktemp -d /tmp/frankfurt-airport-cloudrun.XXXXXX)
 python3 prepare_cloud_image.py --release-dir "$release_dir" \
   --trusted-manifest ../05-taxi-in-prediction/releases/frankfurt-airport-taxi-in-ca2c8f9b21863f18.json \

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # 02 M4 full-dataset driver: per-day Silver -> monthly Gold -> releases.
 #
+#   export PARENT=/path/to/run-directory   # required by every phase
+#   export BRONZE=/path/to/bronze-root     # required by the silver phase
 #   ./full_run.sh silver   # 730 calendar days, 2 workers, restartable
 #   ./full_run.sh gold     # 24 monthly merges + gold runs, restartable
 #   GEOMETRY_DIR=/path/to/snapshot ./full_run.sh gold

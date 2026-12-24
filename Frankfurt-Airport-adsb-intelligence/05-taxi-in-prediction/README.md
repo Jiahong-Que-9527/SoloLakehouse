@@ -67,11 +67,15 @@ latest possible taxi end could fall at or after the holdout start. That
 bound uses the 90-second matching window and the 2,700-second label limit.
 The holdout coverage denominator includes every prediction in the holdout.
 
+`DATA_ROOT` is the parent directory of the local run directories; see the
+[directory variables](../02-aviation-transformation/README.md#backfill-status-and-handoff)
+in project 02.
+
 ```bash
 cd Frankfurt-Airport-adsb-intelligence/05-taxi-in-prediction
 uv sync --locked
 uv run --locked python -m unittest -v
-run_root=$DATA_ROOT/full-20241101-20261031-geometry-v2
+run_root="${DATA_ROOT:?set DATA_ROOT}/full-20241101-20261031-geometry-v2"
 features="$run_root/features/features-2024-11-947edc9a58661dcd"
 out=$(mktemp -d /tmp/frankfurt-airport-baseline.XXXXXX)
 uv run --locked python median_baseline.py --features "$features" \
@@ -112,7 +116,7 @@ evaluation below for the frozen model.
 cd Frankfurt-Airport-adsb-intelligence/05-taxi-in-prediction
 uv sync --locked
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 uv run --locked python -m unittest -v
-run_root=$DATA_ROOT/full-20241101-20261031-geometry-v2
+run_root="${DATA_ROOT:?set DATA_ROOT}/full-20241101-20261031-geometry-v2"
 features="$run_root/features/features-2024-11-947edc9a58661dcd"
 baseline="$run_root/baselines/geometry-v2-2024-11-median"
 out=$(mktemp -d /tmp/frankfurt-airport-candidate.XXXXXX)
@@ -146,7 +150,7 @@ observation availability. Validate measured availability before serving.
 
 ```bash
 cd Frankfurt-Airport-adsb-intelligence/05-taxi-in-prediction
-run_root=$DATA_ROOT/full-20241101-20261031-geometry-v2
+run_root="${DATA_ROOT:?set DATA_ROOT}/full-20241101-20261031-geometry-v2"
 baseline="$run_root/baselines/geometry-v2-2024-11-median"
 out=$(mktemp -d /tmp/frankfurt-airport-december-evaluation.XXXXXX)
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 uv run --locked python frozen_evaluation.py \
@@ -174,7 +178,7 @@ Use the manifest's `source_commit` to rebuild the recorded code version.
 
 ```bash
 set -euo pipefail
-run_root=$DATA_ROOT/full-20241101-20261031-geometry-v2
+run_root="${DATA_ROOT:?set DATA_ROOT}/full-20241101-20261031-geometry-v2"
 training=features/features-2024-11-947edc9a58661dcd
 evaluation=features/features-2024-12-cc0d68f941eb2b79
 baseline=baselines/geometry-v2-2024-11-median
@@ -233,7 +237,7 @@ replayer and score them together with the pinned December dataset.
 
 ```bash
 set -euo pipefail
-run_root=$DATA_ROOT/full-20241101-20261031-geometry-v2
+run_root="${DATA_ROOT:?set DATA_ROOT}/full-20241101-20261031-geometry-v2"
 out=$(mktemp -d /tmp/frankfurt-airport-seasonal.XXXXXX)
 for month in 2025-04 2025-07 2025-10; do
   (
