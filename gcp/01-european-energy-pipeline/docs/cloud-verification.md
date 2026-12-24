@@ -89,7 +89,7 @@ storage (~570 MB), negligible BigQuery storage for 672 rows, and four
 Cloud Run executions billed by CPU-time only. Charges visible in the
 report from sibling projects on the same billing account (e.g. Vertex
 AI usage from `sololakehouse`) are not G01 charges — this repo's GCP
-cost gate ([AGENTS.md](../../AGENTS.md)) exists to keep it that way.
+cost gate ([AGENTS.md](../../../AGENTS.md)) exists to keep it that way.
 
 ## Out of scope (unchanged, design §2)
 
@@ -125,7 +125,7 @@ Checklist for the Monday 2026-11-23 05:15 Europe/Berlin fire
 4. The run stays inside the free tier (single task, well under a minute,
    fixed sample window) — record the observed cost line items.
 5. Update this section from "pending" to the recorded result and adjust
-   the [GCP roadmap](../../gcp/README.md) check item.
+   the [GCP roadmap](../../README.md) check item.
 
 Verification commands (read-only, no cost-gate approval needed):
 `gcloud run jobs executions list --job energy-pipeline --region

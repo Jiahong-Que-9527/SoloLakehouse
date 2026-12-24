@@ -3,6 +3,9 @@ name: Aviation analytics cloud
 # Frankfurt Airport 03 M2. plan = PRs only (WIF); apply = main only,
 # gated by the `gcp-test` environment (required reviewer). No image build:
 # M2 is infrastructure only, the ingest job arrives with M3.
+# Cloud gate: every job that signs in to Google Cloud runs only when the
+# repository variable GCP_DELIVERY_ENABLED is 'true'. It is unset by default,
+# so those jobs show as skipped and no cloud credentials are requested.
 on:
   push:
     branches: [main]
@@ -38,7 +41,7 @@ jobs:
       - run: uv run --locked python -m unittest discover -s . -p 'test_*.py' -v
 
   plan:
-    if: github.event_name == 'pull_request'
+    if: vars.GCP_DELIVERY_ENABLED == 'true' && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -72,7 +75,7 @@ jobs:
         run: terraform plan -input=false -no-color -var "project_id=${{ vars.GCP_PROJECT_ID }}"
 
   apply:
-    if: github.event_name == 'push'
+    if: vars.GCP_DELIVERY_ENABLED == 'true' && github.event_name == 'push'
     runs-on: ubuntu-latest
     environment: gcp-test
     permissions:

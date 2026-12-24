@@ -5,6 +5,9 @@
 
 name: G06 cloud platform factory
 
+# Cloud gate: every job that signs in to Google Cloud runs only when the
+# repository variable GCP_DELIVERY_ENABLED is 'true'. It is unset by default,
+# so those jobs show as skipped and no cloud credentials are requested.
 on:
   pull_request:
     paths:
@@ -26,7 +29,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 env:
   TF_VERSION: '1.17.2'
@@ -51,9 +53,12 @@ jobs:
           done
 
   plan:
-    if: github.event_name == 'pull_request'
+    if: vars.GCP_DELIVERY_ENABLED == 'true' && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     needs: static-checks
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v5
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
@@ -75,8 +80,11 @@ jobs:
           done
 
   dispatch:
-    if: github.event_name == 'workflow_dispatch'
+    if: vars.GCP_DELIVERY_ENABLED == 'true' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v5
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0

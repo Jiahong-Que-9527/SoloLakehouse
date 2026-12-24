@@ -127,12 +127,17 @@ censored with fewer than two qualifying points under the 1 km rule, 9
 no_surface, 2 no_airborne_approach. Labeled taxi-in: median 1.8 min, max
 14.8 min, path up to 3,285 m; 169 flights carry a >30 s taxi gap.
 
-## Full dataset run (M4, in progress)
+## Full dataset run (M4, complete)
 
 Scope: the two-year window 2024-11-01 to 2026-10-31
-(730 calendar days, dataset `v1` as defined in the batch plan). The extension months
-(2024-01 to 2024-10 collected so far, later b35-b60) ride a second pass
-once acquisition finishes. Pipeline, chosen for the 30 GB RAM budget:
+(730 calendar days, dataset `v1` as defined in the batch plan). The backfill
+verified all 730 Silver dates and 24 monthly releases on 2026-11-22, and the
+releases were [reconciled in BigQuery](../03-airport-analytics/README.md#geometry-v2-handoff-m5)
+on 2026-11-23. Acquisition of the
+[extension months](../01-opensky-acquisition/docs/dataset-summary.md) is
+complete; this section records no Silver or Gold pass over them.
+
+Pipeline, chosen for the 30 GB RAM budget:
 
 1. **Silver per day** (`full_run.sh silver`) — a single multi-month run
    would accumulate ~90M rows in Python and OOM; per-day peaks at ~3 GB,
@@ -150,15 +155,16 @@ once acquisition finishes. Pipeline, chosen for the 30 GB RAM budget:
 
 ### Backfill status and handoff
 
-**Checkpoint (2026-11-22, 22:34 CET):** 636 of 730 Silver dates and 13 of
+**Earlier checkpoint (2026-11-22, 22:34 CET), before completion:**
+636 of 730 Silver dates and 13 of
 24 Geometry v2 monthly packages were complete. The February 21, 2026 run
 was recovered after fixing coverage statistics for aircraft whose
 positions were all stale. Bronze manifests were present for all 730 days
 and their hourly partitions.
 
-The active run is under
+The run directory was
 `/home/bill/slh-data/full-20241101-20261031-geometry-v2`. Its local
-supervisor resumes unfinished phases and verifies the series. Check
+supervisor resumed unfinished phases and verified the series. Check
 `logs/driver-silver.log`, `logs/driver-ready-months.log`,
 `logs/driver-gold-release.log`, and `logs/supervisor.log` before starting
 a recovery run. The local completion evidence is `local-verification.json`
@@ -166,7 +172,7 @@ with 24 verified releases, each month's row count, and its Silver and
 observation coverage. Use [the cloud pilot checklist](../03-airport-analytics/README.md#geometry-v2-handoff-m5)
 after local verification.
 
-If the supervisor has exited before completion, resume against the same
+To resume an interrupted run, use the same
 run directory and geometry snapshot:
 
 ```bash

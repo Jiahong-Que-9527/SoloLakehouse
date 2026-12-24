@@ -7,13 +7,18 @@
 SoloLakehouse started as a self-hosted lakehouse and now organizes independent
 Data & AI projects in one version-controlled repository. Aviation is the
 flagship domain. Energy provides a second, independently implemented workload
-for testing source verification and time semantics. Finance is currently a
-set of project briefs. The self-hosted implementation is available in a
-pinned historical snapshot; a new fixture flow is a future milestone.
+for testing source verification and time semantics. The Databricks finance
+projects D01–D06 are recorded as accepted or complete
+[within Free Edition limits](../databricks/README.md). The self-hosted
+implementation is available in a pinned historical snapshot; a new fixture
+flow is a future milestone.
 
 The aviation work includes local OpenSky acquisition, DuckDB transformation
-and validated Gold releases reconciled in BigQuery managed Iceberg. The next
-aviation delivery is the local DuckDB feature dataset. The historical
+and validated Gold releases reconciled in BigQuery managed Iceberg. A November
+2024 simulated replay of the local feature dataset is recorded. The taxi-in
+model, serving API and orchestration are verified;
+[Cloud Run acceptance](../Frankfurt-Airport-adsb-intelligence/README.md)
+awaits measured receipt times at the feature input. The historical
 self-hosted implementation and its evidence are available in a pinned snapshot.
 [Legacy reference snapshot](https://github.com/Jiahong-Que-9527/SoloLakehouse/tree/741e6da82cdc2cad207aa6ee707b8fb157b0174a)
 
@@ -42,15 +47,16 @@ self-hosted implementation and its evidence are available in a pinned snapshot.
   labels for the [DuckDB feature dataset](../Frankfurt-Airport-adsb-intelligence/04-aviation-lakehouse/README.md)
   and local taxi-in training.
 - **European energy.** The [GCP European Energy
-  Pipeline](../gcp/01-european-energy-pipeline/README.md) starts with one German
+  Pipeline](../gcp/01-european-energy-pipeline/README.md) delivers one German
   electricity-market metric in a fixed date window. The
   [Energy Analytics API](../gcp/02-energy-analytics-api/README.md) and
   [Aviation Event Processing](../gcp/03-aviation-event-processing/README.md) add a
-  read-only interface and a correction-handling path. The governed product is
-  live ([G04](../gcp/04-governed-energy-data-product/README.md), first release
-  2026-11-21) and forecasting MLOps has started
-  ([G05](../gcp/05-energy-forecasting-mlops/README.md): pinned fixture, MW
-  target and dataset validation landed 2026-11-22).
+  read-only interface and a correction-handling path. The first governed release
+  went live on 2026-11-21
+  ([G04](../gcp/04-governed-energy-data-product/README.md)). Forecasting MLOps
+  ([G05](../gcp/05-energy-forecasting-mlops/README.md)) and the cloud platform
+  factory ([G06](../gcp/06-cloud-platform-factory/README.md)) were completed on
+  2026-11-23.
 - **Finance.** The [Local ECB Silver Pipeline](../local/ecb-silver-pipeline/README.md)
   specifies and verifies cleaned policy-rate rows. The [Databricks ECB Delta
   Lakehouse](../databricks/01-ecb-delta-lakehouse/README.md) builds a versioned
@@ -90,26 +96,35 @@ self-hosted implementation and its evidence are available in a pinned snapshot.
    If checks later become required for merge, verify that the required result
    is reported on all relevant PRs.
    [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
-2. **First GCP data delivery.** Expand the energy fixture into one batch
+2. **First GCP data delivery**
+   ([accepted 2026-11-20](../gcp/01-european-energy-pipeline/docs/cloud-verification.md)
+   on a manually forced run; the first weekly scheduled run is not recorded).
+   Expand the energy fixture into one batch
    path using a Cloud Run Job, Cloud Storage and BigQuery. Record a run ID,
    the source window, quality checks, query output and the result of a
    repeat run. Document deployment and runtime identities, failure handling
    and observed cost when a cloud environment is used.
    [Cloud Run Jobs](https://docs.cloud.google.com/run/docs/execute/jobs)
-3. **Aviation feature dataset.** Use DuckDB to replay local Parquet
+3. **Aviation feature dataset**
+   ([November 2024 simulated replay recorded](../Frankfurt-Airport-adsb-intelligence/04-aviation-lakehouse/README.md)).
+   Use DuckDB to replay local Parquet
    observations at a fixed prediction cutoff, join the Geometry v2 labels,
    and pin the training artifact by manifest hash. Verify late arrival,
    label-match coverage and reproducibility before training the baseline.
    [Frankfurt Airport 04 plan](../Frankfurt-Airport-adsb-intelligence/04-aviation-lakehouse/README.md#first-delivery)
-4. **Aviation model serving.** Version the API contract and model artifact.
-   Validate the synthetic request first. A later deployment milestone
+4. **Aviation model serving**
+   ([local serving verified](../Frankfurt-Airport-adsb-intelligence/06-model-serving/README.md);
+   Cloud Run pending). Version the API contract and model artifact.
+   Validate the synthetic request first. The pending deployment milestone
    records the served model version, predictions, logs and recovery steps.
-5. **Reuse proven delivery practices.** Compare workflows from working
+5. **Reuse proven delivery practices**
+   ([G06 complete](../gcp/06-cloud-platform-factory/evidence/g06-acceptance.md)).
+   Compare workflows from working
    projects and extract shared steps where they repeat. Keep validation,
    identities and deployment decisions scoped to each project.
 
 The order above starts with a bounded energy delivery and gives aviation
-the larger data-to-model case. Finance and Local projects can use the same
+the larger data-to-model case. Local projects can use the same
 standards when their own implementation milestones are selected.
 
 ## What to document as projects mature

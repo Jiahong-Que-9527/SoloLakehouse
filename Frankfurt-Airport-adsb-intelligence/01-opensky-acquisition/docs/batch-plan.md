@@ -217,7 +217,7 @@ files with 0 problems. The restore test recovered b07, b47 and b48 from
 `E:` with 0 mismatches. The dataset summary, the processing-epoch split
 (4,298.9 M rows in epoch A, 3.1 M in B, 299.0 M in C) and the 21 known gaps
 are recorded in the
-[dataset summary](../01-opensky-acquisition/docs/dataset-summary.md).
+[dataset summary](dataset-summary.md).
 The manifest export and the DuckDB catalog (M4) are under
 `metadata/datasets/` on the data root.
 
