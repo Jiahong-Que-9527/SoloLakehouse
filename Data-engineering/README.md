@@ -1,36 +1,33 @@
 # Data Engineering
 
-Deliver an end-to-end modern **Data Engineering** platform on **Python, SQL, dbt, DuckDB, Google BigQuery, and Apache Airflow** over a hybrid German EV charging and roaming commerce workload (`European EV Charging & Roaming Commerce`). Each stage builds verifiable capabilities expected of a mid-to-senior Data Engineer: resumable raw ingestion, Kimball dimensional modeling, dbt testing pyramids and data contracts, incremental merge with late-arriving settlements and SCD Type 2 snapshots, Slim CI, BigQuery partitioning and cost governance, Airflow orchestration with failure recovery, and run observability.
+Turn messy electric-vehicle charging data into a tested, cost-controlled warehouse with dbt, DuckDB, BigQuery and Airflow.
 
-**Status:** E01–E08 **accepted with recorded evidence** — the Data Engineering track is **complete** (contract at v1.5; full suite re-verified 2026-11-24, 56 passed / 2 skipped). E06 live-verified on BigQuery 2026-11-24 (€0, 0 destroys); E07 accepted 2026-11-24 (local Airflow 2.11.2, failure-halt + clear-only recovery + bounded backfill, 4/4 runs green); E08 accepted 2026-11-24 (dbt artifact observability into `ops_*` tables, freshness SLO breach drill, DE template proven on a second workload).
+**Status:** complete locally; warehouse verified on Google Cloud, Nov 2026. Station, electricity price and exchange rate data are public. Charging sessions, tariffs and roaming settlements are synthetic.
+
+**Delivered**
+
+- Resumable file ingestion and a simulated roaming API, with quarantine for invalid records and unexpected schema changes.
+- A dbt star schema with enforced contracts, late-arrival handling and full history (SCD Type 2).
+- Pull-request CI can build the affected dbt models and their dependencies, with a full build if the baseline is unavailable. A BigQuery run verified a per-query byte limit and a restricted view.
+- Airflow failure recovery and backfill, run monitoring, and a template proven on a second workload.
 
 ## Human quick start
 
-For reviewers and recruiters: the track is in its documentation phase; executable code lands stage by stage starting with **E01**. Two minutes of orientation:
+For reviewers and recruiters, two minutes of orientation:
 
 - Skim the [stage list](#stages) below, then the [ADR index](docs/adr/README.md) for the decision story (why BigQuery only, why `dbt snapshot` for history).
 - Unfamiliar with the domain? The [glossary](docs/glossary.md) explains BNetzA, SMARD, CPO/eMSP, roaming, and SCD2 in one line each.
-- From `E01` onward, every stage runs offline from a fresh checkout with no cloud account:
+- The tests use local data fixtures and build the warehouse in DuckDB. Allow network access on the first run to install dependencies. No cloud account is needed:
 
   ```bash
   cd Data-engineering/reference-warehouse
   uv sync --locked --python 3.12
-  uv run --locked pytest                       # stage tests (E01+)
-  uv run --locked dbt build --target duckdb    # warehouse build (E02+)
+  uv run --locked pytest   # ingests the fixtures, builds the DuckDB warehouse with dbt, and runs the local test suite
   ```
 
 - [Stage status and evidence](#stage-status-and-evidence) tracks what is accepted, each with a recorded acceptance file.
 
-## Agent quick start
-
-Read these four documents before implementing or modifying any stage:
-
-1. [Architecture and agent rules](docs/architecture.md) — system diagram, `reference-warehouse/` directory blueprint, and mandatory operating constraints.
-2. [Delivery plan](docs/delivery-plan.md) — stage checkpoints, stage-to-file ownership map, working loop, and session handoff checklist.
-3. [Data contract](docs/data-contract.md) — column-level schemas for all Raw, Quarantine, Snapshot, and Star-Schema Mart tables plus invariants.
-4. [Evidence guide](docs/evidence-guide.md) — exact checks, FinOps receipts, and negative drills required to mark a stage `accepted`.
-
-Reference (read on demand): [Glossary](docs/glossary.md) · [ADR index](docs/adr/README.md) · [Data volumes & retention](docs/architecture.md)
+**Evidence:** every stage has a record in the [status table](#stage-status-and-evidence).
 
 ## Cloud target and cost boundary
 
@@ -72,6 +69,8 @@ To combine real-world dirty data with deterministic end-to-end financial reconci
 
 ## Stage status and evidence
 
+E01–E08 **accepted with recorded evidence** — the Data Engineering track is **complete** (contract at v1.5; full suite re-verified 2026-11-24, 56 passed / 2 skipped). E06 live-verified on BigQuery 2026-11-24 (€0, 0 destroys); E07 accepted 2026-11-24 (local Airflow 2.11.2, failure-halt + clear-only recovery + bounded backfill, 4/4 runs green); E08 accepted 2026-11-24 (dbt artifact observability into `ops_*` tables, freshness SLO breach drill, DE template proven on a second workload).
+
 | Stage | Status | Acceptance record |
 |---|---|---|
 | E01 · Ingestion and raw layer | accepted | [e01-acceptance.md](01-ingestion-raw-layer/evidence/e01-acceptance.md) |
@@ -79,11 +78,22 @@ To combine real-world dirty data with deterministic end-to-end financial reconci
 | E03 · Testing, contracts and versioning | accepted | [e03-acceptance.md](03-testing-contracts-versioning/evidence/e03-acceptance.md) |
 | E04 · Incremental, backfill and SCD2 | accepted | [e04-acceptance.md](04-incremental-backfill-scd2/evidence/e04-acceptance.md) |
 | E05 · Macros, exposures and Slim CI | accepted | [e05-acceptance.md](05-macros-exposures-slim-ci/evidence/e05-acceptance.md) |
-| E06 · BigQuery warehouse and FinOps | implemented | [cloud-verification.md](06-bigquery-warehouse-finops/docs/cloud-verification.md) |
+| E06 · BigQuery warehouse and FinOps | accepted (live run 2026-11-24) | [cloud-verification.md](06-bigquery-warehouse-finops/docs/cloud-verification.md) |
 | E07 · Orchestration with Airflow | accepted | [e07-acceptance.md](07-orchestration-airflow/evidence/e07-acceptance.md) |
 | E08 · Observability and template | accepted | [e08-acceptance.md](08-observability-template/evidence/e08-acceptance.md) |
 
-Status moves `planned → accepted` only when the stage's checks in the [evidence guide](docs/evidence-guide.md) have run after the final edit and the acceptance record is committed under `<stage>/evidence/`; the table row then links to it.
+Status moves `planned → accepted` only when the stage's checks in the [evidence guide](docs/evidence-guide.md) have run after the final edit and the acceptance record is committed under `<stage>/evidence/`; the table row then links to it. E06 keeps its record under `docs/`.
+
+## Agent quick start
+
+Read these four documents before implementing or modifying any stage:
+
+1. [Architecture and agent rules](docs/architecture.md) — system diagram, `reference-warehouse/` directory blueprint, and mandatory operating constraints.
+2. [Delivery plan](docs/delivery-plan.md) — stage checkpoints, stage-to-file ownership map, working loop, and session handoff checklist.
+3. [Data contract](docs/data-contract.md) — column-level schemas for all Raw, Quarantine, Snapshot, and Star-Schema Mart tables plus invariants.
+4. [Evidence guide](docs/evidence-guide.md) — exact checks, FinOps receipts, and negative drills required to mark a stage `accepted`.
+
+Reference (read on demand): [Glossary](docs/glossary.md) · [ADR index](docs/adr/README.md) · [Data volumes & retention](docs/architecture.md)
 
 ## Layout
 

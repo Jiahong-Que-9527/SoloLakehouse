@@ -1,7 +1,29 @@
 # Databricks project roadmap
 
-Start with Spark and Delta Lake, then progress through job deployment, incremental state, Unity Catalog, MLflow and reusable lakehouse environments. Financial
-data and versioned releases connect the projects. Each numbered directory is a standalone project. `docs/design.md` is the design and the README is the short brief. **D01** passed Databricks Free Edition verification. The roadmap below records the remaining stages.
+Build a small governed lakehouse on Databricks, from Delta tables to scheduled jobs, change data capture and forecasting.
+
+**Status:** verified on Databricks Free Edition, Nov 2026, within the limits of one workspace identity. Access checks between separate roles or teams, and live deployment of two separate environments, were not tested.
+
+**Delivered**
+
+- Versioned Delta tables from European Central Bank data, with time travel and replay.
+- A four-task job deployed from GitHub Actions, with a quality gate, retry and bounded backfill.
+- Change data capture that recovers from a failed run without duplicates.
+- Unity Catalog lineage and controlled views, and forecasting with model registration and rollback.
+- A reusable environment template, checked with mocked Terraform plans and a live single-identity reference exercise covering publication, replay and rejection.
+
+**Run the tests** (Python 3.12+ and uv; no Java, Spark or workspace)
+
+```bash
+cd databricks/01-ecb-delta-lakehouse
+uv sync --locked && uv run --locked pytest
+```
+
+## Evidence
+
+[D01](01-ecb-delta-lakehouse/docs/implementation.md#free-edition-verification) · [D02](02-financial-etl-automation/docs/implementation.md) · [D03](03-financial-cdc-lakehouse/docs/implementation.md#free-edition-verification) · [D04](04-unity-catalog-governance/README.md#free-edition-execution-scope) · [D05](05-financial-forecasting-mlops/README.md#free-edition-execution-scope) · [D06](06-lakehouse-platform-factory/README.md#free-edition-status)
+
+Financial data and versioned releases connect the projects. Each numbered directory is a standalone project. `docs/design.md` is the design and the README is the short brief.
 
 ## Execution environment: Databricks Free Edition (2026-11-23)
 
@@ -14,7 +36,7 @@ Owner decision: run the Databricks track on **Databricks Free Edition** (€0, S
 | **D03** · CDC Lakehouse | **Accepted** | Full (managed UC Volume) | `bundle run` with Auto Loader and `availableNow`, plus independent batch replay | External cloud bucket |
 | **D04** · UC Governance | **Accepted on Free Edition** | Partial subset | CLI serverless job, Unity Catalog lineage API, and 2X-Small SQL Warehouse Statement API | 5-role denials, masking, account-level audit delivery |
 | **D05** · Forecasting MLOps | **Accepted** | CPU Serverless, MLflow and Unity Catalog Model Registry verified | Parameterized `bundle run` for scoring, replay, rollback and monitoring | Enterprise multi-env registry |
-| **D06** · Platform Factory | **Complete on Free Edition** | Mocked Terraform plans, strict Bundle validation and one live single-identity reference run | Two stack configurations and an operator runbook | Live deployment, two service principals and retirement drill |
+| **D06** · Platform Factory | **Complete on Free Edition** | Mocked Terraform plans, strict Bundle validation and one live single-identity reference exercise | Two stack configurations and an operator runbook | Live dual-stack deployment, two service principals and retirement drill |
 
 ## Projects in learning order
 

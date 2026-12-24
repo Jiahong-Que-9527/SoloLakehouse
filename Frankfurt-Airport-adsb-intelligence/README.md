@@ -1,14 +1,66 @@
 # Frankfurt Airport ADS-B Intelligence
 
-Build an aviation data foundation for Frankfurt Airport (ICAO `EDDF`) from
-OpenSky Network state vectors. The programme starts with a reliable historical
-acquisition tool and grows through transformation, a governed data release, a
-cloud Gold layer, analytics, a taxi-in time model, serving and orchestration.
+Turn incomplete aircraft position data around Frankfurt Airport (ICAO `EDDF`) into checked, repeatable datasets and a taxi-in time model.
+
+**Status:** data collection was signed off on 2026-11-25. Gold releases were verified on Google Cloud in November 2026, and the model was verified in local Docker. Cloud Run acceptance awaits measured receipt times at the feature input.
+
+**Delivered**
+
+- A resumable OpenSky collector with checksummed manifests, backups and restore tests.
+- DuckDB Silver and Gold layers, and a Release Gate that blocks a release when a check fails.
+- Repeat-safe loading of Gold releases into BigQuery managed Iceberg tables.
+- Point-in-time features, a taxi-in model compared with a baseline, a local serving API and Dagster recovery drills.
+
+**Run the tests** (Linux or WSL, Python 3.13 and uv; synthetic data, no cloud account)
+
+```bash
+cd Frankfurt-Airport-adsb-intelligence/01-opensky-acquisition
+uv sync --locked && uv run --locked pytest
+
+cd ../02-aviation-transformation
+uv sync --locked && uv run --locked python -m unittest discover -s . -p 'test_*.py'
+```
+
+## Evidence
+
+[Phase status and exit criteria](docs/project-plan.md) · [dataset sign-off](01-opensky-acquisition/docs/dataset-summary.md) · [Release Gate](02-aviation-transformation/README.md#release-gate-m3) · [cloud reconciliation](03-airport-analytics/README.md#geometry-v2-handoff-m5) · [model evaluation](05-taxi-in-prediction/reports/seasonal-evaluation.md) · [recovery drills](07-platform-orchestration/README.md#m4-recovery-verification)
+
+OpenSky data is for research and non-commercial use. Raw data is not in this repository.
+
+## How the data flows
 
 Bronze and Silver stay on the local machine. The checked Gold Parquet release
 feeds two paths. DuckDB builds point-in-time features locally for Python and
 MLflow. Approved Gold releases also go to GCS and BigQuery managed Iceberg
 for cloud analytics.
+
+## Subprojects
+
+| # | Subproject | Runtime | Focus |
+|---|------------|---------|-------|
+| 01 | [OpenSky Acquisition](01-opensky-acquisition/README.md) | Local | Ingestion, reliability, data manifest |
+| 02 | [Aviation Transformation](02-aviation-transformation/README.md) | Local (Python, DuckDB) | Silver, Gold, Release Gate |
+| 03 | [Airport Analytics](03-airport-analytics/README.md) | BigQuery + GCS + Iceberg | Cloud Gold, SQL, infrastructure as code |
+| 04 | [Point-in-Time Feature Dataset](04-aviation-lakehouse/README.md) | Local DuckDB + Parquet | Feature replay, leakage checks, training manifest |
+| 05 | [Taxi-in Prediction](05-taxi-in-prediction/README.md) | Local Python + MLflow | Baseline, training, evaluation, model release |
+| 06 | [Model Serving Integration](06-model-serving/README.md) | Local Docker (Cloud Run deployment pending) | API, versioning, monitoring |
+| 07 | [Platform Orchestration](07-platform-orchestration/README.md) | Local Dagster | Scheduling, lineage, recovery |
+
+The [04 November 2024 feature replay](04-aviation-lakehouse/README.md#first-delivery)
+produced 8,570 predictions and 7,607 usable labels under a documented
+availability simulation. Project 05's boosted candidate reduced November
+holdout MAE from 140.3 to 129.3 seconds. The frozen model also reduced
+[December MAE](05-taxi-in-prediction/README.md#december-2024-independent-evaluation)
+from 148.6 to 137.5 seconds on 7,182 usable labels. An offline Docker replay
+reproduced the model and both reports byte for byte. The
+[local candidate release](05-taxi-in-prediction/README.md#local-candidate-release)
+records MLflow version 1 and the checksums. The
+[cross-season evaluation](05-taxi-in-prediction/reports/seasonal-evaluation.md)
+reduced pooled MAE from 180.2 to 171.3 seconds across 51,319 usable labels in
+four held-out months. The report includes results by season, local hour and
+traffic level, using the same simulated observation delay.
+
+## Acquisition and release record
 
 **Status (2026-11-25):** acquisition is complete and signed off. Gate G0
 passed; batches b01 (2026-10) through b60 (2021-11) are validated, accepted
@@ -27,32 +79,6 @@ original two-year window reconciled in BigQuery. M5 is accepted with
 November and December 2024 ingestion replays added zero rows.
 See the [local handoff](02-aviation-transformation/README.md#backfill-status-and-handoff)
 and the [cloud acceptance record](03-airport-analytics/README.md#geometry-v2-handoff-m5).
-
-## Subprojects
-
-| # | Subproject | Runtime | Focus |
-|---|------------|---------|-------|
-| 01 | [OpenSky Acquisition](01-opensky-acquisition/README.md) | Local | Ingestion, reliability, data manifest |
-| 02 | [Aviation Transformation](02-aviation-transformation/README.md) | Local (Python, DuckDB) | Silver, Gold, Release Gate |
-| 03 | [Airport Analytics](03-airport-analytics/README.md) | BigQuery + GCS + Iceberg | Cloud Gold, SQL, infrastructure as code |
-| 04 | [Point-in-Time Feature Dataset](04-aviation-lakehouse/README.md) | Local DuckDB + Parquet | Feature replay, leakage checks, training manifest |
-| 05 | [Taxi-in Prediction](05-taxi-in-prediction/README.md) | Local Python + MLflow | Baseline, training, evaluation, model release |
-| 06 | [Model Serving Integration](06-model-serving/README.md) | Cloud Run | API, versioning, monitoring |
-| 07 | [Platform Orchestration](07-platform-orchestration/README.md) | Local Dagster | Scheduling, lineage, recovery |
-
-The [04 November 2024 feature replay](04-aviation-lakehouse/README.md#first-delivery)
-produced 8,570 predictions and 7,607 usable labels under a documented
-availability simulation. Project 05's boosted candidate reduced November
-holdout MAE from 140.3 to 129.3 seconds. The frozen model also reduced
-[December MAE](05-taxi-in-prediction/README.md#december-2024-independent-evaluation)
-from 148.6 to 137.5 seconds on 7,182 usable labels. An offline Docker replay
-reproduced the model and both reports byte for byte. The
-[local candidate release](05-taxi-in-prediction/README.md#local-candidate-release)
-records MLflow version 1 and the checksums. The
-[cross-season evaluation](05-taxi-in-prediction/reports/seasonal-evaluation.md)
-reduced pooled MAE from 180.2 to 171.3 seconds across 51,319 usable labels in
-four held-out months. The report includes results by season, local hour and
-traffic level, using the same simulated observation delay.
 
 ## Documents
 
