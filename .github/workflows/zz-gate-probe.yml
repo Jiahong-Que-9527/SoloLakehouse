@@ -1,0 +1,11 @@
+name: gate probe (temporary)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/zz-gate-probe.yml'
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: sleep 120; exit 1
