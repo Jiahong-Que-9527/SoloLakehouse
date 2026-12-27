@@ -1,0 +1,35 @@
+name: gate
+
+# One always-running check that summarises the path-filtered workflows, so that
+# `gate` can be made a required status check. It deliberately has no `paths`.
+on:
+  pull_request:
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      # Plain git instead of an action. The repository is public, so no token.
+      - name: Fetch workflow definitions
+        run: |
+          git init -q .
+          git fetch -q --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD -- .github
+
+      - name: Wait for the workflows of this pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: /usr/bin/python3 -I .github/scripts/gate.py
