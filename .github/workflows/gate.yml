@@ -32,4 +32,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: /usr/bin/python3 -I .github/scripts/gate.py
+        run: /usr/bin/python3 -I -u .github/scripts/gate.py
